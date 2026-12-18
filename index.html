@@ -471,7 +471,9 @@
 
   <button class="totop" id="totop" type="button" aria-label="ページの先頭へ戻る"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg></button>
 
-  <script src="events.js"></script>
+  <!-- Load the data with an hourly-changing query so browsers never pair a new page with stale data -->
+  <script>document.write('<script src="events.js?h=' + Math.floor(Date.now() / 36e5) + '"><\/script>');</script>
+
   <script>
   (() => {
     const DAY = 86400000, WD = ["日", "月", "火", "水", "木", "金", "土"];
