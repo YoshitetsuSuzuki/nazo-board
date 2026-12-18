@@ -582,6 +582,8 @@
       type: new Set(saved.cat === startCat ? saved.type || [] : []), area: new Set(saved.area || []),
       org: new Set(saved.cat === startCat ? saved.org || [] : []), student: !!saved.student, q: "", sort: ["ending", "starting", "title"].includes(saved.sort) ? saved.sort : "ending" };
     let boardAll = false;
+    /* A shared link shows exactly its own conditions, not the visitor's saved ones */
+    if (["area", "status", "student", "org", "q"].some((k) => params.has(k))) { state.status = "all"; state.student = false; state.area.clear(); state.type.clear(); state.org.clear(); }
     if (params.has("area")) { state.area = new Set(params.get("area").split(",").flatMap((a) => (REGIONS[a] ? REGIONS[a] : [a.replace(/(都|府|県)$/, "")]))); }
     if (["live", "soon", "next"].includes(params.get("status"))) state.status = params.get("status");
     if (params.get("student") === "1") state.student = true;
