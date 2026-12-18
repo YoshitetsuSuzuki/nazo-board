@@ -1,6 +1,6 @@
 {
-  "name": "NAZO NAVI｜いま遊べる謎解きまとめ",
-  "short_name": "NAZO NAVI",
+  "name": "NAZO BOARD｜謎解きの開催情報まとめ",
+  "short_name": "NAZO BOARD",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
