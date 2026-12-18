@@ -141,6 +141,7 @@
     .share:hover { border-color: var(--gold); color: var(--gold); }
     .share::before { content: "↗"; font-weight: 900; }
     .toast { position: fixed; left: 50%; bottom: 28px; z-index: 80; transform: translate(-50%, 20px); opacity: 0; padding: 10px 18px; border-radius: 999px; background: var(--ink); color: var(--bg); font-size: 14px; font-weight: 700; transition: opacity .25s, transform .25s; box-shadow: var(--shadow); }
+    .toast { white-space: nowrap; max-width: calc(100vw - 32px); }
     .toast.on { opacity: 1; transform: translate(-50%, 0); }
     .saved-note button { margin-left: 6px; }
     .up-month { flex: 0 0 300px; min-width: 0; overflow: hidden; scroll-snap-align: center; background: var(--tile); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
@@ -204,6 +205,30 @@
     .btn-filter svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2; }
     .badge { min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--gold); color: #fff; font: 700 11px/18px var(--f-en); text-align: center; }
     .badge[hidden] { display: none; }
+    :root { --fav: #ff5c8a; } html[data-theme="light"] { --fav: #d6336c; }
+    .btn-fav { height: 38px; display: inline-flex; align-items: center; gap: 7px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line-2); background: none; cursor: pointer; font-size: 13.5px; font-weight: 500; white-space: nowrap; flex: none; color: var(--ink); }
+    .btn-fav svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; }
+    .btn-fav:hover { border-color: var(--fav); color: var(--fav); }
+    .btn-fav[aria-pressed="true"] { border-color: var(--fav); background: var(--fav); color: #fff; }
+    .btn-fav[aria-pressed="true"] svg { fill: currentColor; }
+    .btn-fav .badge { background: var(--fav); }
+    .btn-fav[aria-pressed="true"] .badge { background: #fff; color: var(--fav); }
+    /* One-tap save on each card */
+    .card__foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 4px; }
+    .card__foot .go { margin-top: 0; }
+    .fav { display: inline-flex; align-items: center; gap: 5px; height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--bg-2); color: var(--muted); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; flex: none; transition: transform .12s, background .15s, color .15s; }
+    .fav svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.2; }
+    .fav:hover { color: var(--fav); border-color: var(--fav); }
+    .fav[aria-pressed="true"] { background: var(--fav); border-color: var(--fav); color: #fff; }
+    .fav[aria-pressed="true"] svg { fill: currentColor; }
+    .fav:active { transform: scale(.92); }
+    .fav-alert { display: flex; align-items: center; gap: 10px; width: 100%; margin-top: 22px; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--fav); background: color-mix(in srgb, var(--fav) 14%, transparent); color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; text-align: left; cursor: pointer; }
+    .fav-alert[hidden] { display: none; }
+    .fav-alert::before { content: "♥"; color: var(--fav); font-size: 16px; }
+    .fav-alert span { margin-left: auto; color: var(--fav); white-space: nowrap; }
+    .fav-head { grid-column: 1 / -1; color: var(--muted); font-size: 13px; }
+    .fav-empty { grid-column: 1 / -1; padding: 40px 20px; border: 1px dashed var(--line-2); border-radius: 14px; text-align: center; color: var(--muted); line-height: 2; }
+    .fav-empty b { color: var(--ink); }
     .sort { height: 38px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg-2); color: var(--ink); font: inherit; font-size: 13px; flex: none; }
 
     /* Panel (opens on demand, never sticky on its own) */
@@ -344,7 +369,8 @@
       .sort { display: none; }
       .bar__inner { gap: 8px; }
       .search { flex-basis: 40px; }
-      .btn-filter .lbl { display: none; }
+      .btn-filter .lbl, .btn-fav .lbl { display: none; }
+      .btn-fav { padding: 0 11px; }
       .btn-filter { padding: 0 12px; }
       .group { grid-template-columns: 1fr; gap: 8px; }
       .group__label { padding-top: 0; }
@@ -384,6 +410,7 @@
         <div class="kpi kpi--next"><b id="c-next">0</b><span>開始予定</span></div>
         <div class="kpi"><b id="c-org">0</b><span style="color:var(--muted)">掲載団体</span></div>
       </div>
+      <button class="fav-alert" id="fav-alert" type="button" hidden></button>
       <div class="cats" role="group" aria-label="ジャンル" id="cats"></div>
     </div>
   </header>
@@ -420,6 +447,9 @@
       <button class="btn-filter" id="btn-filter" type="button" aria-expanded="false" aria-controls="panel">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
         <span class="lbl">絞り込み</span><span class="badge" id="badge" hidden>0</span>
+      </button>
+      <button class="btn-fav" id="btn-fav" type="button" aria-pressed="false" aria-label="気になるに保存した公演を見る">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4.5 6.9 4.5c2 0 3.6 1.1 5.1 3 1.5-1.9 3.1-3 5.1-3 3.3 0 5.5 3.1 4.2 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg><span class="lbl">気になる</span><span class="badge" id="fav-n" hidden>0</span>
       </button>
       <label class="sr" for="sort">並び順</label>
       <select class="sort" id="sort">
@@ -595,6 +625,38 @@
 
     const inCat = () => all.filter((e) => e.cat === state.cat);
 
+    /* "気になる": one-tap saved list, kept only in this browser */
+    const FKEY = "nazo-favs";
+    const keyOf = (e) => `${e.title}|${e.org}`;
+    let favs = new Set(); try { favs = new Set(JSON.parse(localStorage.getItem(FKEY) || "[]")); } catch (_) {}
+    const saveFavs = () => { try { localStorage.setItem(FKEY, JSON.stringify([...favs])); } catch (_) {} };
+    { const live = new Set(all.map(keyOf)); const before = favs.size; favs = new Set([...favs].filter((k) => live.has(k))); if (favs.size !== before) saveFavs(); }
+    const isFav = (e) => favs.has(keyOf(e));
+    let favView = false;
+    const favList = () => all.filter(isFav).sort((a, b) => (a.en || 9e15) - (b.en || 9e15));
+    function syncFavUI() {
+      const n = favs.size;
+      $("fav-n").hidden = !n; $("fav-n").textContent = n;
+      $("btn-fav").setAttribute("aria-pressed", String(favView));
+      const fl = favList();
+      const soon = fl.filter((e) => e.status === "soon");
+      const nx = fl.filter((e) => e.status === "next" && e.s && diff(e.s) <= 7);
+      const al = $("fav-alert");
+      if (soon.length || nx.length) {
+        const parts = []; if (soon.length) parts.push(`${soon.length}件がまもなく終了`); if (nx.length) parts.push(`${nx.length}件が1週間以内に開始`);
+        al.replaceChildren(`気になる公演のうち、${parts.join("・")}します`, el("span", null, "確認する →"));
+        al.hidden = false;
+      } else al.hidden = true;
+    }
+    function toggleFav(e, btn) {
+      const k = keyOf(e);
+      if (favs.has(k)) { favs.delete(k); toast("気になるから外しました"); } else { favs.add(k); toast("気になるに保存しました"); }
+      saveFavs();
+      if (btn) { const on = favs.has(k); btn.setAttribute("aria-pressed", String(on)); btn.querySelector(".t").textContent = on ? "保存済み" : "気になる"; }
+      if (favView) render(true); else syncFavUI();
+    }
+    function openFavs(on) { favView = on; render(); const top = $("main-top").getBoundingClientRect().top + scrollY - 70; scrollTo({ top }); }
+
     /* Genre switches: big tabs in the hero + compact tabs in the sticky bar */
     const catCount = (k) => all.filter((e) => e.cat === k).length;
     const cats = $("cats"), seg = $("seg");
@@ -611,6 +673,7 @@
     });
 
     function setCat(k, fromHero) {
+      favView = false;
       state.cat = k; state.type.clear(); state.org.clear(); boardAll = false;
       buildChips(); render();
       if (!fromHero) { const top = $("main-top").getBoundingClientRect().top + scrollY - 70; if (scrollY > top) scrollTo({ top }); }
@@ -773,7 +836,7 @@
             if (g === "sort") { state.sort = v; $("sort").value = v; }
             else if (g === "status") state.status = v;
             else state[g].has(v) ? state[g].delete(v) : state[g].add(v);
-            syncChips(); render();
+            favView = false; syncChips(); render();
           };
           box.append(c);
         });
@@ -792,7 +855,7 @@
     $("reset").onclick = () => { state.status = "all"; state.student = false; ["type", "area", "org"].forEach((g) => state[g].clear()); syncChips(); render(); };
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") setPanel(false); });
     document.addEventListener("click", (e) => { if (!panel.hidden && !$("bar").contains(e.target)) setPanel(false); });
-    $("q").addEventListener("input", (e) => { state.q = norm(e.target.value); syncURL(); render(); });
+    $("q").addEventListener("input", (e) => { favView = false; state.q = norm(e.target.value); syncURL(); render(); });
     $("sort").addEventListener("change", (e) => { state.sort = e.target.value; syncChips(); render(); });
     window.addEventListener("hashchange", () => { const k = location.hash.slice(1); if (CATS[k] && k !== state.cat) setCat(k, true); });
 
@@ -806,6 +869,7 @@
     const regionOf = (p) => (p === "オンライン" ? "オンライン" : Object.keys(REGIONS).find((r) => REGIONS[r].includes(p)) || "");
     const tagRegion = (node, e) => { const r = regionOf((e.area || [])[0]); if (r) node.dataset.rg = r; return node; };
     const prefText = (e) => { const a = e.area || []; return a.length > 3 ? `${a.slice(0, 3).join("・")} ほか` : a.join("・"); };
+    const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4.5 6.9 4.5c2 0 3.6 1.1 5.1 3 1.5-1.9 3.1-3 5.1-3 3.3 0 5.5 3.1 4.2 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>';
     const pin = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>';
     const grid = $("grid"), result = $("result"), badge = $("badge");
 
@@ -813,7 +877,8 @@
     const PAGE = 48; let shown = PAGE;
     function render(keep) {
       if (!keep) shown = PAGE;
-      renderTop();
+      renderTop(); syncFavUI();
+      if (favView) return renderFavs();
       const list = inCat().filter((e) =>
         (state.status === "all" || e.status === state.status || (state.status === "live" && e.status === "soon")) &&
         (!state.type.size || state.type.has(e.type)) &&
@@ -862,7 +927,26 @@
         }
         grid.append(box); return;
       }
-      list.slice(0, shown).forEach((e) => {
+      list.slice(0, shown).forEach((e) => grid.append(cardFor(e)));
+      if (list.length > shown) {
+        const m = el("button", "more", `もっと見る（残り ${list.length - shown}件）`); m.type = "button";
+        m.onclick = () => { shown += PAGE; render(true); };
+        grid.append(m);
+      }
+    }
+    function renderFavs() {
+      const list = favList();
+      result.replaceChildren(el("b", null, String(list.length)), " 件 / 気になる（すべてのジャンル）");
+      const back = el("button", "pill", "一覧に戻る"); back.type = "button"; back.append(el("span", null, "×")); back.onclick = () => openFavs(false); result.append(back);
+      grid.replaceChildren();
+      if (!list.length) {
+        const b = el("div", "fav-empty"); b.append(el("b", null, "まだ保存した公演はありません。"), el("br"), "公演カードの「♡ 気になる」を押すと、ここにまとめて保存されます。", el("br"), "終了や開始が近づくと、ページ上部でお知らせします。");
+        grid.append(b); return;
+      }
+      grid.append(el("p", "fav-head", "終了が近い順。終了した公演は自動で外れます。保存はこの端末のブラウザの中だけに残ります。"));
+      list.forEach((e) => grid.append(cardFor(e)));
+    }
+    function cardFor(e) {
         const c = el("a", "card"); c.dataset.type = e.type;
         if (safe(e.url)) { c.href = e.url; c.target = "_blank"; c.rel = "noopener noreferrer"; }
         const po = el("div", "poster");
@@ -884,17 +968,18 @@
         if (isStu(e)) { const b = el("p", "stu-line"); b.append(el("span", "stu", `学生団体・${STUDENT[e.org]}`)); meta.after(b); }
         if (e.collab) body.append(el("p", "collab", `× ${e.collab}`));
         const v = el("p", "venue"); v.innerHTML = pin; v.append(el("span", null, e.venue)); body.append(v);
-        if (safe(e.url)) { body.append(el("span", "go", "公式ページ ↗")); c.setAttribute("aria-label", `${e.title}（${e.org}の公式ページを新しいタブで開く）`); }
+        const foot = el("div", "card__foot");
+        if (safe(e.url)) { foot.append(el("span", "go", "公式ページ ↗")); c.setAttribute("aria-label", `${e.title}（${e.org}の公式ページを新しいタブで開く）`); }
+        const fb = el("button", "fav"); fb.type = "button"; fb.innerHTML = HEART;
+        fb.append(el("span", "t", isFav(e) ? "保存済み" : "気になる")); fb.setAttribute("aria-pressed", String(isFav(e))); fb.setAttribute("aria-label", `${e.title}を気になるに保存`);
+        fb.onclick = (ev) => { ev.preventDefault(); ev.stopPropagation(); toggleFav(e, fb); };
+        foot.append(fb); body.append(foot);
         c.append(po, body);
-        grid.append(c);
-      });
-      if (list.length > shown) {
-        const m = el("button", "more", `もっと見る（残り ${list.length - shown}件）`); m.type = "button";
-        m.onclick = () => { shown += PAGE; render(true); };
-        grid.append(m);
-      }
+        return c;
     }
     $("sort").value = state.sort;
+    $("btn-fav").onclick = () => openFavs(!favView);
+    $("fav-alert").onclick = () => openFavs(true);
     buildChips();
     render();
   })();
