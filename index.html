@@ -337,7 +337,8 @@
     .cal__bar.st-next { background: color-mix(in srgb, var(--next) 24%, transparent); } .cal__bar.st-next.head { border-left-color: var(--next); }
     .cal__bar:hover { filter: brightness(1.2); }
     .cal__week.is-gone .cal__bar { opacity: .45; }
-    .cal__more { font-size: 10px; color: var(--muted); padding-left: 4px; line-height: 14px; }
+    .cal__bar.open { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--fav) 18%, transparent) 0 6px, color-mix(in srgb, var(--fav) 10%, transparent) 6px 12px); }
+    .cal__more { justify-self: start; padding: 0 4px; border: 0; background: none; font: 700 10px/14px var(--f-jp); color: var(--muted); text-decoration: underline; cursor: pointer; }
     .cal__plans { display: grid; gap: 2px; min-width: 0; }
     .cal__plan { min-width: 0; padding: 2px 4px; border: 2px solid var(--went); border-radius: 6px; background: color-mix(in srgb, var(--went) 12%, var(--card)); color: var(--ink); font: 800 10.5px/1.25 var(--f-jp); text-align: left; cursor: pointer; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; word-break: break-all; }
     .cal__lg .lg-bar { display: inline-block; width: 18px; height: 8px; border-radius: 3px; background: color-mix(in srgb, var(--fav) 40%, transparent); border-left: 3px solid var(--fav); }
@@ -347,14 +348,7 @@
     .cal__cand { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; }
     .cal__ct { text-align: left; background: none; border: 0; padding: 4px 0; color: var(--ink); font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .cal__item.is-plan { border-color: var(--went); }
-    .cal__grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
     .cal__wd { text-align: center; font-size: 11px; color: var(--muted); padding: 2px 0 4px; } .cal__wd.sun { color: var(--soon); } .cal__wd.sat { color: var(--next); }
-    .cal__d { position: relative; min-height: 62px; padding: 4px 3px; border-radius: 8px; border: 1px solid transparent; background: var(--card); color: var(--ink); font: inherit; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 2px; overflow: hidden; }
-    .cal__d .n { font: 700 12px/1 var(--f-en); } .cal__d.sun .n { color: var(--soon); } .cal__d.sat .n { color: var(--next); }
-    .cal__d.gone { opacity: .5; } .cal__d.today { border-color: var(--gold); } .cal__d.sel { border-color: var(--ink); background: var(--bg); }
-    .cal__d .dots { display: flex; gap: 3px; } .cal__d .lab { font-size: 9.5px; line-height: 1.25; font-weight: 700; color: var(--went); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-    .cal i[class^="k-"] { display: inline-block; width: 7px; height: 7px; border-radius: 99px; flex: none; }
-    .cal i.k-plan { background: var(--went); } .cal i.k-end { background: var(--fav); } .cal i.k-start { background: var(--next); }
     .cal__lg { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 10px; font-size: 11.5px; color: var(--muted); } .cal__lg span { display: inline-flex; align-items: center; gap: 5px; }
     .cal__day { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); display: grid; gap: 6px; } .cal__day p { font-size: 13px; color: var(--muted); }
     .cal__item { display: flex; align-items: center; gap: 8px; text-align: left; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line-2); background: var(--card); color: var(--ink); font: inherit; font-size: 13px; cursor: pointer; }
@@ -364,7 +358,7 @@
     .plan.plan--2 { grid-template-columns: minmax(0, 1fr) auto !important; } .plan--2 .row-menu { grid-column: auto !important; } .plan__d b { font: 800 14px var(--f-en); color: var(--went); } .plan__d small { color: var(--went); }
     .plan__acts { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
     .plan-empty { font-size: 13px; color: var(--muted); line-height: 1.7; }
-    @media (max-width: 720px) { .cal { --bar-h: 16px; padding: 10px 8px; } .cal__bar { font-size: 9.5px; padding: 0 3px; } .cal__plan { font-size: 9.5px; padding: 1px 3px; } .cal__d { min-height: 54px; } .cal__d .lab { font-size: 8.5px; } .plan { grid-template-columns: auto minmax(0, 1fr); } .plan__acts { grid-column: 1 / -1; justify-content: flex-start; } .mytabs { flex-wrap: wrap; } .mytabs button { padding: 0 12px; font-size: 13px; } }
+    @media (max-width: 720px) { .cal { --bar-h: 16px; padding: 10px 8px; } .cal__bar { font-size: 9.5px; padding: 0 3px; } .cal__plan { font-size: 9.5px; padding: 1px 3px; } .plan { grid-template-columns: auto minmax(0, 1fr); } .plan__acts { grid-column: 1 / -1; justify-content: flex-start; } .mytabs { flex-wrap: wrap; } .mytabs button { padding: 0 12px; font-size: 13px; } }
     .past { grid-column: 1 / -1; margin-top: 26px; padding-top: 20px; border-top: 1px dashed var(--line-2); }
     .past__h { font-size: 16px; margin-bottom: 6px; } .past__h small { display: block; margin: 2px 0 0; font-size: 12px; font-weight: 500; color: var(--muted); }
     .past__load { color: var(--muted); font-size: 13px; }
@@ -782,6 +776,7 @@
     };
     const period = (e) => {
       const y = (e.s && e.s.getFullYear() !== today.getFullYear()) || (e.en && e.en.getFullYear() !== today.getFullYear());
+      if (e.s && e.en && ymd(e.s) === ymd(e.en)) return `${fmt(e.s, y)}（1日のみ）`;
       if (e.s && e.en) return `${fmt(e.s, y)} – ${fmt(e.en, y)}`;
       if (e.s) return `${fmt(e.s, y)} –`;
       if (e.en) return `– ${fmt(e.en, y)}`;
@@ -818,7 +813,7 @@
         const s0 = parse(r.start), e0 = parse(r.end);
         const yr = r.year || (s0 || e0 || {}).getFullYear?.() || null;
         const run = g.get(k).runs;
-        if (!run.some((x) => x.venue === r.venue && x.start === r.start)) run.push({ venue: r.venue || "", area: r.area || [], start: r.start || null, end: r.end || null, year: yr, url: r.url || "" });
+        if (!run.some((x) => x.venue === (r.venue || "") && x.start === (r.start || null) && x.year === yr && String(x.area) === String(r.area || []))) run.push({ venue: r.venue || "", area: r.area || [], start: r.start || null, end: r.end || null, year: yr, url: r.url || "" });
       });
       PAST = [...g.values()].map((x) => {
         x.runs.sort((a, b) => String(b.start || b.year).localeCompare(String(a.start || a.year)));
@@ -936,11 +931,12 @@
       const byOld = new Map(); all.forEach((e) => { const k = keyOf(e); if (!byOld.has(k)) byOld.set(k, []); byOld.get(k).push(e); });
       const live = new Set(all.map(favKey));
       const before = JSON.stringify([...favs]);
-      favs = new Set([...favs].flatMap((k) => (live.has(k) ? [k] : byOld.has(k) ? byOld.get(k).map(favKey) : [])));
+      const two = (k) => k.split("|").slice(0, 2).join("|");
+      favs = new Set([...favs].flatMap((k) => (live.has(k) ? [k] : byOld.has(k) ? byOld.get(k).map(favKey) : byOld.has(two(k)) && byOld.get(two(k)).length === 1 ? [favKey(byOld.get(two(k))[0])] : [])));
       if (JSON.stringify([...favs]) !== before) saveFavs();
     }
     const isFav = (e) => favs.has(favKey(e));
-    let favView = false, myTab = "fav", favCat = "", calMonth = null, calSel = null;
+    let favView = false, myTab = "fav", favCat = "", calMonth = null, calSel = null, calFocus = null;
     const WKEY = "nazo-went";
     let went = {}; try { went = JSON.parse(localStorage.getItem(WKEY) || "{}") || {}; } catch (_) {}
     const saveWent = () => { try { localStorage.setItem(WKEY, JSON.stringify(went)); } catch (_) {} };
@@ -949,6 +945,11 @@
     const PLKEY = "nazo-plans";
     let plans = {}; try { plans = JSON.parse(localStorage.getItem(PLKEY) || "{}") || {}; } catch (_) {}
     const savePlans = () => { try { localStorage.setItem(PLKEY, JSON.stringify(plans)); } catch (_) {} };
+    const okDay = (v) => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v);
+    if (!plans || typeof plans !== "object" || Array.isArray(plans)) plans = {};
+    Object.keys(plans).forEach((k) => { const v = plans[k]; if (!v || typeof v !== "object" || !okDay(v.d) || typeof v.t !== "string") delete plans[k]; else if (!Array.isArray(v.a)) v.a = []; });
+    if (!went || typeof went !== "object" || Array.isArray(went)) went = {};
+    Object.keys(went).forEach((k) => { const v = went[k]; if (!v || typeof v !== "object" || typeof v.t !== "string") delete went[k]; else { if (typeof v.d !== "string") v.d = ""; if (!Array.isArray(v.a)) v.a = []; if (typeof v.o !== "string") v.o = ""; } });
     if (all.length) { let ch = false; Object.keys(plans).forEach((k) => { if (k.split("|").length === 2) { const e = all.find((x) => keyOf(x) === k && (!plans[k].v || x.venue === plans[k].v)) || all.find((x) => keyOf(x) === k); if (e) { plans[favKey(e)] = plans[k]; delete plans[k]; ch = true; } } }); if (ch) savePlans(); }
     const planOf = (e) => plans[favKey(e)];
     function setPlan(e, date) {
@@ -1324,11 +1325,6 @@
       const t0 = ymd(today);
       const all_p = Object.entries(plans).map(([k, p]) => ({ k, ...p })).sort((a, b) => (a.d < b.d ? -1 : 1));
       const upc = all_p.filter((p) => p.d >= t0), gone = all_p.filter((p) => p.d < t0);
-      // events on the calendar: plans + favourites' first/last days
-      const marks = {};
-      const add = (d, m) => { if (d) (marks[d] = marks[d] || []).push(m); };
-      all_p.forEach((p) => add(p.d, { k: "plan", t: p.t, p }));
-      favList().forEach((e) => { if (e.en) add(ymd(e.en), { k: "end", t: e.title, e }); if (e.status === "next" && e.s) add(ymd(e.s), { k: "start", t: e.title, e }); });
       if (!calMonth) calMonth = new Date(today.getFullYear(), today.getMonth(), 1);
       const cal = el("div", "cal");
       const head = el("div", "cal__head");
@@ -1338,7 +1334,7 @@
       // Week rows: favourites drawn as bars over their period (with the name), plans as framed chips
       const wdh = el("div", "cal__wds"); WD.forEach((w, i) => wdh.append(el("span", `cal__wd${i === 0 ? " sun" : i === 6 ? " sat" : ""}`, w))); cal.append(wdh);
       const mobile = matchMedia("(max-width: 720px)").matches, LANES = mobile ? 3 : 4;
-      const favs_ = favList().filter((e) => e.s || e.en);
+      const favs_ = favList();
       const y0 = calMonth.getFullYear(), m0 = calMonth.getMonth();
       let ws = new Date(y0, m0, 1 - new Date(y0, m0, 1).getDay());
       const monthEnd = new Date(y0, m0 + 1, 0);
@@ -1355,7 +1351,8 @@
           b.append(el("span", "n", String(dt.getDate())));
           const pl = all_p.filter((p) => p.d === key), fv = favs_.filter((e) => atDay(e, dt));
           b.setAttribute("aria-label", `${dt.getMonth() + 1}月${dt.getDate()}日${pl.length ? "、行く予定：" + pl.map((p) => p.t).join("、") : ""}${fv.length ? `、開催中の気になる公演${fv.length}件` : ""}`);
-          b.onclick = () => { calSel = calSel === key ? null : key; render(true); };
+          b.setAttribute("aria-pressed", String(calSel === key)); b.dataset.key = key;
+          b.onclick = () => { calSel = calSel === key ? null : key; calFocus = key; render(true); };
           wk.append(b);
         });
         // bars: favourites overlapping this week, greedy lanes
@@ -1363,8 +1360,8 @@
           const s0 = e.s ? dayOf(e.s) : ws, e0 = e.en ? dayOf(e.en) : we;
           if (e0 < ws || s0 > we) return null;
           const a = s0 < ws ? ws : s0, z = e0 > we ? we : e0;
-          return { e, c0: Math.round((a - ws) / DAY), c1: Math.round((z - ws) / DAY), head: s0 >= ws, tail: e0 <= we };
-        }).filter(Boolean).sort((x, y) => x.c0 - y.c0 || (y.c1 - y.c0) - (x.c1 - x.c0));
+          return { e, c0: Math.round((a - ws) / DAY), c1: Math.round((z - ws) / DAY), head: !!e.s && s0 >= ws, tail: !!e.en && e0 <= we, open: !e.s && !e.en };
+        }).filter(Boolean).sort((x, y) => x.open - y.open || x.c0 - y.c0 || (y.c1 - y.c0) - (x.c1 - x.c0));
         const laneEnd = []; const hidden = Array(7).fill(0);
         segs.forEach((g) => {
           let l = laneEnd.findIndex((end) => end < g.c0); if (l < 0) { l = laneEnd.length; laneEnd.push(-1); }
@@ -1372,12 +1369,12 @@
           laneEnd[l] = g.c1;
           const bar = el("button", `cal__bar${g.head ? " head" : ""}${g.tail ? " tail" : ""} st-${g.e.status}`, g.e.title);
           bar.type = "button"; bar.style.gridColumn = `${g.c0 + 1} / ${g.c1 + 2}`; bar.style.gridRow = String(l + 2);
-          bar.title = `${g.e.title}（${period(g.e)}）`; bar.setAttribute("aria-label", `気になる：${g.e.title}、${period(g.e)}`);
+          bar.title = `${g.e.title}（${period(g.e)}）`; if (g.open) bar.classList.add("open"); bar.setAttribute("aria-label", `気になる：${g.e.title}、${period(g.e)}`);
           bar.onclick = () => openSheet(g.e);
           wk.append(bar);
         });
         const used = Math.max(1, Math.min(laneEnd.length, LANES)), more = hidden.some(Boolean) ? 1 : 0;
-        hidden.forEach((n, c) => { if (n) { const mo = el("span", "cal__more", `他${n}`); mo.style.gridColumn = String(c + 1); mo.style.gridRow = String(used + 2); wk.append(mo); } });
+        hidden.forEach((n, c) => { if (n) { const key = ymd(days[c]); const mo = el("button", "cal__more", `他${n}`); mo.type = "button"; mo.setAttribute("aria-label", `${days[c].getMonth() + 1}月${days[c].getDate()}日のほかの気になる公演${n}件を見る`); mo.onclick = () => { calSel = key; calFocus = "day"; render(true); }; mo.style.gridColumn = String(c + 1); mo.style.gridRow = String(used + 2); wk.append(mo); } });
         // plans: framed chips at the bottom of their day
         days.forEach((dt, c) => {
           const pl = all_p.filter((p) => p.d === ymd(dt)); if (!pl.length) return;
@@ -1392,7 +1389,7 @@
         ws = new Date(ws.getFullYear(), ws.getMonth(), ws.getDate() + 7);
       }
       const lg = el("div", "cal__lg");
-      const l1 = el("span"); l1.append(el("i", "lg-bar"), "気になる公演の開催期間（押すと詳細）"); const l2 = el("span"); l2.append(el("i", "lg-plan"), "行く予定"); lg.append(l1, l2); cal.append(lg);
+      const l1 = el("span"); l1.append(el("i", "lg-bar"), "気になる公演の開催期間（押すと詳細・斜線は期間未定）"); const l2 = el("span"); l2.append(el("i", "lg-plan"), "行く予定"); lg.append(l1, l2); cal.append(lg);
       cal.append(el("p", "cal__hint", "日付を押すと、その日に行ける気になる公演から予定を入れられます。"));
       if (calSel) {
         const sd = parse(calSel);
@@ -1400,17 +1397,18 @@
         const pl = all_p.filter((p) => p.d === calSel);
         pl.forEach((p) => { const r = el("button", "cal__item is-plan"); r.type = "button"; r.append(el("i", "lg-plan"), `行く予定：${p.t}`); r.onclick = () => openSheet(all.find((e) => favKey(e) === p.k || keyOf(e) === p.k) || planEvent(p)); day.append(r); });
         const can = favList().filter((e) => atDay(e, sd) && !(planOf(e) && planOf(e).d === calSel));
-        if (calSel >= t0 && can.length) {
-          day.append(el("small", "cal__sub", "この日に行ける気になる公演"));
+        if (can.length) {
+          day.append(el("small", "cal__sub", calSel >= t0 ? "この日に行ける気になる公演" : "この日に開催していた気になる公演"));
           can.forEach((e) => {
             const r = el("div", "cal__cand");
             const t = el("button", "cal__ct", e.title); t.type = "button"; t.onclick = () => openSheet(e);
+            if (calSel < t0) { r.append(t); day.append(r); return; }
             const go = el("button", "row-menu", planOf(e) ? "この日に変更" : "この日に行く"); go.type = "button";
-            go.onclick = () => { setPlan(e, calSel); keepSafe(); toast(`${jd(calSel)} の予定に入れました`); render(true); };
+            go.onclick = () => { setPlan(e, calSel); keepSafe(); toast(`${jd(calSel)} の予定に入れました`); calFocus = "day"; render(true); };
             r.append(t, go); day.append(r);
           });
         }
-        if (!pl.length && !(calSel >= t0 && can.length)) day.append(el("p", null, calSel < t0 ? "過ぎた日です。" : "この日に行ける気になる公演はありません。一覧の ♡ で気になる公演を増やすと、ここから予定を入れられます。"));
+        if (!pl.length && !can.length) day.append(el("p", null, calSel < t0 ? "過ぎた日です。" : "この日に行ける気になる公演はありません。一覧の ♡ で気になる公演を増やすと、ここから予定を入れられます。"));
         cal.append(day);
       }
       wrap.append(cal);
@@ -1423,16 +1421,17 @@
       const endSoon = favList().filter((e) => e.en && diff(e.en) <= 30 && !planOf(e));
       if (endSoon.length) {
         const eb = el("div", "sb-box"); eb.append(el("h4", null, "気になる公演で、まだ予定がないもの（30日以内に終了）"));
-        endSoon.forEach((e) => { const r = el("div", "plan plan--2"); const tx = el("div"); tx.append(el("b", null, e.title), el("small", null, `${left(e)}｜${prefText(e)}・${(e.venue || "").split(" / ")[0]}`)); const b = el("button", "row-menu", "行く日を決める"); b.type = "button"; b.onclick = () => openSheet(e); r.append(tx, b); eb.append(r); });
+        endSoon.forEach((e) => { const r = el("div", "plan plan--2"); const tx = el("div"); tx.append(el("b", null, e.title), el("small", null, `${diff(e.en) === 0 ? "本日まで" : `あと${diff(e.en)}日で終了`}${e.status === "next" ? "（開始前）" : ""}｜${prefText(e)}・${(e.venue || "").split(" / ")[0]}`)); const b = el("button", "row-menu", "行く日を決める"); b.type = "button"; b.onclick = () => openSheet(e); r.append(tx, b); eb.append(r); });
         wrap.append(eb);
       }
       if (gone.length) {
         const gb = el("div", "sb-box"); gb.append(el("h4", null, "過ぎた予定（行けましたか？）"));
-        gone.slice(-10).reverse().forEach((p) => ub && gb.append(planRow(p, true)));
+        gone.slice().reverse().forEach((p) => gb.append(planRow(p, true)));
         wrap.append(gb);
       }
       wrap.append(safeBox());
       grid.append(wrap);
+      if (calFocus) { const f = calFocus === "day" ? wrap.querySelector(".cal__day button") : wrap.querySelector(`.cal__dn[data-key="${calFocus}"]`); calFocus = null; if (f) f.focus({ preventScroll: true }); }
     }
     const planEvent = (p) => ({ title: p.t, org: p.o, type: p.ty, cat: p.c, area: p.a || [], venue: p.v || "", url: p.u || "", status: "past", past: true, runs: [] });
     function planRow(p, gone) {
@@ -1450,6 +1449,7 @@
       } else {
         const m = el("button", "row-menu", "変更"); m.type = "button"; m.onclick = () => openSheet(ev || planEvent(p));
         acts.append(m);
+        if (!ev) { const x = el("button", "row-menu", "外す"); x.type = "button"; x.onclick = () => { delete plans[p.k]; savePlans(); toast("予定から外しました"); render(true); }; acts.append(x); }
       }
       r.append(date, tx, acts); return r;
     }
@@ -1522,7 +1522,7 @@
       const bad = (k) => k === "__proto__" || k === "constructor" || k === "prototype";
       if (d.went && typeof d.went === "object") Object.entries(d.went).forEach(([k, v]) => { if (bad(k) || !v || typeof v !== "object" || typeof v.t !== "string") return; if (!went[k]) n++; went[k] = { d: /^\d{4}-\d{2}-\d{2}$/.test(v.d) ? v.d : "", t: str(v.t), o: str(v.o), ty: str(v.ty), c: CATS[v.c] ? v.c : "show", a: arr(v.a), u: safe(v.u) ? v.u : "", m: str(v.m || (went[k] && went[k].m)), ...(v.manual ? { manual: true } : {}) }; });
       if (Array.isArray(d.favs)) d.favs.forEach((k) => { if (typeof k === "string" && !bad(k)) { const ks = k.split("|").length === 2 ? all.filter((x) => keyOf(x) === k).map(favKey) : [k]; ks.forEach((kk) => { if (!favs.has(kk)) { favs.add(kk); n++; } }); } });
-      if (d.plans && typeof d.plans === "object") Object.entries(d.plans).forEach(([k, v]) => { if (bad(k) || !v || !/^\d{4}-\d{2}-\d{2}$/.test(v.d) || typeof v.t !== "string") return; if (!plans[k]) n++; plans[k] = { d: v.d, t: str(v.t), o: str(v.o), ty: str(v.ty), c: CATS[v.c] ? v.c : "show", a: arr(v.a), v: str(v.v), u: safe(v.u) ? v.u : "" }; });
+      if (d.plans && typeof d.plans === "object") Object.entries(d.plans).forEach(([k, v]) => { if (bad(k) || !v || !/^\d{4}-\d{2}-\d{2}$/.test(v.d) || typeof v.t !== "string") return; if (k.split("|").length === 2) { const m = all.filter((x) => keyOf(x) === k); if (m.length) k = favKey(m.find((x) => x.venue === v.v) || m[0]); } if (!plans[k]) n++; plans[k] = { d: v.d, t: str(v.t), o: str(v.o), ty: str(v.ty), c: CATS[v.c] ? v.c : "show", a: arr(v.a), v: str(v.v), u: safe(v.u) ? v.u : "" }; });
       saveWent(); saveFavs(); savePlans(); return n;
     }
     const isiOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
@@ -1685,7 +1685,7 @@
           const pe = { ...e, status: "plan" };
           const gl = el("a", "act act--wide", `${jd(planOf(e).d)} を Google カレンダーにも入れる`); const d0 = parse(planOf(e).d);
           gl.href = gcalUrl(e, { d: d0, title: `【謎解き】${e.title}` }); gl.target = "_blank"; gl.rel = "noopener noreferrer";
-          const il = el("button", "act act--wide", "iPhone・Mac のカレンダーにも入れる"); il.type = "button";
+          const il = el("button", "act act--wide", `${jd(planOf(e).d)} を iPhone・Mac のカレンダーにも入れる`); il.type = "button";
           il.onclick = () => openIcs(icsFor(pe, { d: d0, title: `【謎解き】${e.title}` }), `${e.title.slice(0, 30)}.ics`);
           const ga = el("div", "acts"); ga.style.marginTop = "8px"; ga.append(gl, il); sp.append(ga);
         }
@@ -1833,6 +1833,7 @@
     }
     if (state.q) loadPast();
     { const h = location.hash.slice(1); if (h && !CATS[h] && /^[a-z-]+$/.test(h) && document.getElementById(h)) setTimeout(() => document.getElementById(h).scrollIntoView(), 120); syncURL.done = true; }
+    matchMedia("(max-width: 720px)").addEventListener("change", () => { if (favView && myTab === "plan") render(true); });
     document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && ymd(new Date()) !== ymd(today) && sheet.hidden) location.reload(); });
     $("sort").value = state.sort;
     $("btn-fav").onclick = () => openFavs(!favView);
