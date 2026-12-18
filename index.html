@@ -1212,8 +1212,7 @@
     function menuBtn(e, cls) {
       const b = el("button", cls); b.type = "button";
       b.setAttribute("aria-label", `${e.title}：行った記録・カレンダー追加・友達に送る`);
-      if (cls === "menu-btn") { b.append(el("span", "mi", "✓"), el("span", "ml", "行った"), el("span", "ml", "・"), el("span", "ml lg", "カレンダー"), el("span", "ml sm", "予定"), el("span", "ml", "・共有")); }
-      else b.append(el("span", "mi", "✓"), el("span", "ml", "記録・共有"));
+      b.append(el("span", "mi", "✓"), el("span", "ml", "記録・共有"));
       b.onclick = (ev) => { ev.preventDefault(); ev.stopPropagation(); openSheet(e); };
       return b;
     }
