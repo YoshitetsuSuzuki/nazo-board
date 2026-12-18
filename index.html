@@ -121,6 +121,9 @@
     .chip { padding: 5px 13px; border-radius: 999px; border: 1px solid var(--line-2); background: none; cursor: pointer; font-size: 13px; transition: all .15s; }
     .chip:hover { border-color: var(--muted); }
     .chip[aria-pressed="true"] { background: var(--gold-dim); border-color: var(--gold); color: var(--gold); }
+    .chip--away { opacity: .55; border-style: dashed; }
+    .chip--away:hover { opacity: 1; }
+    .chip--away small { font-size: 11px; color: var(--muted); }
     .chip .sw { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 7px; vertical-align: 1px; }
     .panel__foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; border-top: 1px solid var(--line); padding-top: 14px; }
     .link-btn { background: none; border: 0; color: var(--muted); cursor: pointer; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
@@ -399,7 +402,7 @@
 
     /* Filter chips (rebuilt per genre so only relevant choices appear) */
     const TC = { "公演": "--t-show", "ルーム": "--t-room", "周遊": "--t-walk", "大型": "--t-big", "オンライン": "--t-online", "持ち帰り": "--t-kit" };
-    const AREA_ORDER = ["北海道", "宮城", "東京", "神奈川", "埼玉", "千葉", "愛知", "石川", "三重", "京都", "大阪", "兵庫", "広島", "福岡", "オンライン"];
+    const AREA_ORDER = ["北海道","青森","岩手","宮城","秋田","山形","福島","茨城","栃木","群馬","埼玉","千葉","東京","神奈川","新潟","富山","石川","福井","山梨","長野","岐阜","静岡","愛知","三重","滋賀","京都","大阪","兵庫","奈良","和歌山","鳥取","島根","岡山","広島","山口","徳島","香川","愛媛","高知","福岡","佐賀","長崎","熊本","大分","宮崎","鹿児島","沖縄","オンライン"];
     const rank = (a) => (AREA_ORDER.indexOf(a) + 1) || 99;
     function groupsFor() {
       const list = inCat();
@@ -408,7 +411,11 @@
         status: [["all", "すべて"], ["live", "開催中"], ["soon", "まもなく終了"], ["next", "近日開始"]],
         type: CATS[state.cat].types.filter((t) => list.some((e) => e.type === t)).map((t) => [t, t]),
         area: [...new Set(list.flatMap((e) => e.area))].sort((a, b) => rank(a) - rank(b)).map((a) => [a, a]),
-        org: Object.keys(orgCount).sort((a, b) => orgCount[b] - orgCount[a]).map((o) => [o, `${o} ${orgCount[o]}`]),
+        org: (() => {
+          const total = {}; all.forEach((e) => (total[e.org] = (total[e.org] || 0) + 1));
+          return Object.keys(total).sort((a, b) => (orgCount[b] || 0) - (orgCount[a] || 0) || total[b] - total[a])
+            .map((o) => [o, orgCount[o] ? `${o} ${orgCount[o]}` : o, !orgCount[o]]);
+        })(),
         sort: [["ending", "終了が近い順"], ["starting", "開始が近い順"], ["title", "タイトル順"]],
       };
     }
@@ -421,8 +428,16 @@
       $("g-type").hidden = groups.type.length < 2;
       document.querySelectorAll(".chips").forEach((box) => {
         const g = box.dataset.group; box.replaceChildren();
-        groups[g].forEach(([v, l]) => {
+        groups[g].forEach(([v, l, elsewhere]) => {
           const c = el("button", "chip"); c.type = "button"; c.dataset.v = v;
+          if (elsewhere) {
+            const counts = {}; all.filter((e) => e.org === v).forEach((e) => (counts[e.cat] = (counts[e.cat] || 0) + 1));
+            const k = Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0];
+            c.classList.add("chip--away"); c.append(l, el("small", null, ` ${CATS[k].label}へ`));
+            c.title = `${v} の公演は「${CATS[k].label}」タブにあります`;
+            c.onclick = () => { setCat(k, false); state.org.add(v); syncChips(); render(); };
+            box.append(c); return;
+          }
           if (g === "type") { const sw = el("span", "sw"); sw.style.background = `var(${TC[v]})`; c.append(sw); }
           c.append(l);
           c.onclick = () => {
