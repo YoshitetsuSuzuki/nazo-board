@@ -167,6 +167,24 @@
     footer ul { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
     footer b { color: var(--ink); }
 
+
+    /* Category tabs (公演 / 周遊謎 / おうち謎) */
+    .cats { margin-top: 34px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 720px; }
+    .cat { text-align: left; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line-2); background: rgba(20,20,24,.7); cursor: pointer; display: grid; gap: 2px; transition: border-color .15s, background .15s; min-width: 0; }
+    .cat:hover { border-color: var(--muted); }
+    .cat b { font-size: 16px; font-weight: 900; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .cat b em { font: 500 13px var(--f-en); font-style: normal; color: var(--muted); }
+    .cat small { font-size: 11.5px; color: var(--muted); line-height: 1.5; }
+    .cat[aria-pressed="true"] { border-color: var(--gold); background: var(--gold-dim); }
+    .cat[aria-pressed="true"] b, .cat[aria-pressed="true"] b em { color: var(--gold); }
+    .cat-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 6px; }
+    .cat-head h2 { font-size: 22px; font-weight: 900; }
+    .cat-head p { font-size: 13px; color: var(--muted); }
+    .seg button em { font: 500 11px var(--f-en); font-style: normal; opacity: .6; margin-left: 4px; }
+    .group[hidden] { display: none; }
+    @media (max-width: 720px) {
+      .cats { gap: 6px; } .cat { padding: 10px; } .cat b { font-size: 14px; flex-direction: column; gap: 0; } .cat small { display: none; }
+    }
     @media (max-width: 720px) {
       :root { --bar-h: 56px; }
       .hero h1 { margin-top: 40px; }
@@ -200,18 +218,19 @@
         <p class="stamp">UPDATED <b id="updated">—</b></p>
       </div>
       <h1>いま遊べる謎解きを、<br><span>ひと目で。</span></h1>
-      <p class="hero__sub">リアル脱出ゲームや謎解き公演の開催情報を、主要な団体の公式サイトからまとめました。終了が近い順、エリア、形式で探せます。</p>
+      <p class="hero__sub">リアル脱出ゲームや謎解き公演の開催情報を、主要な団体の公式サイトからまとめました。「公演」「周遊謎」「おうち謎」に分けて、終了が近い順やエリアで探せます。</p>
       <div class="kpis">
         <div class="kpi kpi--live"><b id="c-live">0</b><span>開催中</span></div>
         <div class="kpi kpi--soon"><b id="c-soon">0</b><span>7日以内に終了</span></div>
         <div class="kpi kpi--next"><b id="c-next">0</b><span>近日開始</span></div>
         <div class="kpi"><b id="c-org">0</b><span style="color:var(--muted)">掲載団体</span></div>
       </div>
+      <div class="cats" role="group" aria-label="ジャンル" id="cats"></div>
     </div>
   </header>
 
   <section class="wrap board" aria-labelledby="board-title">
-    <div class="sec-title"><h2 id="board-title"><i>●</i>DEPARTURES — まもなく終了・まもなく開始</h2></div>
+    <div class="sec-title"><h2 id="board-title"><i>●</i>DEPARTURES — <span id="board-cat">公演</span>のまもなく終了・まもなく開始</h2></div>
     <div class="board__panel"><div class="board__scroll">
       <table>
         <thead><tr><th>STATUS</th><th>DATE</th><th>TITLE</th><th>VENUE</th><th>REMAIN</th></tr></thead>
@@ -222,7 +241,7 @@
 
   <div class="bar" id="bar">
     <div class="wrap bar__inner">
-      <div class="seg" role="group" aria-label="開催状況" id="seg"></div>
+      <div class="seg" role="group" aria-label="ジャンル" id="seg"></div>
       <label class="search">
         <span class="sr">キーワード検索</span>
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
@@ -241,7 +260,8 @@
     </div>
     <div class="panel" id="panel" hidden>
       <div class="wrap panel__inner">
-        <div class="group"><span class="group__label">TYPE</span><div class="chips" data-group="type"></div></div>
+        <div class="group"><span class="group__label">STATUS</span><div class="chips" data-group="status"></div></div>
+        <div class="group" id="g-type"><span class="group__label">TYPE</span><div class="chips" data-group="type"></div></div>
         <div class="group"><span class="group__label">AREA</span><div class="chips" data-group="area"></div></div>
         <div class="group"><span class="group__label">ORGANIZER</span><div class="chips" data-group="org"></div></div>
         <div class="group sort-m"><span class="group__label">SORT</span><div class="chips" data-group="sort"></div></div>
@@ -254,6 +274,7 @@
   </div>
 
   <main class="wrap">
+    <div class="cat-head" id="main-top"><h2 id="cat-title"></h2><p id="cat-desc"></p></div>
     <div class="result" id="result" aria-live="polite"></div>
     <div class="grid" id="grid"></div>
   </main>
@@ -281,20 +302,22 @@
     const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
     const safe = (u) => (typeof u === "string" && /^https:\/\//.test(u) ? u : null);
 
+    /* Three separate genres — never mixed in one list */
+    const CATS = {
+      show: { label: "公演", desc: "会場に集まって挑む、ホール型・ルーム型・大型イベント", types: ["公演", "ルーム", "大型"] },
+      walk: { label: "周遊謎", desc: "街や施設を歩きながら、自分のペースで解く謎", types: ["周遊"] },
+      home: { label: "おうち謎", desc: "オンラインや持ち帰りキットで、自宅で遊べる謎", types: ["オンライン", "持ち帰り"] },
+    };
+    const catOf = (t) => Object.keys(CATS).find((k) => CATS[k].types.includes(t)) || "show";
+
     const all = (window.NAZO_EVENTS || []).map((e) => {
       const s = parse(e.start), en = parse(e.end);
       let status = "live";
       if (s && s > today) status = "next"; else if (en && diff(en) <= 7) status = "soon";
-      return { ...e, s, en, status };
+      return { ...e, s, en, status, cat: catOf(e.type) };
     }).filter((e) => !(e.en && e.en < today));
 
-    /* Header numbers */
     $("updated").textContent = fmt(parse(window.NAZO_UPDATED), true);
-    const cnt = (k) => all.filter((e) => e.status === k).length;
-    $("c-live").textContent = cnt("live") + cnt("soon");
-    $("c-soon").textContent = cnt("soon");
-    $("c-next").textContent = cnt("next");
-    $("c-org").textContent = new Set(all.map((e) => e.org)).size;
 
     /* Hero poster strip */
     const posters = $("posters");
@@ -316,73 +339,110 @@
       return "開催中・終了日未定";
     };
 
-    /* Board */
-    const board = $("board");
-    const soonList = all.filter((e) => e.status === "soon" || (e.status === "next" && diff(e.s) <= 14))
-      .sort((a, b) => (a.status === "next" ? a.s : a.en) - (b.status === "next" ? b.s : b.en));
-    if (!soonList.length) { const tr = el("tr"); const td = el("td", null, "該当する公演はありません"); td.colSpan = 5; tr.append(td); board.append(tr); }
-    soonList.forEach((e) => {
-      const nx = e.status === "next";
-      const tr = el("tr");
-      const f = el("td"); f.append(el("span", `flag ${nx ? "flag--start" : "flag--end"}`, nx ? "開始" : "終了"));
-      const t = el("td", "t"); const a = el("a", null, e.title);
-      if (safe(e.url)) { a.href = e.url; a.target = "_blank"; a.rel = "noopener noreferrer"; } t.append(a);
-      tr.append(f, el("td", null, fmt(nx ? e.s : e.en)), t, el("td", null, e.venue.split(" / ")[0]), el("td", `left ${nx ? "left--start" : "left--end"}`, left(e)));
-      board.append(tr);
+    /* State (genre can come from the link: #show / #walk / #home) */
+    const fromHash = location.hash.slice(1);
+    const state = { cat: CATS[fromHash] ? fromHash : "show", status: "all", type: new Set(), area: new Set(), org: new Set(), q: "", sort: "ending" };
+    const inCat = () => all.filter((e) => e.cat === state.cat);
+
+    /* Genre switches: big tabs in the hero + compact tabs in the sticky bar */
+    const catCount = (k) => all.filter((e) => e.cat === k).length;
+    const cats = $("cats"), seg = $("seg");
+    Object.entries(CATS).forEach(([k, c]) => {
+      const big = el("button", "cat"); big.type = "button"; big.dataset.v = k;
+      const b = el("b", null, c.label); b.append(el("em", null, `${catCount(k)}件`));
+      big.append(b, el("small", null, c.desc));
+      big.onclick = () => setCat(k, true);
+      cats.append(big);
+      const sm = el("button", null, c.label); sm.type = "button"; sm.dataset.v = k;
+      sm.append(el("em", null, String(catCount(k))));
+      sm.onclick = () => setCat(k, false);
+      seg.append(sm);
     });
 
-    /* Filters */
-    const uniq = (a) => [...new Set(a)];
-    const TYPES = ["公演", "ルーム", "周遊", "大型", "オンライン", "持ち帰り"];
+    function setCat(k, fromHero) {
+      state.cat = k; state.type.clear(); state.area.clear(); state.org.clear();
+      try { history.replaceState(null, "", "#" + k); } catch (_) {}
+      buildChips(); render();
+      if (!fromHero) { const top = $("main-top").getBoundingClientRect().top + scrollY - 70; if (scrollY > top) scrollTo({ top }); }
+    }
+
+    /* Board + numbers follow the selected genre */
+    function renderTop() {
+      const list = inCat();
+      const cnt = (s) => list.filter((e) => e.status === s).length;
+      $("c-live").textContent = cnt("live") + cnt("soon");
+      $("c-soon").textContent = cnt("soon");
+      $("c-next").textContent = cnt("next");
+      $("c-org").textContent = new Set(list.map((e) => e.org)).size;
+      $("board-cat").textContent = CATS[state.cat].label;
+      const board = $("board"); board.replaceChildren();
+      const rows = list.filter((e) => e.status === "soon" || (e.status === "next" && diff(e.s) <= 14))
+        .sort((a, b) => (a.status === "next" ? a.s : a.en) - (b.status === "next" ? b.s : b.en));
+      if (!rows.length) { const tr = el("tr"); const td = el("td", null, "この2週間で終了・開始する公演はありません"); td.colSpan = 5; tr.append(td); board.append(tr); }
+      rows.forEach((e) => {
+        const nx = e.status === "next";
+        const tr = el("tr");
+        const f = el("td"); f.append(el("span", `flag ${nx ? "flag--start" : "flag--end"}`, nx ? "開始" : "終了"));
+        const t = el("td", "t"); const a = el("a", null, e.title);
+        if (safe(e.url)) { a.href = e.url; a.target = "_blank"; a.rel = "noopener noreferrer"; } t.append(a);
+        tr.append(f, el("td", null, fmt(nx ? e.s : e.en)), t, el("td", null, e.venue.split(" / ")[0]), el("td", `left ${nx ? "left--start" : "left--end"}`, left(e)));
+        board.append(tr);
+      });
+      document.querySelectorAll("#cats .cat, #seg button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === state.cat)));
+      $("cat-title").textContent = CATS[state.cat].label;
+      $("cat-desc").textContent = CATS[state.cat].desc;
+    }
+
+    /* Filter chips (rebuilt per genre so only relevant choices appear) */
     const TC = { "公演": "--t-show", "ルーム": "--t-room", "周遊": "--t-walk", "大型": "--t-big", "オンライン": "--t-online", "持ち帰り": "--t-kit" };
     const AREA_ORDER = ["北海道", "宮城", "東京", "神奈川", "埼玉", "千葉", "愛知", "石川", "三重", "京都", "大阪", "兵庫", "広島", "福岡", "オンライン"];
-    const areas = uniq(all.flatMap((e) => e.area)).sort((a, b) => ((AREA_ORDER.indexOf(a) + 1) || 99) - ((AREA_ORDER.indexOf(b) + 1) || 99));
-    const orgCount = {}; all.forEach((e) => (orgCount[e.org] = (orgCount[e.org] || 0) + 1));
-    const state = { status: "all", type: new Set(), area: new Set(), org: new Set(), q: "", sort: "ending" };
-
-    const segOpts = [["all", "すべて"], ["live", "開催中"], ["soon", "まもなく終了"], ["next", "近日開始"]];
-    const seg = $("seg");
-    segOpts.forEach(([v, l]) => {
-      const b = el("button", null, l); b.type = "button"; b.dataset.v = v; b.setAttribute("aria-pressed", String(v === "all"));
-      b.onclick = () => { state.status = v; seg.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); render(); };
-      seg.append(b);
-    });
-
-    const groups = {
-      type: TYPES.filter((t) => all.some((e) => e.type === t)).map((t) => [t, t]),
-      area: areas.map((a) => [a, a]),
-      org: Object.keys(orgCount).sort((a, b) => orgCount[b] - orgCount[a]).map((o) => [o, `${o} ${orgCount[o]}`]),
-      sort: [["ending", "終了が近い順"], ["starting", "開始が近い順"], ["title", "タイトル順"]],
-    };
+    const rank = (a) => (AREA_ORDER.indexOf(a) + 1) || 99;
+    function groupsFor() {
+      const list = inCat();
+      const orgCount = {}; list.forEach((e) => (orgCount[e.org] = (orgCount[e.org] || 0) + 1));
+      return {
+        status: [["all", "すべて"], ["live", "開催中"], ["soon", "まもなく終了"], ["next", "近日開始"]],
+        type: CATS[state.cat].types.filter((t) => list.some((e) => e.type === t)).map((t) => [t, t]),
+        area: [...new Set(list.flatMap((e) => e.area))].sort((a, b) => rank(a) - rank(b)).map((a) => [a, a]),
+        org: Object.keys(orgCount).sort((a, b) => orgCount[b] - orgCount[a]).map((o) => [o, `${o} ${orgCount[o]}`]),
+        sort: [["ending", "終了が近い順"], ["starting", "開始が近い順"], ["title", "タイトル順"]],
+      };
+    }
+    const isOn = (g, v) => (g === "sort" ? state.sort === v : g === "status" ? state.status === v : state[g].has(v));
     const syncChips = () => document.querySelectorAll(".chips").forEach((box) => {
-      const g = box.dataset.group;
-      box.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", String(g === "sort" ? state.sort === c.dataset.v : state[g].has(c.dataset.v))));
+      box.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", String(isOn(box.dataset.group, c.dataset.v))));
     });
-    document.querySelectorAll(".chips").forEach((box) => {
-      const g = box.dataset.group;
-      groups[g].forEach(([v, l]) => {
-        const c = el("button", "chip"); c.type = "button"; c.dataset.v = v;
-        if (g === "type") { const sw = el("span", "sw"); sw.style.background = `var(${TC[v]})`; c.append(sw); }
-        c.append(l);
-        c.onclick = () => {
-          if (g === "sort") { state.sort = v; $("sort").value = v; }
-          else state[g].has(v) ? state[g].delete(v) : state[g].add(v);
-          syncChips(); render();
-        };
-        box.append(c);
+    function buildChips() {
+      const groups = groupsFor();
+      $("g-type").hidden = groups.type.length < 2;
+      document.querySelectorAll(".chips").forEach((box) => {
+        const g = box.dataset.group; box.replaceChildren();
+        groups[g].forEach(([v, l]) => {
+          const c = el("button", "chip"); c.type = "button"; c.dataset.v = v;
+          if (g === "type") { const sw = el("span", "sw"); sw.style.background = `var(${TC[v]})`; c.append(sw); }
+          c.append(l);
+          c.onclick = () => {
+            if (g === "sort") { state.sort = v; $("sort").value = v; }
+            else if (g === "status") state.status = v;
+            else state[g].has(v) ? state[g].delete(v) : state[g].add(v);
+            syncChips(); render();
+          };
+          box.append(c);
+        });
       });
-    });
-    syncChips();
+      syncChips();
+    }
 
     const panel = $("panel"), btn = $("btn-filter");
     const setPanel = (open) => { panel.hidden = !open; btn.setAttribute("aria-expanded", String(open)); };
     btn.onclick = () => setPanel(panel.hidden);
-    $("apply").onclick = () => { setPanel(false); const top = $("result").getBoundingClientRect().top + scrollY - 80; if (scrollY > top) scrollTo({ top }); };
-    $("reset").onclick = () => { ["type", "area", "org"].forEach((g) => state[g].clear()); syncChips(); render(); };
+    $("apply").onclick = () => { setPanel(false); const top = $("main-top").getBoundingClientRect().top + scrollY - 70; if (scrollY > top) scrollTo({ top }); };
+    $("reset").onclick = () => { state.status = "all"; ["type", "area", "org"].forEach((g) => state[g].clear()); syncChips(); render(); };
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") setPanel(false); });
     document.addEventListener("click", (e) => { if (!panel.hidden && !$("bar").contains(e.target)) setPanel(false); });
     $("q").addEventListener("input", (e) => { state.q = e.target.value.trim().toLowerCase(); render(); });
     $("sort").addEventListener("change", (e) => { state.sort = e.target.value; syncChips(); render(); });
+    window.addEventListener("hashchange", () => { const k = location.hash.slice(1); if (CATS[k] && k !== state.cat) setCat(k, true); });
 
     const FAR = new Date(9999, 0, 1), NEAR = new Date(0);
     const sorters = {
@@ -390,12 +450,13 @@
       starting: (a, b) => (b.status === "next") - (a.status === "next") || (a.s || NEAR) - (b.s || NEAR) || a.title.localeCompare(b.title, "ja"),
       title: (a, b) => a.title.localeCompare(b.title, "ja"),
     };
-
+    const STATUS = { live: "開催中", soon: "まもなく終了", next: "近日開始" };
     const pin = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>';
     const grid = $("grid"), result = $("result"), badge = $("badge");
 
     function render() {
-      const list = all.filter((e) =>
+      renderTop();
+      const list = inCat().filter((e) =>
         (state.status === "all" || e.status === state.status || (state.status === "live" && e.status === "soon")) &&
         (!state.type.size || state.type.has(e.type)) &&
         (!state.area.size || e.area.some((a) => state.area.has(a))) &&
@@ -403,15 +464,16 @@
         (!state.q || [e.title, e.venue, e.org, e.collab || "", e.note || ""].join(" ").toLowerCase().includes(state.q))
       ).sort(sorters[state.sort]);
 
-      const active = state.type.size + state.area.size + state.org.size;
+      const active = state.type.size + state.area.size + state.org.size + (state.status !== "all" ? 1 : 0);
       badge.hidden = !active; badge.textContent = active;
 
-      result.replaceChildren(el("b", null, String(list.length)), ` 件 / 全${all.length}件`);
-      ["type", "area", "org"].forEach((g) => state[g].forEach((v) => {
-        const p = el("button", "pill", v); p.type = "button"; p.setAttribute("aria-label", `${v} の条件を外す`);
-        p.append(el("span", null, "×")); p.onclick = () => { state[g].delete(v); syncChips(); render(); };
-        result.append(p);
-      }));
+      result.replaceChildren(el("b", null, String(list.length)), ` 件 / ${CATS[state.cat].label} 全${inCat().length}件`);
+      const addPill = (label, off) => {
+        const p = el("button", "pill", label); p.type = "button"; p.setAttribute("aria-label", `${label} の条件を外す`);
+        p.append(el("span", null, "×")); p.onclick = () => { off(); syncChips(); render(); }; result.append(p);
+      };
+      if (state.status !== "all") addPill(STATUS[state.status], () => (state.status = "all"));
+      ["type", "area", "org"].forEach((g) => state[g].forEach((v) => addPill(v, () => state[g].delete(v))));
 
       grid.replaceChildren();
       if (!list.length) { grid.append(el("div", "none", "条件に合う公演が見つかりませんでした。条件を減らしてみてください。")); return; }
@@ -426,7 +488,7 @@
           img.src = e.image; ph.hidden = true; po.append(img);
         }
         po.append(ph);
-        po.append(el("span", `st st--${e.status}`, { live: "開催中", soon: "まもなく終了", next: "近日開始" }[e.status]));
+        po.append(el("span", `st st--${e.status}`, STATUS[e.status]));
         const w = el("div", "when"); w.append(el("span", null, period(e)));
         const lt = left(e); if (lt) w.append(el("span", `left${e.status === "soon" ? " left--soon" : e.status === "next" ? " left--next" : ""}`, lt));
         po.append(w);
@@ -439,6 +501,7 @@
         grid.append(c);
       });
     }
+    buildChips();
     render();
   })();
   </script>
