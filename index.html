@@ -287,6 +287,10 @@
     .legend i { width: 10px; height: 10px; border-radius: 3px; }
     .chip[hidden] { display: none; }
     .chip--more { font-weight: 700; color: var(--next); border-style: dashed; }
+    .stu { display: inline-block; padding: 0 6px; border-radius: 4px; background: #bfe3ff; color: #0f2a44; font-size: 10.5px; font-weight: 800; line-height: 1.7; letter-spacing: .04em; white-space: nowrap; }
+    .stu-line { margin: 2px 0 -2px; }
+    .chip .stu { margin-right: 6px; font-size: 10px; }
+    .chip--stu { font-weight: 700; }
     .chip--region { font-weight: 700; border-style: solid; border-color: var(--muted); }
     .chips .divider { flex-basis: 100%; height: 0; }
     .go { margin-top: 4px; font-size: 12.5px; font-weight: 700; color: var(--gold); display: inline-flex; align-items: center; gap: 4px; }
@@ -488,6 +492,8 @@
     const catOf = (t) => Object.keys(CATS).find((k) => CATS[k].types.includes(t)) || "show";
 
     if (!Array.isArray(window.NAZO_EVENTS)) { $("grid").append(el("div", "none", "公演データを読み込めませんでした。時間をおいて再読み込みしてください。")); }
+    const STUDENT = window.NAZO_STUDENT || {};
+    const isStu = (e) => Object.prototype.hasOwnProperty.call(STUDENT, e.org);
     const all = (window.NAZO_EVENTS || []).map((e) => {
       const s = parse(e.start), en = parse(e.end);
       let status = "live";
@@ -549,7 +555,7 @@
     /* Search that forgives notation: ｶﾀｶﾅ/カタカナ/ひらがな, 全角/半角, 大文字/小文字, and several words at once */
     const norm = (s) => String(s || "").normalize("NFKC").toLowerCase().replace(/[\u30a1-\u30f6]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60)).replace(/[\s・･\-‐ー－〜~!！?？「」『』【】()（）]/g, " ").replace(/\s+/g, " ").trim();
     const hayCache = new WeakMap();
-    const hay = (e) => { let s = hayCache.get(e); if (!s) { s = norm([e.title, e.venue, e.org, e.collab || "", e.note || "", (e.area || []).join(" "), e.type].join(" ")).replace(/ /g, ""); hayCache.set(e, s); } return s; };
+    const hay = (e) => { let s = hayCache.get(e); if (!s) { s = norm([e.title, e.venue, e.org, e.collab || "", e.note || "", (e.area || []).join(" "), e.type, isStu(e) ? "学生団体 学生 " + STUDENT[e.org] : ""].join(" ")).replace(/ /g, ""); hayCache.set(e, s); } return s; };
     const matchQ = (e) => state.q.split(" ").filter(Boolean).every((w) => hay(e).includes(w.replace(/(都|府|県)$/, "")));
 
     /* Shareable links: ?area=首都圏&status=next&q=…#walk (overrides saved prefs when present) */
@@ -562,6 +568,7 @@
       if (areas.length) u.set("area", areas.join(","));
       if (state.status !== "all") u.set("status", state.status);
       if (state.org.size) u.set("org", [...state.org].join(","));
+      if (state.student) u.set("student", "1");
       if (state.q) u.set("q", $("q").value.trim());
       const qs = u.toString();
       try { history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + "#" + state.cat); } catch (_) {}
@@ -573,13 +580,14 @@
     const startCat = CATS[fromHash] ? fromHash : (CATS[saved.cat] ? saved.cat : "show");
     const state = { cat: startCat, status: ["all", "live", "soon", "next"].includes(saved.status) ? saved.status : "all",
       type: new Set(saved.cat === startCat ? saved.type || [] : []), area: new Set(saved.area || []),
-      org: new Set(saved.cat === startCat ? saved.org || [] : []), q: "", sort: ["ending", "starting", "title"].includes(saved.sort) ? saved.sort : "ending" };
+      org: new Set(saved.cat === startCat ? saved.org || [] : []), student: !!saved.student, q: "", sort: ["ending", "starting", "title"].includes(saved.sort) ? saved.sort : "ending" };
     let boardAll = false;
     if (params.has("area")) { state.area = new Set(params.get("area").split(",").flatMap((a) => (REGIONS[a] ? REGIONS[a] : [a.replace(/(都|府|県)$/, "")]))); }
     if (["live", "soon", "next"].includes(params.get("status"))) state.status = params.get("status");
+    if (params.get("student") === "1") state.student = true;
     if (params.has("org")) state.org = new Set(params.get("org").split(","));
     if (params.has("q")) { $("q").value = params.get("q"); state.q = norm(params.get("q")); }
-    const savePrefs = () => { try { localStorage.setItem(PKEY, JSON.stringify({ cat: state.cat, status: state.status, sort: state.sort, area: [...state.area], type: [...state.type], org: [...state.org] })); } catch (_) {} };
+    const savePrefs = () => { try { localStorage.setItem(PKEY, JSON.stringify({ cat: state.cat, status: state.status, sort: state.sort, area: [...state.area], type: [...state.type], org: [...state.org], student: state.student })); } catch (_) {} };
 
     const inCat = () => all.filter((e) => e.cat === state.cat);
 
@@ -713,7 +721,7 @@
     const isOn = (g, v) => (g === "sort" ? state.sort === v : g === "status" ? state.status === v : state[g].has(v));
     const syncChips = () => document.querySelectorAll(".chips").forEach((box) => {
       box.querySelectorAll(".chip").forEach((c) => {
-        const on = c.dataset.region ? (() => { const ps = regionPrefs(c.dataset.region); return ps.length > 0 && ps.every((p) => state.area.has(p)); })() : isOn(box.dataset.group, c.dataset.v);
+        const on = c.id === "chip-student" ? !!state.student : c.dataset.region ? (() => { const ps = regionPrefs(c.dataset.region); return ps.length > 0 && ps.every((p) => state.area.has(p)); })() : isOn(box.dataset.group, c.dataset.v);
         c.setAttribute("aria-pressed", String(on));
       });
     });
@@ -735,8 +743,15 @@
             box.append(el("span", "divider"));
           }
         }
+        if (g === "org" && Object.keys(STUDENT).length) {
+          const sc = el("button", "chip chip--stu"); sc.type = "button"; sc.id = "chip-student";
+          sc.append(el("span", "stu", "学生"), "学生団体のみ");
+          sc.onclick = () => { state.student = !state.student; syncChips(); render(); };
+          box.append(sc, el("span", "divider"));
+        }
         groups[g].forEach(([v, l, elsewhere]) => {
           const c = el("button", "chip"); c.type = "button"; c.dataset.v = v;
+          if (g === "org" && STUDENT[v]) c.append(el("span", "stu", "学生"));
           if (elsewhere) {
             const counts = {}; all.filter((e) => e.org === v).forEach((e) => (counts[e.cat] = (counts[e.cat] || 0) + 1));
             const k = Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0];
@@ -770,7 +785,7 @@
     const setPanel = (open) => { panel.hidden = !open; btn.setAttribute("aria-expanded", String(open)); };
     btn.onclick = () => setPanel(panel.hidden);
     $("apply").onclick = () => { setPanel(false); const top = $("main-top").getBoundingClientRect().top + scrollY - 70; if (scrollY > top) scrollTo({ top }); };
-    $("reset").onclick = () => { state.status = "all"; ["type", "area", "org"].forEach((g) => state[g].clear()); syncChips(); render(); };
+    $("reset").onclick = () => { state.status = "all"; state.student = false; ["type", "area", "org"].forEach((g) => state[g].clear()); syncChips(); render(); };
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") setPanel(false); });
     document.addEventListener("click", (e) => { if (!panel.hidden && !$("bar").contains(e.target)) setPanel(false); });
     $("q").addEventListener("input", (e) => { state.q = norm(e.target.value); syncURL(); render(); });
@@ -800,10 +815,11 @@
         (!state.type.size || state.type.has(e.type)) &&
         (!state.area.size || e.area.some((a) => state.area.has(a) || a === "オンライン")) &&
         (!state.org.size || state.org.has(e.org)) &&
+        (!state.student || isStu(e)) &&
         (!state.q || matchQ(e))
       ).sort(sorters[state.sort]);
 
-      const active = state.type.size + state.area.size + state.org.size + (state.status !== "all" ? 1 : 0);
+      const active = state.type.size + state.area.size + state.org.size + (state.status !== "all" ? 1 : 0) + (state.student ? 1 : 0);
       badge.hidden = !active; badge.textContent = active;
 
       result.replaceChildren(el("b", null, String(list.length)), ` 件 / ${CATS[state.cat].label} 全${inCat().length}件`);
@@ -816,6 +832,7 @@
       Object.keys(REGIONS).forEach((r) => { const ps = REGIONS[r].filter((p) => state.area.has(p)); if (ps.length >= 2 && REGIONS[r].every((p) => state.area.has(p) || !all.some((e) => e.area.includes(p)))) { ps.forEach((p) => covered.add(p)); addPill(r, () => ps.forEach((p) => state.area.delete(p))); } });
       state.area.forEach((v) => { if (!covered.has(v)) addPill(v, () => state.area.delete(v)); });
       ["type", "org"].forEach((g) => state[g].forEach((v) => addPill(v, () => state[g].delete(v))));
+      if (state.student) addPill("学生団体のみ", () => { state.student = false; });
       savePrefs(); syncURL();
       if (active) { const sn = el("span", "saved-note", "この条件は次回も保持されます"); result.append(sn); }
       const sh = el("button", "share", active || state.q ? "この条件をシェア" : "このページをシェア"); sh.type = "button";
@@ -860,6 +877,7 @@
         const body = el("div", "card__body");
         const meta = el("div", "meta"); meta.append(el("span", "type", e.type), el("span", null, e.org));
         body.append(meta, el("h3", null, e.title));
+        if (isStu(e)) { const b = el("p", "stu-line"); b.append(el("span", "stu", `学生団体・${STUDENT[e.org]}`)); meta.after(b); }
         if (e.collab) body.append(el("p", "collab", `× ${e.collab}`));
         const v = el("p", "venue"); v.innerHTML = pin; v.append(el("span", null, e.venue)); body.append(v);
         if (safe(e.url)) { body.append(el("span", "go", "公式ページ ↗")); c.setAttribute("aria-label", `${e.title}（${e.org}の公式ページを新しいタブで開く）`); }
