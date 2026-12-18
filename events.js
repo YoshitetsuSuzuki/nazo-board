@@ -218,4 +218,15 @@ window.NAZO_EVENTS = [
   // ---------- クロネコキューブ ----------
   { title: "落第忍者なぞとき街巡り", org: "クロネコキューブ", venue: "尼崎市内", area: ["兵庫"], type: "周遊", collab: "落第忍者乱太郎", start: "2026-12-03", end: "2027-06-30", note: "原作者の地元・尼崎を巡るコラボ謎解き。", url: "https://www.blackcats-cube.com/event/amagasaki-rantaro/", image: "https://image.jimcdn.com/app/cms/image/transf/dimension=1940x10000:format=png/path/s186e59215f7cc695/image/i116ad5aa3f928fda/version/1796697509/image.png" },
   { title: "光の勇者とシマディアの剣", org: "クロネコキューブ", venue: "志摩グリーンアドベンチャー", area: ["三重"], type: "周遊", start: "2026-04-24", end: null, note: "自然公園を巡って5つのオーブの謎を解く家族向け周遊型。", url: "https://www.blackcats-cube.com/event/shima-gad-nazo/", image: "https://image.jimcdn.com/app/cms/image/transf/none/path/s186e59215f7cc695/image/i419901cf082af34b/version/1777725853/image.png" },
+
+  // ---------- Far&Near（ファーニャー） ----------
+  { title: "役立たずのいる無人島からの脱出", org: "Far&Near（ファーニャー）", venue: "ファーニャー南新宿店（代々木）", area: ["東京"], type: "公演", start: "2026-10-09", end: "2026-12-27", note: "100〜120分・1〜4人のホール型。残席わずか。", url: "https://escape.id/farnear-org/e-Wk4mZp/", image: "https://static.escape.id/i/o/farnear/dR94Wq9DnQ4YqvZlyJM79yz3GHNGqQWW.png" },
+  { title: "てまり唄殺人事件からの脱出｜見立て犯サイド", org: "Far&Near（ファーニャー）", venue: "ファーニャー南新宿店（代々木）", area: ["東京"], type: "公演", start: "2027-01-08", end: "2027-01-31", note: "犯人側の視点で挑む「ヴィランサイド」シリーズ。チケット発売中。", url: "https://escape.id/farnear-org/e-LYuF3R/", image: "https://static.escape.id/i/o/farnear/M6jCqUcjyt3Eqq5igGFrSD9JJbt15UEH.png" },
+
+  // ---------- XEOXY（ゼオクシー） ----------
+  { title: "TABOO 6", org: "XEOXY（ゼオクシー）", venue: "XEOXY 3F（西新宿）", area: ["東京"], type: "公演", start: "2026-12-11", end: "2026-12-20", note: "約120分・1〜6人のホール型。完売。", url: "https://escape.id/xeoxy-org/e-taboo6_1/", image: "https://static.escape.id/i/o/xeoxy/RI46v3zJpMRGbZDlCQ7IxvEcVCmnPMc8.png" },
+  { title: "TABOO 7", org: "XEOXY（ゼオクシー）", venue: "XEOXY 3F（西新宿）", area: ["東京"], type: "公演", start: "2026-12-25", end: "2026-12-27", note: "約130分・1〜6人のホール型。3日間限定で完売。", url: "https://escape.id/xeoxy-org/e-taboo7_1/", image: "https://static.escape.id/i/o/xeoxy/gByQ1Nas3UYkAOHcnyRZdIB3BnEa6B9Y.png" },
+  { title: "TABOO 8", org: "XEOXY（ゼオクシー）", venue: "XEOXY 3F（西新宿）", area: ["東京"], type: "公演", start: "2026-12-28", end: "2027-01-11", note: "TABOOシリーズ最新作。約120分・1〜6人のホール型。", url: "https://escape.id/xeoxy-org/e-taboo8_1/", image: "https://static.escape.id/i/o/xeoxy/8AvZYchV1iAmzBbpBpk4u00nMCQCWEj3.png" },
+  { title: "RE:BOOT", org: "XEOXY（ゼオクシー）", venue: "XEOXY 2F（西新宿）", area: ["東京"], type: "ルーム", start: "2026-11-18", end: "2027-01-11", note: "1チーム貸切のルーム型。約90分・1〜6人。残席わずか。", url: "https://escape.id/xeoxy-org/e-re-boot/", image: "https://static.escape.id/i/o/xeoxy/HSONurkPi3Q0RGTRhiSfIM4nyhf0DTyD.png" },
+  { title: "わいわい動物園からの脱出", org: "XEOXY（ゼオクシー）", venue: "XEOXY 3F（西新宿）", area: ["東京"], type: "公演", start: "2027-01-15", end: "2027-02-28", note: "約120分・1〜4人のホール型。チケット発売中。", url: "https://escape.id/xeoxy-org/e-zoo/", image: "https://static.escape.id/i/o/xeoxy/pSvjoRsU7dcLjAA3LdOcdmJXjlS0RBcw.png" },
 ];
