@@ -3,10 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>NAZO NAVI｜いま遊べる謎解き公演まとめ</title>
-  <meta name="description" content="いま開催中・もうすぐ始まる謎解き公演・リアル脱出ゲームを、エリア・形式・終了日でまとめて探せる非公式ナビ。">
-  <meta property="og:title" content="NAZO NAVI｜いま遊べる謎解き公演まとめ">
-  <meta property="og:description" content="開催中・まもなく終了・近日開始の謎解き公演をひと目で。">
+  <title>NAZO NAVI｜いま遊べる謎解き・リアル脱出ゲームまとめ（開催中・開始予定）</title>
+  <meta name="description" content="開催中・これから始まる謎解き公演、リアル脱出ゲーム、周遊謎、おうち謎を、エリア・形式・終了日でまとめて探せる非公式ナビ。SCRAP、東京ミステリーサーカス、よだかのレコード、タカラッシュ、NAZO×NAZO劇団など130団体以上を掲載。">
+  <link rel="canonical" href="https://yoshitetsusuzuki.github.io/nazo-navi/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NAZO NAVI">
+  <meta property="og:url" content="https://yoshitetsusuzuki.github.io/nazo-navi/">
+  <meta property="og:title" content="NAZO NAVI｜いま遊べる謎解きを、ひと目で。">
+  <meta property="og:description" content="開催中・まもなく終了・開始予定の謎解き公演、リアル脱出ゲーム、周遊謎をエリア別にまとめた非公式ナビ。">
+  <meta property="og:image" content="https://yoshitetsusuzuki.github.io/nazo-navi/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NAZO NAVI｜いま遊べる謎解きを、ひと目で。">
+  <meta name="twitter:description" content="開催中・開始予定の謎解き公演・リアル脱出ゲーム・周遊謎をエリア別にまとめた非公式ナビ。">
+  <meta name="twitter:image" content="https://yoshitetsusuzuki.github.io/nazo-navi/og.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="NAZO NAVI">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"NAZO NAVI","alternateName":"なぞなび","url":"https://yoshitetsusuzuki.github.io/nazo-navi/","inLanguage":"ja","description":"開催中・開始予定の謎解き公演、リアル脱出ゲーム、周遊謎をまとめた非公式ナビ"}</script>
   <meta name="theme-color" content="#0a0a0c" id="meta-theme">
   <script>
     /* Theme: saved choice wins, otherwise follow the device setting. Runs before paint to avoid a flash. */
@@ -120,6 +136,11 @@
     .more--board { display: block; margin: 12px auto 0; }
     .more--board[hidden] { display: none; }
     .saved-note { font-size: 12px; color: var(--muted); }
+    .share { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--bg-2); cursor: pointer; font-size: 12.5px; font-weight: 700; color: var(--ink); }
+    .share:hover { border-color: var(--gold); color: var(--gold); }
+    .share::before { content: "↗"; font-weight: 900; }
+    .toast { position: fixed; left: 50%; bottom: 28px; z-index: 80; transform: translate(-50%, 20px); opacity: 0; padding: 10px 18px; border-radius: 999px; background: var(--ink); color: var(--bg); font-size: 14px; font-weight: 700; transition: opacity .25s, transform .25s; box-shadow: var(--shadow); }
+    .toast.on { opacity: 1; transform: translate(-50%, 0); }
     .saved-note button { margin-left: 6px; }
     .up-month { flex: 0 0 300px; min-width: 0; overflow: hidden; scroll-snap-align: center; background: var(--tile); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
     .up-month h3 { margin: 0 0 10px; font: 700 15px var(--f-en); color: var(--next); letter-spacing: .06em; display: flex; justify-content: space-between; }
@@ -417,6 +438,7 @@
     </div>
   </div>
 
+  <noscript><p class="wrap" style="padding:24px 0">NAZO NAVI を表示するには JavaScript を有効にしてください。</p></noscript>
   <main class="wrap">
     <div class="cat-head" id="main-top"><h2 id="cat-title"></h2><p id="cat-desc"></p></div>
     <div class="legend" id="legend" aria-label="形式の色"></div>
@@ -427,6 +449,7 @@
   <footer>
     <div class="wrap">
       <p><b>NAZO NAVI は非公式のまとめサイトです。</b>掲載している各公演の主催団体とは関係ありません。掲載の修正・削除は<a class="foot-link" href="#contact">こちら</a>からご依頼いただけます。</p>
+      <p><a class="foot-link" href="about.html">このサイトについて・利用上の注意・プライバシー</a></p>
       <div class="contact" id="contact">
         <h2>掲載内容の修正・削除のご依頼</h2>
         <p>主催者・権利者の方で、掲載内容の修正や削除（画像を含む）をご希望の場合は、下のフォームからご連絡ください。確認のうえ、速やかに対応いたします。日程の誤りや、掲載されていない公演の情報提供も歓迎しています。</p>
@@ -463,6 +486,7 @@
     };
     const catOf = (t) => Object.keys(CATS).find((k) => CATS[k].types.includes(t)) || "show";
 
+    if (!Array.isArray(window.NAZO_EVENTS)) { $("grid").append(el("div", "none", "公演データを読み込めませんでした。時間をおいて再読み込みしてください。")); }
     const all = (window.NAZO_EVENTS || []).map((e) => {
       const s = parse(e.start), en = parse(e.end);
       let status = "live";
@@ -514,6 +538,34 @@
 
     /* State (genre can come from the link: #show / #walk / #home) */
     /* Remember the reader's filters (area, status, sort, genre, and type/org within the genre) */
+    /* Regions: one tap selects every prefecture of the region that has events */
+    const REGIONS = {
+      "首都圏": ["東京", "神奈川", "千葉", "埼玉"], "北関東": ["茨城", "栃木", "群馬"], "北海道・東北": ["北海道", "青森", "岩手", "宮城", "秋田", "山形", "福島"],
+      "東海": ["愛知", "静岡", "岐阜", "三重"], "北陸・甲信越": ["新潟", "富山", "石川", "福井", "山梨", "長野"],
+      "関西": ["大阪", "京都", "兵庫", "奈良", "滋賀", "和歌山"], "中国・四国": ["鳥取", "島根", "岡山", "広島", "山口", "徳島", "香川", "愛媛", "高知"],
+      "九州・沖縄": ["福岡", "佐賀", "長崎", "熊本", "大分", "宮崎", "鹿児島", "沖縄"],
+    };
+    /* Search that forgives notation: ｶﾀｶﾅ/カタカナ/ひらがな, 全角/半角, 大文字/小文字, and several words at once */
+    const norm = (s) => String(s || "").normalize("NFKC").toLowerCase().replace(/[\u30a1-\u30f6]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60)).replace(/[\s・･\-‐ー－〜~!！?？「」『』【】()（）]/g, " ").replace(/\s+/g, " ").trim();
+    const hayCache = new WeakMap();
+    const hay = (e) => { let s = hayCache.get(e); if (!s) { s = norm([e.title, e.venue, e.org, e.collab || "", e.note || "", (e.area || []).join(" "), e.type].join(" ")).replace(/ /g, ""); hayCache.set(e, s); } return s; };
+    const matchQ = (e) => state.q.split(" ").filter(Boolean).every((w) => hay(e).includes(w.replace(/(都|府|県)$/, "")));
+
+    /* Shareable links: ?area=首都圏&status=next&q=…#walk (overrides saved prefs when present) */
+    const params = new URLSearchParams(location.search);
+    const syncURL = () => {
+      const u = new URLSearchParams();
+      const rs = Object.keys(REGIONS).filter((r) => REGIONS[r].every((p) => state.area.has(p)));
+      const covered = new Set(rs.flatMap((r) => REGIONS[r]));
+      const areas = [...rs, ...[...state.area].filter((a) => !covered.has(a))];
+      if (areas.length) u.set("area", areas.join(","));
+      if (state.status !== "all") u.set("status", state.status);
+      if (state.org.size) u.set("org", [...state.org].join(","));
+      if (state.q) u.set("q", $("q").value.trim());
+      const qs = u.toString();
+      try { history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + "#" + state.cat); } catch (_) {}
+    };
+
     const PKEY = "nazo-prefs";
     let saved = {}; try { saved = JSON.parse(localStorage.getItem(PKEY) || "{}") || {}; } catch (_) {}
     const fromHash = location.hash.slice(1);
@@ -522,8 +574,12 @@
       type: new Set(saved.cat === startCat ? saved.type || [] : []), area: new Set(saved.area || []),
       org: new Set(saved.cat === startCat ? saved.org || [] : []), q: "", sort: ["ending", "starting", "title"].includes(saved.sort) ? saved.sort : "ending" };
     let boardAll = false;
+    if (params.has("area")) { state.area = new Set(params.get("area").split(",").flatMap((a) => (REGIONS[a] ? REGIONS[a] : [a.replace(/(都|府|県)$/, "")]))); }
+    if (["live", "soon", "next"].includes(params.get("status"))) state.status = params.get("status");
+    if (params.has("org")) state.org = new Set(params.get("org").split(","));
+    if (params.has("q")) { $("q").value = params.get("q"); state.q = norm(params.get("q")); }
     const savePrefs = () => { try { localStorage.setItem(PKEY, JSON.stringify({ cat: state.cat, status: state.status, sort: state.sort, area: [...state.area], type: [...state.type], org: [...state.org] })); } catch (_) {} };
-    if (location.hash.slice(1) !== state.cat) { try { history.replaceState(null, "", "#" + state.cat); } catch (_) {} }
+
     const inCat = () => all.filter((e) => e.cat === state.cat);
 
     /* Genre switches: big tabs in the hero + compact tabs in the sticky bar */
@@ -543,7 +599,6 @@
 
     function setCat(k, fromHero) {
       state.cat = k; state.type.clear(); state.org.clear(); boardAll = false;
-      try { history.replaceState(null, "", "#" + k); } catch (_) {}
       buildChips(); render();
       if (!fromHero) { const top = $("main-top").getBoundingClientRect().top + scrollY - 70; if (scrollY > top) scrollTo({ top }); }
     }
@@ -637,13 +692,6 @@
     const TC = { "公演": "--t-show", "ルーム": "--t-room", "周遊": "--t-walk", "大型": "--t-big", "オンライン": "--t-online", "持ち帰り": "--t-kit" };
     const AREA_ORDER = ["北海道","青森","岩手","宮城","秋田","山形","福島","茨城","栃木","群馬","埼玉","千葉","東京","神奈川","新潟","富山","石川","福井","山梨","長野","岐阜","静岡","愛知","三重","滋賀","京都","大阪","兵庫","奈良","和歌山","鳥取","島根","岡山","広島","山口","徳島","香川","愛媛","高知","福岡","佐賀","長崎","熊本","大分","宮崎","鹿児島","沖縄","オンライン"];
     const rank = (a) => (AREA_ORDER.indexOf(a) + 1) || 99;
-    /* Regions: one tap selects every prefecture of the region that has events */
-    const REGIONS = {
-      "首都圏": ["東京", "神奈川", "千葉", "埼玉"], "北関東": ["茨城", "栃木", "群馬"], "北海道・東北": ["北海道", "青森", "岩手", "宮城", "秋田", "山形", "福島"],
-      "東海": ["愛知", "静岡", "岐阜", "三重"], "北陸・甲信越": ["新潟", "富山", "石川", "福井", "山梨", "長野"],
-      "関西": ["大阪", "京都", "兵庫", "奈良", "滋賀", "和歌山"], "中国・四国": ["鳥取", "島根", "岡山", "広島", "山口", "徳島", "香川", "愛媛", "高知"],
-      "九州・沖縄": ["福岡", "佐賀", "長崎", "熊本", "大分", "宮崎", "鹿児島", "沖縄"],
-    };
     const regionPrefs = (r) => { const have = new Set(inCat().flatMap((e) => e.area)); return REGIONS[r].filter((p) => have.has(p)); };
     function groupsFor() {
       const list = inCat();
@@ -723,7 +771,7 @@
     $("reset").onclick = () => { state.status = "all"; ["type", "area", "org"].forEach((g) => state[g].clear()); syncChips(); render(); };
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") setPanel(false); });
     document.addEventListener("click", (e) => { if (!panel.hidden && !$("bar").contains(e.target)) setPanel(false); });
-    $("q").addEventListener("input", (e) => { state.q = e.target.value.trim().toLowerCase(); render(); });
+    $("q").addEventListener("input", (e) => { state.q = norm(e.target.value); syncURL(); render(); });
     $("sort").addEventListener("change", (e) => { state.sort = e.target.value; syncChips(); render(); });
     window.addEventListener("hashchange", () => { const k = location.hash.slice(1); if (CATS[k] && k !== state.cat) setCat(k, true); });
 
@@ -740,6 +788,7 @@
     const pin = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>';
     const grid = $("grid"), result = $("result"), badge = $("badge");
 
+    const toast = (msg) => { const t = el("div", "toast", msg); t.setAttribute("role", "status"); document.body.append(t); setTimeout(() => t.classList.add("on"), 10); setTimeout(() => { t.classList.remove("on"); setTimeout(() => t.remove(), 300); }, 2200); };
     const PAGE = 48; let shown = PAGE;
     function render(keep) {
       if (!keep) shown = PAGE;
@@ -749,7 +798,7 @@
         (!state.type.size || state.type.has(e.type)) &&
         (!state.area.size || e.area.some((a) => state.area.has(a) || a === "オンライン")) &&
         (!state.org.size || state.org.has(e.org)) &&
-        (!state.q || [e.title, e.venue, e.org, e.collab || "", e.note || ""].join(" ").toLowerCase().includes(state.q))
+        (!state.q || matchQ(e))
       ).sort(sorters[state.sort]);
 
       const active = state.type.size + state.area.size + state.org.size + (state.status !== "all" ? 1 : 0);
@@ -765,14 +814,21 @@
       Object.keys(REGIONS).forEach((r) => { const ps = REGIONS[r].filter((p) => state.area.has(p)); if (ps.length >= 2 && REGIONS[r].every((p) => state.area.has(p) || !all.some((e) => e.area.includes(p)))) { ps.forEach((p) => covered.add(p)); addPill(r, () => ps.forEach((p) => state.area.delete(p))); } });
       state.area.forEach((v) => { if (!covered.has(v)) addPill(v, () => state.area.delete(v)); });
       ["type", "org"].forEach((g) => state[g].forEach((v) => addPill(v, () => state[g].delete(v))));
-      savePrefs();
+      savePrefs(); syncURL();
       if (active) { const sn = el("span", "saved-note", "この条件は次回も保持されます"); result.append(sn); }
+      const sh = el("button", "share", active || state.q ? "この条件をシェア" : "このページをシェア"); sh.type = "button";
+      sh.onclick = async () => {
+        const url = location.href, title = `NAZO NAVI｜${CATS[state.cat].label}${state.area.size ? "（" + [...new Set([...state.area].map((a) => regionOf(a) === "首都圏" && Object.keys(REGIONS).some((r) => r === "首都圏" && REGIONS[r].every((p) => state.area.has(p))) ? "首都圏" : a))].join("・") + "）" : ""}`;
+        try { if (navigator.share) { await navigator.share({ title, url }); return; } } catch (_) { return; }
+        try { await navigator.clipboard.writeText(url); toast("リンクをコピーしました"); } catch (_) { prompt("このリンクをコピーしてください", url); }
+      };
+      result.append(sh);
 
       grid.replaceChildren();
       if (!list.length) {
         const box = el("div", "none", "このタブには条件に合う公演が見つかりませんでした。");
         if (state.q) {
-          const hit = (e) => [e.title, e.venue, e.org, e.collab || "", e.note || ""].join(" ").toLowerCase().includes(state.q);
+          const hit = matchQ;
           Object.keys(CATS).filter((k) => k !== state.cat).forEach((k) => {
             const n = all.filter((e) => e.cat === k && hit(e)).length;
             if (!n) return;

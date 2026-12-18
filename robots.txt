@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://yoshitetsusuzuki.github.io/nazo-navi/sitemap.xml
