@@ -948,6 +948,7 @@
     }
     function renderFavs() {
       const list = favList();
+      $("cat-title").textContent = "♥ 気になる"; $("cat-desc").textContent = "保存した公演を、ジャンルをまたいでまとめて表示しています。"; $("legend").hidden = true;
       result.replaceChildren(el("b", null, String(list.length)), " 件 / 気になる（すべてのジャンル）");
       const back = el("button", "pill", "一覧に戻る"); back.type = "button"; back.append(el("span", null, "×")); back.onclick = () => openFavs(false); result.append(back);
       grid.replaceChildren();
