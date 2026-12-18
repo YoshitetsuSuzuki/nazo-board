@@ -145,6 +145,9 @@
     .poster__ph[hidden] { display: none; }
     .st { position: absolute; top: 10px; left: 10px; z-index: 1; padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); background: rgba(10,10,12,.7); display: inline-flex; align-items: center; gap: 6px; }
     .st::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    .pref { position: absolute; top: 10px; right: 10px; z-index: 1; max-width: 60%; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--bg); background: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 2px 10px rgba(0,0,0,.4); }
+    .pref--online { background: var(--t-online); }
+    .bpref { display: inline-block; min-width: 3.2em; margin-right: 8px; padding: 0 6px; border-radius: 3px; background: rgba(255,255,255,.08); color: var(--ink); font-size: 12px; text-align: center; }
     .st--live { color: var(--live); } .st--soon { color: var(--soon); } .st--next { color: var(--next); }
     .when { position: absolute; left: 12px; right: 12px; bottom: 10px; z-index: 1; font: 500 13px var(--f-en); color: #fff; display: flex; justify-content: space-between; gap: 8px; font-variant-numeric: tabular-nums; }
     .when .left { color: var(--gold); white-space: nowrap; }
@@ -385,7 +388,7 @@
         const f = el("td"); f.append(el("span", `flag ${nx ? "flag--start" : "flag--end"}`, nx ? "開始" : "終了"));
         const t = el("td", "t"); const a = el("a", null, e.title);
         if (safe(e.url)) { a.href = e.url; a.target = "_blank"; a.rel = "noopener noreferrer"; } t.append(a);
-        tr.append(f, el("td", null, fmt(nx ? e.s : e.en)), t, el("td", null, e.venue.split(" / ")[0]), el("td", `left ${nx ? "left--start" : "left--end"}`, left(e)));
+        tr.append(f, el("td", null, fmt(nx ? e.s : e.en)), t, (() => { const td = el("td"); td.append(el("span", "bpref", prefText(e)), e.venue.split(" / ")[0]); return td; })(), el("td", `left ${nx ? "left--start" : "left--end"}`, left(e)));
         board.append(tr);
       });
       document.querySelectorAll("#cats .cat, #seg button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === state.cat)));
@@ -451,6 +454,7 @@
       title: (a, b) => a.title.localeCompare(b.title, "ja"),
     };
     const STATUS = { live: "開催中", soon: "まもなく終了", next: "近日開始" };
+    const prefText = (e) => { const a = e.area || []; return a.length > 3 ? `${a.slice(0, 3).join("・")} ほか` : a.join("・"); };
     const pin = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>';
     const grid = $("grid"), result = $("result"), badge = $("badge");
 
@@ -489,6 +493,7 @@
         }
         po.append(ph);
         po.append(el("span", `st st--${e.status}`, STATUS[e.status]));
+        if (e.area && e.area.length) po.append(el("span", `pref${e.area.every((a) => a === "オンライン") ? " pref--online" : ""}`, prefText(e)));
         const w = el("div", "when"); w.append(el("span", null, period(e)));
         const lt = left(e); if (lt) w.append(el("span", `left${e.status === "soon" ? " left--soon" : e.status === "next" ? " left--next" : ""}`, lt));
         po.append(w);
