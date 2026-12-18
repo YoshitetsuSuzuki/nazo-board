@@ -162,10 +162,10 @@
       /* Departures board → vertical list, no sideways scrolling */
       .board .board__scroll table { min-width: 0; }
       .board .board__scroll thead { display: none; }
-      .board .board__scroll tr { display: grid; grid-template-columns: auto auto 1fr; grid-template-areas: "f d l" "t t t" "v v v"; align-items: center; gap: 4px 10px; padding: 12px 14px; border-bottom: 1px solid var(--line-soft); }
+      .board .board__scroll tr { display: grid; grid-template-columns: auto auto 1fr auto; grid-template-areas: "f d l m" "t t t t" "v v v v"; align-items: center; gap: 4px 10px; padding: 12px 14px; border-bottom: 1px solid var(--line-soft); }
       .board .board__scroll tr:last-child { border-bottom: 0; }
       .board .board__scroll td { padding: 0; border: 0; white-space: normal; font-size: 14px; }
-      .board .board__scroll td.f { grid-area: f; } .board .board__scroll td.d { grid-area: d; font-size: 13px; } .board .board__scroll td.l { grid-area: l; justify-self: end; font-size: 13px; }
+      .board .board__scroll td.f { grid-area: f; } .board .board__scroll td.d { grid-area: d; font-size: 13px; } .board .board__scroll td.l { grid-area: l; justify-self: end; font-size: 13px; } .board .board__scroll td.m { grid-area: m; width: auto; }
       .board .board__scroll td.t { grid-area: t; font-size: 15px; font-weight: 700; line-height: 1.45; }
       .board .board__scroll td.v { grid-area: v; font-size: 12.5px; color: var(--muted); font-family: var(--f-jp); }
     }
@@ -245,7 +245,17 @@
     /* Card menu button */
     .more-btn { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--bg-2); color: var(--ink); cursor: pointer; flex: none; font-size: 18px; line-height: 1; font-weight: 900; letter-spacing: -1px; }
     .more-btn:hover { border-color: var(--gold); color: var(--gold); }
-    .card__acts { display: flex; gap: 6px; flex: none; }
+    .menu-btn { display: flex; align-items: center; justify-content: center; gap: 2px; width: 100%; margin-top: 10px; height: 36px; border-radius: 10px; border: 1px dashed color-mix(in srgb, var(--went) 70%, transparent); background: color-mix(in srgb, var(--went) 9%, transparent); color: var(--ink); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .menu-btn:hover { border-style: solid; border-color: var(--went); }
+    .menu-btn .mi, .row-menu .mi { color: var(--went); font-weight: 900; margin-right: 4px; }
+    .menu-btn .sm { display: none; }
+    .row-menu { display: inline-flex; align-items: center; height: 30px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--bg-2); color: var(--ink); font: 700 12px/1 var(--f-jp); cursor: pointer; white-space: nowrap; }
+    .row-menu:hover { border-color: var(--went); }
+    .up-item { grid-template-columns: 52px minmax(0, 1fr) auto; align-items: center; }
+    .row-menu--up { padding: 0 9px; }
+    .row-menu--up .ml { display: none; } .row-menu--up .mi { margin: 0; font-size: 14px; }
+    .board td.m { width: 1%; padding-left: 0; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
     /* Bottom sheet */
     .sheet { position: fixed; inset: 0; z-index: 90; display: grid; align-items: end; justify-items: center; }
     .sheet[hidden] { display: none; }
@@ -291,7 +301,11 @@
     .sb-badges { display: flex; flex-wrap: wrap; gap: 8px; }
     .sb-badge { padding: 6px 10px; border-radius: 10px; border: 1px solid var(--line-2); font-size: 12px; font-weight: 700; color: var(--faint); }
     .sb-badge.on { border-color: var(--went); color: var(--went); background: color-mix(in srgb, var(--went) 12%, transparent); }
-    .rec { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 13.5px; }
+    .rec { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 13.5px; }
+    .memo { display: block; width: 100%; margin-top: 10px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line-2); background: var(--bg-2); color: var(--ink); font: inherit; font-size: 14px; line-height: 1.6; resize: vertical; }
+    .rec-memo { margin-top: 6px; padding: 8px 10px; border-left: 3px solid var(--went); background: var(--bg-2); border-radius: 0 8px 8px 0; font-size: 13px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; }
+    .rec .rec-edit { margin-top: 6px; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px dashed var(--went); background: none; color: var(--went); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .rec .memo { font-size: 13px; }
     .rec a { color: var(--ink); font-weight: 700; text-decoration: none; } .rec a:hover { color: var(--gold); }
     .rec small { display: block; color: var(--muted); font-size: 11.5px; }
     .rec input[type=date] { height: 32px; padding: 0 6px; border-radius: 8px; border: 1px solid var(--line-2); background: var(--bg); color: var(--ink); font: inherit; font-size: 12px; }
@@ -454,6 +468,8 @@
       .btn-filter { padding: 0 11px; }
       .fav .t { display: none; }
       .go .long { display: none; }
+      .rec { grid-template-columns: auto 1fr auto; } .rec > div { grid-column: 1 / -1; order: 3; } .rec > button { grid-column: 3; }
+      .menu-btn { font-size: 12px; height: 34px; } .menu-btn .lg { display: none; } .menu-btn .sm { display: inline; }
       .more-btn { width: 34px; height: 34px; }
       .card__acts { gap: 5px; }
       .sb-num b { font-size: 24px; }
@@ -515,7 +531,7 @@
     <div class="sec-title"><h2 id="board-title"><i>●</i><span id="board-cat">公演</span>：2週間以内に終了・開始<small>DEPARTURES</small></h2></div>
     <div class="board__panel"><div class="board__scroll">
       <table>
-        <thead><tr><th>状態</th><th>日付</th><th>タイトル</th><th>会場</th><th>あと</th></tr></thead>
+        <thead><tr><th>状態</th><th>日付</th><th>タイトル</th><th>会場</th><th>あと</th><th><span class="sr">記録・共有</span></th></tr></thead>
         <tbody id="board"></tbody>
       </table>
     </div></div>
@@ -760,7 +776,7 @@
     const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     function markWent(e, on, date) {
       const k = keyOf(e);
-      if (on) went[k] = { d: date || ymd(today), t: e.title, o: e.org, ty: e.type, c: e.cat, a: e.area || [], u: e.url || "" };
+      if (on) went[k] = { d: date || ymd(today), t: e.title, o: e.org, ty: e.type, c: e.cat, a: e.area || [], u: e.url || "", m: (went[k] && went[k].m) || "" };
       else delete went[k];
       saveWent();
     }
@@ -826,7 +842,7 @@
         .sort((a, b) => (a.status === "next" ? a.s : a.en) - (b.status === "next" ? b.s : b.en));
       const BOARD_N = matchMedia("(max-width: 720px)").matches ? 5 : 10;
       const bm = $("board-more");
-      if (!rows.length) { const tr = el("tr"); const td = el("td", "t", "この2週間で終了・開始する公演はありません"); td.colSpan = 5; tr.append(td); board.append(tr); }
+      if (!rows.length) { const tr = el("tr"); const td = el("td", "t", "この2週間で終了・開始する公演はありません"); td.colSpan = 6; tr.append(td); board.append(tr); }
       bm.hidden = rows.length <= BOARD_N || boardAll;
       bm.textContent = `もっと見る（残り ${rows.length - BOARD_N}件）`;
       bm.onclick = () => { boardAll = true; renderTop(); };
@@ -836,7 +852,7 @@
         const f = el("td", "f"); f.append(el("span", `flag ${nx ? "flag--start" : "flag--end"}`, nx ? "開始" : "終了"));
         const t = el("td", "t"); const a = el("a", null, e.title);
         if (safe(e.url)) { a.href = e.url; a.target = "_blank"; a.rel = "noopener noreferrer"; } t.append(a);
-        tr.append(f, el("td", "d", fmt(nx ? e.s : e.en)), t, (() => { const td = el("td", "v"); td.append(tagRegion(el("span", "bpref", prefText(e)), e), e.venue.split(" / ")[0]); return td; })(), el("td", `l left ${nx ? "left--start" : "left--end"}`, left(e)));
+        tr.append(f, el("td", "d", fmt(nx ? e.s : e.en)), t, (() => { const td = el("td", "v"); td.append(tagRegion(el("span", "bpref", prefText(e)), e), e.venue.split(" / ")[0]); return td; })(), el("td", `l left ${nx ? "left--start" : "left--end"}`, left(e)), (() => { const td = el("td", "m"); td.append(menuBtn(e, "row-menu")); return td; })());
         board.append(tr);
       });
       renderUpcoming(list);
@@ -869,7 +885,7 @@
           const a = el("a", "up-item"); if (i >= UP_N) a.hidden = true; if (safe(e.url)) { a.href = e.url; a.target = "_blank"; a.rel = "noopener noreferrer"; }
           if (safe(e.image)) { const im = el("img", "up-thumb"); im.src = e.image; im.alt = ""; im.loading = "lazy"; im.referrerPolicy = "no-referrer"; im.onerror = () => im.replaceWith(el("span", "up-thumb")); a.append(im); } else a.append(el("span", "up-thumb"));
           const b = el("div"); b.append(el("div", "up-d", `${e.s.getMonth() + 1}/${e.s.getDate()}〜 · ${left(e)}`), el("div", "up-t", e.title), (() => { const v = el("div", "up-v"); v.append(tagRegion(el("span", "up-pref", prefText(e)), e), `${e.org}｜${e.venue.split(" / ")[0]}`); return v; })());
-          a.append(b); col.append(a);
+          a.append(b, menuBtn(e, "row-menu row-menu--up")); col.append(a);
         });
         if (items.length > UP_N) {
           const all = el("button", "up-all", `この月をすべて見る（+${items.length - UP_N}件）`); all.type = "button";
@@ -1136,6 +1152,14 @@
         const di = el("input"); di.type = "date"; di.value = r.d || ""; di.setAttribute("aria-label", `${r.t}に行った日`);
         di.onchange = () => { if (went[r.k]) { went[r.k].d = di.value; saveWent(); render(true); } };
         const tt = el("div"); const a = el(safe(r.u) ? "a" : "span", null, r.t); if (safe(r.u)) { a.href = r.u; a.target = "_blank"; a.rel = "noopener noreferrer"; } tt.append(a, el("small", null, `${r.o}・${r.ty || ""}`));
+        if (r.m) tt.append(el("p", "rec-memo", r.m));
+        const me = el("button", "rec-edit", r.m ? "メモを編集" : "＋感想メモ"); me.type = "button"; tt.append(me);
+        me.onclick = () => {
+          const ta = el("textarea", "memo"); ta.rows = 3; ta.maxLength = 1000; ta.value = r.m || ""; ta.placeholder = "感想メモ"; ta.setAttribute("aria-label", `${r.t}の感想メモ`);
+          const ok = el("button", "rec-edit", "保存"); ok.type = "button";
+          ok.onclick = () => { if (went[r.k]) { went[r.k].m = ta.value.trim(); saveWent(); toast("メモを保存しました"); render(true); } };
+          me.replaceWith(ta, ok); ta.focus();
+        };
         const rm = el("button", null, "外す"); rm.type = "button"; rm.onclick = () => { if (confirm(`「${r.t}」を行った記録から外しますか？`)) { delete went[r.k]; saveWent(); render(true); } };
         row.append(di, tt, rm); lb.append(row);
       });
@@ -1179,11 +1203,19 @@
         const fb = el("button", "fav"); fb.type = "button"; fb.innerHTML = HEART;
         fb.append(el("span", "t", isFav(e) ? "保存済み" : "気になる")); fb.setAttribute("aria-pressed", String(isFav(e))); fb.setAttribute("aria-label", `${e.title}を気になるに保存`);
         fb.onclick = (ev) => { ev.preventDefault(); ev.stopPropagation(); toggleFav(e, fb); };
-        const mb = el("button", "more-btn", "⋯"); mb.type = "button"; mb.setAttribute("aria-label", `${e.title}のメニュー（行った・カレンダー・シェア）`);
-        mb.onclick = (ev) => { ev.preventDefault(); ev.stopPropagation(); openSheet(e); };
-        const acts = el("div", "card__acts"); acts.append(mb, fb); foot.append(acts); body.append(foot);
+        foot.append(fb); body.append(foot);
+        body.append(menuBtn(e, "menu-btn"));
         c.append(po, body);
         return c;
+    }
+    /* "行った・カレンダー・共有" button, shared by cards, the board and coming soon */
+    function menuBtn(e, cls) {
+      const b = el("button", cls); b.type = "button";
+      b.setAttribute("aria-label", `${e.title}：行った記録・カレンダー追加・友達に送る`);
+      if (cls === "menu-btn") { b.append(el("span", "mi", "✓"), el("span", "ml", "行った"), el("span", "ml", "・"), el("span", "ml lg", "カレンダー"), el("span", "ml sm", "予定"), el("span", "ml", "・共有")); }
+      else b.append(el("span", "mi", "✓"), el("span", "ml", "記録・共有"));
+      b.onclick = (ev) => { ev.preventDefault(); ev.stopPropagation(); openSheet(e); };
+      return b;
     }
     /* Per-event menu (bottom sheet) */
     const sheet = $("sheet"), sbody = $("sheet-body");
@@ -1231,6 +1263,12 @@
       fv.onclick = () => { toggleFav(e); render(true); openSheet(e); };
       a1.append(wb, fv); s1.append(a1);
       const dl = el("p", "hint"); dl.append("行った日："); dl.append(wd); s1.append(dl);
+      if (isWent(e)) {
+        const mt = el("textarea", "memo"); mt.rows = 3; mt.maxLength = 1000; mt.placeholder = "感想メモ（一緒に行った人、解けた・解けなかった、印象に残った謎など）※ネタバレに注意"; mt.value = went[keyOf(e)].m || ""; mt.setAttribute("aria-label", "感想メモ");
+        let tm; mt.oninput = () => { clearTimeout(tm); tm = setTimeout(() => { if (isWent(e)) { went[keyOf(e)].m = mt.value; saveWent(); } }, 300); };
+        mt.onchange = () => { if (isWent(e)) { went[keyOf(e)].m = mt.value; saveWent(); render(true); } };
+        s1.append(mt, el("p", "hint", "メモは自動で保存されます。この端末の中だけに残り、外には送られません。"));
+      }
       sbody.append(s1);
       // カレンダー
       const ci = calInfo(e);
