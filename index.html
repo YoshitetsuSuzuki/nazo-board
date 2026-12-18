@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NAZO NAVI｜いま遊べる謎解き公演まとめ</title>
+  <meta name="description" content="いま開催中・もうすぐ始まる謎解き公演・リアル脱出ゲームを、エリア・形式・終了日でまとめて探せる非公式ナビ。">
+  <meta property="og:title" content="NAZO NAVI｜いま遊べる謎解き公演まとめ">
+  <meta property="og:description" content="開催中・まもなく終了・近日開始の謎解き公演をひと目で。">
+  <meta name="theme-color" content="#14161c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314161c'/%3E%3Ccircle cx='28' cy='28' r='14' fill='none' stroke='%23ffb020' stroke-width='6'/%3E%3Cpath d='M38 38l12 12' stroke='%23ffb020' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=M+PLUS+1p:wght@400;500;700;800&family=Archivo+Black&display=swap" rel="stylesheet">
+  <style>
+    /* Layout: a station "departure board" for what ends soon, then a timetable-like grid of all shows.
+       Light ground by default, dark when the viewer prefers it. Color = show format. */
+    :root {
+      --bg: #f3f4f7;
+      --surface: #ffffff;
+      --ink: #15171d;
+      --muted: #5d6270;
+      --line: #dfe1e8;
+      --board: #14161c;
+      --board-ink: #ffb020;
+      --board-dim: #6b5a2e;
+      --live: #12b886;
+      --soon: #ff4d4f;
+      --next: #3b7bff;
+      --t-show: #ff3d8b;   /* 公演 */
+      --t-room: #00a6c7;   /* ルーム */
+      --t-walk: #4caf1a;   /* 周遊 */
+      --t-big:  #f08c00;   /* 大型 */
+      --t-online: #7c4dff; /* オンライン */
+      --f-head: "Archivo Black", "M PLUS 1p", system-ui, sans-serif;
+      --f-body: "M PLUS 1p", "Hiragino Kaku Gothic ProN", "Yu Gothic", system-ui, sans-serif;
+      --f-dot: "DotGothic16", "M PLUS 1p", monospace;
+      color-scheme: light;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0f1115; --surface: #181b22; --ink: #eef0f5; --muted: #9aa1b2; --line: #2a2f3a;
+        --board: #07080b; --t-walk: #6fd13a; --t-room: #22c3e6; color-scheme: dark;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0f1115; --surface: #181b22; --ink: #eef0f5; --muted: #9aa1b2; --line: #2a2f3a;
+      --board: #07080b; --t-walk: #6fd13a; --t-room: #22c3e6; color-scheme: dark;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: var(--f-body); font-size: 15px; line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    h1, h2, h3 { margin: 0; line-height: 1.3; text-wrap: balance; }
+    p { margin: 0; }
+    :focus-visible { outline: 3px solid var(--next); outline-offset: 2px; }
+    .wrap { max-width: 1160px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+    /* ---------- Top ---------- */
+    .top { background: var(--board); color: #fff; padding-block: 28px 0; }
+    .brand { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .logo svg { width: 38px; height: 38px; flex: none; }
+    .logo b { font: 400 24px/1 var(--f-head); letter-spacing: .04em; }
+    .logo small { display: block; font-size: 11px; color: #aab0bf; letter-spacing: .1em; margin-top: 4px; }
+    .updated { font: 13px var(--f-dot); color: var(--board-ink); border: 1px solid #3a3d47; padding: 4px 10px; border-radius: 4px; }
+    .lead { margin-top: 28px; font-size: clamp(24px, 4vw, 38px); font-weight: 800; letter-spacing: .02em; }
+    .lead em { font-style: normal; color: var(--board-ink); }
+    .sub { color: #aab0bf; margin-top: 6px; }
+    .counts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .count { display: flex; align-items: baseline; gap: 8px; padding: 10px 16px; border-radius: 10px; background: #1f222b; border: 1px solid #2c303b; }
+    .count b { font: 400 26px/1 var(--f-head); font-variant-numeric: tabular-nums; }
+    .count span { font-size: 12px; color: #aab0bf; }
+    .count--live b { color: #3ee0a8; } .count--soon b { color: #ff7a7c; } .count--next b { color: #7aa5ff; }
+
+    /* Departure board */
+    .board { margin-top: 30px; border-top: 1px solid #2c303b; padding-block: 22px 30px; }
+    .board__head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .board__head h2 { font: 16px var(--f-dot); color: var(--board-ink); letter-spacing: .1em; }
+    .board__head .blink { width: 8px; height: 8px; border-radius: 50%; background: var(--soon); animation: blink 1.2s steps(2) infinite; }
+    @keyframes blink { 50% { opacity: .15; } }
+    .board__scroll { overflow-x: auto; }
+    .board table { width: 100%; min-width: 640px; border-collapse: collapse; font-family: var(--f-dot); color: var(--board-ink); }
+    .board th { font-weight: 400; font-size: 11px; color: var(--board-dim); text-align: left; padding: 6px 10px; border-bottom: 1px solid #2c303b; letter-spacing: .1em; }
+    .board td { padding: 10px; border-bottom: 1px dashed #262932; font-size: 15px; white-space: nowrap; }
+    .board td.t { white-space: normal; }
+    .board td a { text-decoration: none; }
+    .board td a:hover { text-decoration: underline; }
+    .board .left { color: #ff7a7c; font-variant-numeric: tabular-nums; }
+    .board .empty { color: var(--board-dim); padding: 14px 10px; }
+
+    /* ---------- Filters ---------- */
+    .filters { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+    body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
+    .filters__inner { padding-block: 14px; display: grid; gap: 10px; }
+    .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .row__label { font-size: 12px; color: var(--muted); font-weight: 700; width: 3.5em; flex: none; }
+    .chips { display: flex; gap: 6px; flex-wrap: wrap; min-width: 0; }
+    .chip {
+      font: 500 13px var(--f-body); padding: 5px 12px; border-radius: 999px; cursor: pointer;
+      border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+      transition: border-color .15s, background .15s, color .15s;
+    }
+    .chip:hover { border-color: var(--muted); }
+    .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .chip .sw { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; vertical-align: 1px; }
+    .tools { display: flex; gap: 8px; flex-wrap: wrap; }
+    .search { flex: 1 1 220px; min-width: 0; padding: 9px 14px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; }
+    .search:focus { border-color: var(--next); outline: none; }
+    .sort { padding: 9px 12px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; }
+
+    /* ---------- Grid ---------- */
+    main { padding-block: 26px 64px; }
+    .result { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+    .result b { color: var(--ink); font-variant-numeric: tabular-nums; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+    .card {
+      --tc: var(--t-show);
+      background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+      display: flex; flex-direction: column; min-width: 0;
+      transition: transform .15s, box-shadow .15s;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 12px 30px -14px color-mix(in srgb, var(--tc) 60%, transparent); }
+    .card[data-type="ルーム"] { --tc: var(--t-room); }
+    .card[data-type="周遊"] { --tc: var(--t-walk); }
+    .card[data-type="大型"] { --tc: var(--t-big); }
+    .card[data-type="オンライン"] { --tc: var(--t-online); }
+    .card__band { height: 6px; background: var(--tc); }
+    .card__body { padding: 16px 18px 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .card__meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 12px; }
+    .tag { padding: 1px 8px; border-radius: 4px; font-weight: 700; }
+    .tag--type { background: color-mix(in srgb, var(--tc) 14%, transparent); color: var(--tc); }
+    .tag--org { color: var(--muted); padding-left: 0; font-weight: 500; }
+    .status { margin-left: auto; padding: 1px 8px; border-radius: 4px; font-weight: 700; color: #fff; }
+    .status--live { background: var(--live); } .status--soon { background: var(--soon); } .status--next { background: var(--next); }
+    .card h3 { font-size: 17px; font-weight: 800; }
+    .collab { font-size: 12px; color: var(--muted); }
+    .card__note { font-size: 13.5px; color: var(--muted); }
+    .facts { margin: 4px 0 0; display: grid; gap: 4px; font-size: 13px; }
+    .facts div { display: grid; grid-template-columns: 3.2em 1fr; gap: 8px; }
+    .facts dt { color: var(--muted); }
+    .facts dd { margin: 0; min-width: 0; }
+    .left { font-weight: 700; color: var(--soon); }
+    .left--next { color: var(--next); }
+    .left--calm { color: var(--ink); font-weight: 500; }
+    .card__foot { border-top: 1px solid var(--line); padding: 10px 18px; display: flex; justify-content: flex-end; }
+    .card__foot a { font-size: 13px; font-weight: 700; text-decoration: none; color: var(--tc); }
+    .card__foot a:hover { text-decoration: underline; }
+    .none { padding: 48px 16px; text-align: center; color: var(--muted); border: 1.5px dashed var(--line); border-radius: 14px; }
+    .none button { margin-top: 12px; }
+
+    /* ---------- Footer ---------- */
+    footer { border-top: 1px solid var(--line); padding-block: 28px 40px; font-size: 12.5px; color: var(--muted); }
+    footer .wrap { display: grid; gap: 10px; }
+    footer ul { margin: 0; padding-left: 1.2em; }
+
+    @media (max-width: 600px) {
+      .row__label { width: 100%; }
+      .grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <div class="brand">
+        <a class="logo" href="./">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="28" cy="28" r="15" fill="none" stroke="#ffb020" stroke-width="6"/><path d="M39 39l12 12" stroke="#ffb020" stroke-width="7" stroke-linecap="round"/><text x="28" y="35" text-anchor="middle" font-size="20" font-weight="700" fill="#ffb020" font-family="sans-serif">?</text></svg>
+          <span><b>NAZO NAVI</b><small>謎解き公演ナビ</small></span>
+        </a>
+        <p class="updated" id="updated">情報更新 —</p>
+      </div>
+      <h1 class="lead">いま遊べる謎解き、<em>ひと目で。</em></h1>
+      <p class="sub">リアル脱出ゲーム・謎解き公演の開催情報を、エリア・形式・終了日でまとめて探せます。</p>
+      <div class="counts" aria-label="件数">
+        <div class="count count--live"><b id="c-live">0</b><span>開催中</span></div>
+        <div class="count count--soon"><b id="c-soon">0</b><span>7日以内に終了</span></div>
+        <div class="count count--next"><b id="c-next">0</b><span>近日開始</span></div>
+      </div>
+
+      <section class="board" aria-labelledby="board-title">
+        <div class="board__head"><span class="blink" aria-hidden="true"></span><h2 id="board-title">まもなく終了・まもなく開始</h2></div>
+        <div class="board__scroll">
+          <table>
+            <thead><tr><th>状況</th><th>日付</th><th>タイトル</th><th>会場</th><th>残り</th></tr></thead>
+            <tbody id="board"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </header>
+
+  <div class="filters">
+    <div class="wrap filters__inner">
+      <div class="row"><span class="row__label">状況</span><div class="chips" data-group="status"></div></div>
+      <div class="row"><span class="row__label">形式</span><div class="chips" data-group="type"></div></div>
+      <div class="row"><span class="row__label">エリア</span><div class="chips" data-group="area"></div></div>
+      <div class="row"><span class="row__label">主催</span><div class="chips" data-group="org"></div></div>
+      <div class="tools">
+        <label class="visually-hidden" for="q" style="position:absolute;left:-9999px">キーワード検索</label>
+        <input class="search" id="q" type="search" placeholder="タイトル・会場・コラボ作品で検索">
+        <label for="sort" style="position:absolute;left:-9999px">並び順</label>
+        <select class="sort" id="sort">
+          <option value="ending">終了が近い順</option>
+          <option value="starting">開始が近い順</option>
+          <option value="title">タイトル順</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <p class="result" id="result"></p>
+    <div class="grid" id="grid"></div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p><b>NAZO NAVI は非公式のまとめサイトです。</b>各公演の主催団体とは関係ありません。</p>
+      <ul>
+        <li>掲載情報は更新日時点で各公式サイトをもとにまとめたものです。日程・料金・チケットの最新情報は、必ず各公式サイトでご確認ください。</li>
+        <li>「開催中（終了日未定）」は、ロングラン公演など終了日が公表されていない公演です。</li>
+        <li>終了日を過ぎた公演は自動で表示されなくなります。</li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="events.js"></script>
+  <script>
+  (() => {
+    const DAY = 86400000;
+    const WD = ["日", "月", "火", "水", "木", "金", "土"];
+    const parse = (s) => { if (!s) return null; const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+    const t0 = new Date(); const today = new Date(t0.getFullYear(), t0.getMonth(), t0.getDate());
+    const fmt = (d, withYear) => d ? `${withYear ? d.getFullYear() + "/" : ""}${d.getMonth() + 1}/${d.getDate()}(${WD[d.getDay()]})` : "";
+    const diff = (d) => Math.round((d - today) / DAY);
+
+    const all = (window.NAZO_EVENTS || []).map((e) => {
+      const s = parse(e.start), en = parse(e.end);
+      let status = "live";
+      if (s && s > today) status = "next";
+      else if (en && diff(en) <= 7) status = "soon";
+      return { ...e, s, en, status };
+    }).filter((e) => !(e.en && e.en < today));
+
+    const upd = parse(window.NAZO_UPDATED);
+    document.getElementById("updated").textContent = `情報更新 ${fmt(upd, true)}`;
+    const cnt = (k) => all.filter((e) => e.status === k).length;
+    document.getElementById("c-live").textContent = cnt("live") + cnt("soon");
+    document.getElementById("c-soon").textContent = cnt("soon");
+    document.getElementById("c-next").textContent = cnt("next");
+
+    const STATUS = { live: "開催中", soon: "まもなく終了", next: "近日開始" };
+    const leftText = (e) => {
+      if (e.status === "next") { const n = diff(e.s); return n === 1 ? "明日から" : `${n}日後に開始`; }
+      if (e.en) { const n = diff(e.en); return n === 0 ? "本日まで" : `あと${n}日`; }
+      return "";
+    };
+    const period = (e) => {
+      const wy = (e.s && e.s.getFullYear() !== today.getFullYear()) || (e.en && e.en.getFullYear() !== today.getFullYear());
+      if (e.s && e.en) return `${fmt(e.s, wy)} 〜 ${fmt(e.en, wy)}`;
+      if (e.s) return `${fmt(e.s, wy)} 〜（終了日未定）`;
+      if (e.en) return `〜 ${fmt(e.en, wy)}`;
+      return "開催中（終了日未定）";
+    };
+    const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+    const safeUrl = (u) => (/^https:\/\//.test(u) ? u : "#");
+
+    /* Departure board: ending within 7 days + starting within 14 days */
+    const board = document.getElementById("board");
+    const soonList = all.filter((e) => e.status === "soon" || (e.status === "next" && diff(e.s) <= 14))
+      .sort((a, b) => (a.status === "next" ? a.s : a.en) - (b.status === "next" ? b.s : b.en));
+    if (!soonList.length) {
+      const tr = el("tr"); const td = el("td", "empty", "該当する公演はありません"); td.colSpan = 5; tr.append(td); board.append(tr);
+    }
+    soonList.forEach((e) => {
+      const tr = el("tr");
+      const a = el("a", null, e.title); a.href = safeUrl(e.url); a.target = "_blank"; a.rel = "noopener";
+      const tdT = el("td", "t"); tdT.append(a);
+      const left = el("td", "left", leftText(e));
+      if (e.status === "next") left.style.color = "#7aa5ff";
+      tr.append(el("td", null, e.status === "next" ? "開始" : "終了"), el("td", null, fmt(e.status === "next" ? e.s : e.en)), tdT, el("td", null, e.venue.split(" / ")[0]), left);
+      board.append(tr);
+    });
+
+    /* Filters */
+    const uniq = (arr) => [...new Set(arr)];
+    const groups = {
+      status: [["all", "すべて"], ["live", "開催中"], ["soon", "まもなく終了"], ["next", "近日開始"]],
+      type: [["all", "すべて"], ...["公演", "ルーム", "周遊", "大型", "オンライン"].filter((t) => all.some((e) => e.type === t)).map((t) => [t, t])],
+      area: [["all", "すべて"], ...uniq(all.flatMap((e) => e.area)).map((a) => [a, a])],
+      org: [["all", "すべて"], ...uniq(all.map((e) => e.org)).map((o) => [o, o])],
+    };
+    const TYPE_COLOR = { "公演": "--t-show", "ルーム": "--t-room", "周遊": "--t-walk", "大型": "--t-big", "オンライン": "--t-online" };
+    const state = { status: "all", type: "all", area: "all", org: "all", q: "", sort: "ending" };
+
+    document.querySelectorAll(".chips").forEach((box) => {
+      const g = box.dataset.group;
+      groups[g].forEach(([v, label]) => {
+        const b = el("button", "chip"); b.type = "button"; b.dataset.v = v;
+        if (g === "type" && v !== "all") { const sw = el("span", "sw"); sw.style.background = `var(${TYPE_COLOR[v]})`; b.append(sw); }
+        b.append(label);
+        b.setAttribute("aria-pressed", String(v === "all"));
+        b.addEventListener("click", () => {
+          state[g] = v;
+          box.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.v === v)));
+          render();
+        });
+        box.append(b);
+      });
+    });
+    document.getElementById("q").addEventListener("input", (e) => { state.q = e.target.value.trim().toLowerCase(); render(); });
+    document.getElementById("sort").addEventListener("change", (e) => { state.sort = e.target.value; render(); });
+
+    const FAR = new Date(9999, 0, 1);
+    const sorters = {
+      ending: (a, b) => (a.status === "next") - (b.status === "next") || (a.en || FAR) - (b.en || FAR) || a.title.localeCompare(b.title, "ja"),
+      starting: (a, b) => (b.status === "next") - (a.status === "next") || (a.s || new Date(0)) - (b.s || new Date(0)) || a.title.localeCompare(b.title, "ja"),
+      title: (a, b) => a.title.localeCompare(b.title, "ja"),
+    };
+
+    const grid = document.getElementById("grid");
+    const result = document.getElementById("result");
+    function render() {
+      const list = all.filter((e) =>
+        (state.status === "all" || e.status === state.status || (state.status === "live" && e.status === "soon")) &&
+        (state.type === "all" || e.type === state.type) &&
+        (state.area === "all" || e.area.includes(state.area)) &&
+        (state.org === "all" || e.org === state.org) &&
+        (!state.q || [e.title, e.venue, e.org, e.collab || "", e.note || ""].join(" ").toLowerCase().includes(state.q))
+      ).sort(sorters[state.sort]);
+
+      result.replaceChildren("該当 ", el("b", null, String(list.length)), ` 件 / 全${all.length}件`);
+      grid.replaceChildren();
+      if (!list.length) {
+        const n = el("div", "none", "条件に合う公演が見つかりませんでした。");
+        grid.append(n); return;
+      }
+      list.forEach((e) => {
+        const c = el("article", "card"); c.dataset.type = e.type;
+        const body = el("div", "card__body");
+        const meta = el("div", "card__meta");
+        meta.append(el("span", "tag tag--type", e.type), el("span", "tag tag--org", e.org), el("span", `status status--${e.status}`, STATUS[e.status]));
+        body.append(meta, el("h3", null, e.title));
+        if (e.collab) body.append(el("p", "collab", `× ${e.collab}`));
+        if (e.note) body.append(el("p", "card__note", e.note));
+        const dl = el("dl", "facts");
+        const row = (k, v) => { const d = el("div"); d.append(el("dt", null, k), el("dd", null, v)); return d; };
+        dl.append(row("期間", period(e)), row("会場", e.venue));
+        const lt = leftText(e);
+        if (lt) { const d = el("div"); d.append(el("dt", null, "残り"), el("dd", `left${e.status === "next" ? " left--next" : e.status === "soon" ? "" : " left--calm"}`, lt)); dl.append(d); }
+        body.append(dl);
+        const foot = el("div", "card__foot");
+        const a = el("a", null, "公式サイトで見る →"); a.href = safeUrl(e.url); a.target = "_blank"; a.rel = "noopener";
+        foot.append(a);
+        c.append(el("div", "card__band"), body, foot);
+        grid.append(c);
+      });
+    }
+    render();
+  })();
+  </script>
+</body>
+</html>
