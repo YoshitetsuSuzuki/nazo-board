@@ -269,6 +269,13 @@
     }
 
     /* ---------- Footer ---------- */
+    .contact { margin-bottom: 18px; padding: 18px 20px; border: 1px solid var(--line-2); border-radius: 14px; background: var(--tile); display: grid; gap: 8px; }
+    .contact h2 { font-size: 16px; font-weight: 900; color: var(--ink); }
+    .contact p { font-size: 13px; line-height: 1.7; }
+    .contact__btn { justify-self: start; margin-top: 4px; padding: 10px 20px; border-radius: 999px; background: var(--gold); color: #fff; font-weight: 700; font-size: 14px; text-decoration: none; }
+    .contact__btn:hover { filter: brightness(1.08); }
+    .contact__btn[hidden], .contact__wait[hidden] { display: none; }
+    .foot-link { color: var(--gold); font-weight: 700; }
     footer { border-top: 1px solid var(--line); padding-block: 32px 48px; font-size: 12.5px; color: var(--muted); }
     footer .wrap { display: grid; gap: 10px; max-width: 900px; margin-inline: 0; }
     footer ul { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
@@ -407,7 +414,13 @@
 
   <footer>
     <div class="wrap">
-      <p><b>NAZO NAVI は非公式のまとめサイトです。</b>掲載している各公演の主催団体とは関係ありません。</p>
+      <p><b>NAZO NAVI は非公式のまとめサイトです。</b>掲載している各公演の主催団体とは関係ありません。掲載の修正・削除は<a class="foot-link" href="#contact">こちら</a>からご依頼いただけます。</p>
+      <div class="contact" id="contact">
+        <h2>掲載内容の修正・削除のご依頼</h2>
+        <p>主催者・権利者の方で、掲載内容の修正や削除（画像を含む）をご希望の場合は、下のフォームからご連絡ください。確認のうえ、速やかに対応いたします。日程の誤りや、掲載されていない公演の情報提供も歓迎しています。</p>
+        <a class="contact__btn" id="contact-btn" href="#" target="_blank" rel="noopener noreferrer" hidden>お問い合わせフォームを開く ↗</a>
+        <p class="contact__wait" id="contact-wait">お問い合わせフォームは準備中です。</p>
+      </div>
       <ul>
         <li>掲載情報は更新日時点で各公式サイトをもとにまとめたものです。日程・料金・チケットの最新情報は、必ず各公式サイトでご確認ください。</li>
         <li>画像は各公式サイトに掲載されている告知画像を表示しており、著作権は各権利者に帰属します。</li>
@@ -446,6 +459,10 @@
     }).filter((e) => !(e.en && e.en < today));
 
     $("updated").textContent = fmt(parse(window.NAZO_UPDATED), true);
+
+    /* Contact form (Google Form). Set the URL here; the button stays hidden until it is set. */
+    const CONTACT_URL = "";
+    if (safe(CONTACT_URL)) { $("contact-btn").href = CONTACT_URL; $("contact-btn").hidden = false; $("contact-wait").hidden = true; }
 
     /* Theme toggle (remembers the choice) */
     const root = document.documentElement;
