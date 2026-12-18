@@ -11,8 +11,8 @@
   <link rel="apple-touch-icon" href="/nazo-board/apple-touch-icon.png">
   <script>(function(){try{var t=localStorage.getItem("nazo-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme="dark";}})();</script>
   <style>
-    :root { --bg:#0a0a0c; --card:#141418; --line:rgba(255,255,255,.12); --ink:#f2efe8; --muted:#a3a1aa; --gold:#e9c46a; color-scheme:dark; }
-    html[data-theme="light"] { --bg:#f6f4ef; --card:#fff; --line:rgba(20,18,30,.12); --ink:#1c1b21; --muted:#55535d; --gold:#9a6a00; color-scheme:light; }
+    :root { --bg:#0a0a0c; --card:#141418; --line:rgba(255,255,255,.12); --ink:#f2efe8; --muted:#a3a1aa; --gold:#e9c46a; --on-accent:#111; color-scheme:dark; }
+    html[data-theme="light"] { --bg:#f6f4ef; --card:#fff; --line:rgba(20,18,30,.12); --ink:#1c1b21; --muted:#55535d; --gold:#9a6a00; --on-accent:#fff; color-scheme:light; }
     * { box-sizing:border-box; }
     body { margin:0; background:var(--bg); color:var(--ink); font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif; font-size:16px; line-height:1.85; -webkit-font-smoothing:antialiased; }
     .wrap { max-width:760px; margin:0 auto; padding:28px max(20px,env(safe-area-inset-left,0px)) 80px; }
@@ -23,7 +23,7 @@
     h2 { font-size:19px; margin:36px 0 8px; padding-top:20px; border-top:1px solid var(--line); }
     .muted { color:var(--muted); font-size:14px; }
     ul { padding-left:1.3em; } li { margin:4px 0; }
-    .btn { display:inline-block; margin-top:20px; padding:11px 24px; border-radius:999px; background:var(--gold); color:#fff; font-weight:700; text-decoration:none; }
+    .btn { display:inline-block; margin-top:20px; padding:11px 24px; border-radius:999px; background:var(--gold); color:var(--on-accent); font-weight:700; text-decoration:none; }
   </style>
 </head>
 <body>

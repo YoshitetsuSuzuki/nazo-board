@@ -11,8 +11,8 @@
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <script>(function(){try{var t=localStorage.getItem("nazo-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme="dark";}})();</script>
   <style>
-    :root { --bg:#0a0a0c; --card:#141418; --line:rgba(255,255,255,.12); --ink:#f2efe8; --muted:#a3a1aa; --gold:#e9c46a; color-scheme:dark; }
-    html[data-theme="light"] { --bg:#f6f4ef; --card:#fff; --line:rgba(20,18,30,.12); --ink:#1c1b21; --muted:#55535d; --gold:#9a6a00; color-scheme:light; }
+    :root { --bg:#0a0a0c; --card:#141418; --line:rgba(255,255,255,.12); --ink:#f2efe8; --muted:#a3a1aa; --gold:#e9c46a; --on-accent:#111; color-scheme:dark; }
+    html[data-theme="light"] { --bg:#f6f4ef; --card:#fff; --line:rgba(20,18,30,.12); --ink:#1c1b21; --muted:#55535d; --gold:#9a6a00; --on-accent:#fff; color-scheme:light; }
     * { box-sizing:border-box; }
     body { margin:0; background:var(--bg); color:var(--ink); font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif; font-size:16px; line-height:1.85; -webkit-font-smoothing:antialiased; }
     .wrap { max-width:760px; margin:0 auto; padding:28px max(20px,env(safe-area-inset-left,0px)) 80px; }
@@ -23,14 +23,14 @@
     h2 { font-size:19px; margin:36px 0 8px; padding-top:20px; border-top:1px solid var(--line); }
     .muted { color:var(--muted); font-size:14px; }
     ul { padding-left:1.3em; } li { margin:4px 0; }
-    .btn { display:inline-block; margin-top:20px; padding:11px 24px; border-radius:999px; background:var(--gold); color:#fff; font-weight:700; text-decoration:none; }
+    .btn { display:inline-block; margin-top:20px; padding:11px 24px; border-radius:999px; background:var(--gold); color:var(--on-accent); font-weight:700; text-decoration:none; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <a class="logo" href="./"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="6" width="52" height="52" rx="9" fill="none" stroke="currentColor" stroke-width="5"/><path d="M6 32h52" stroke="currentColor" stroke-width="3"/><path d="M24 22.5a8 8 0 1 1 11.5 7.2c-2.4 1.2-3.5 2.6-3.5 5v1.3" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="46" r="3.4" fill="currentColor"/></svg>NAZO BOARD</a>
     <h1>このサイトについて</h1>
-    <p class="muted">最終更新：2026年12月18日</p>
+    <p class="muted">最終更新：2026年12月19日</p>
 
     <h2>NAZO BOARD とは</h2>
     <p>NAZO BOARD（ナゾボード）は、全国で開催中・開催予定の謎解き公演、リアル脱出ゲーム、周遊謎、おうちで遊べる謎（オンライン・持ち帰りキット）の情報を、ひとつの場所でまとめて探せるようにした<strong>非公式のまとめサイト</strong>です。掲載している公演の主催団体・運営会社とは関係がありません。</p>
@@ -38,7 +38,7 @@
     <h2>掲載情報について</h2>
     <ul>
       <li>掲載内容は、各主催者の公式サイト・公式チケットページ・公式SNSで確認できた情報をもとにまとめています。</li>
-      <li>情報はおおむね毎週更新していますが、日程・料金・チケットの販売状況などは変わることがあります。<strong>お出かけ・ご購入の前に、必ず各公演の公式ページで最新情報をご確認ください。</strong></li>
+      <li>情報はおおむね週2回（月曜・木曜）更新していますが、日程・料金・チケットの販売状況などは変わることがあります。<strong>お出かけ・ご購入の前に、必ず各公演の公式ページで最新情報をご確認ください。</strong></li>
       <li>「終了日未定」は、ロングラン公演や常設店など、公式に終了日が発表されていない公演です。終了日を過ぎた公演は自動で表示されなくなります。</li>
       <li>各カードのリンクは、それぞれの公演の公式ページに移動します。</li>
       <li>掲載内容に誤りがあった場合でも、当サイトはそれによって生じた損害について責任を負いかねます。あらかじめご了承ください。</li>
@@ -58,7 +58,7 @@
     <h2>プライバシーについて</h2>
     <ul>
       <li>当サイトは会員登録やログインの仕組みを持たず、氏名・メールアドレスなどの個人情報を収集していません。</li>
-      <li>表示モード（ダーク／ライト）、絞り込み条件（エリア・並び順など）、マイリスト（「気になる」と「行った記録」）、前回見た公演の一覧（新着の判定用）は、お使いのブラウザ内（localStorage）にのみ保存しています。外部には送信されません。ブラウザの設定から削除できます。機種変更の際は、マイリストの「記録を書き出す」でバックアップできます。</li>
+      <li>表示モード（ダーク／ライト）、絞り込み条件（エリア・並び順など）、マイページの内容（行く予定・気になる公演・行った記録と感想メモ）、前回見た公演の一覧（新着の判定用）は、お使いのブラウザ内（localStorage）にのみ保存しています。外部には送信されません。ブラウザの設定から削除できます。機種変更の際は、マイページ下部の「記録を守る」から、ファイルや引き継ぎコードでバックアップできます。</li>
       <li>「一緒に行かない？」画像は、お使いの端末の中で作成しています。当サイトに送信・保存されることはありません。</li>
       <li>画像は各公演の公式サイトから、文字のデザインは Google Fonts から読み込んでいます。これらの読み込みの際、各サービスにお使いの端末の一般的な接続情報（IPアドレスなど）が送られます。</li>
       <li>お問い合わせフォームに入力された内容は、お問い合わせへの対応のためだけに使用します。</li>
