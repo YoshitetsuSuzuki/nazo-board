@@ -104,11 +104,27 @@
     .upcoming { padding-block: 28px 8px; }
     .upcoming .sec-title { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
     .up-note { color: var(--muted); font-size: 12px; }
-    .up-scroll { display: flex; gap: 16px; overflow-x: auto; padding-bottom: 10px; scroll-snap-type: x proximity; }
-    .up-month { flex: 0 0 280px; scroll-snap-align: start; background: var(--tile); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+    .up-car { position: relative; }
+    .up-item[hidden] { display: none; }
+    .up-scroll { position: relative; display: flex; gap: 16px; overflow-x: auto; padding: 2px 2px 6px; scroll-snap-type: x mandatory; scrollbar-width: none; }
+    .up-scroll::-webkit-scrollbar { display: none; }
+    .up-nav { position: absolute; top: 50%; z-index: 2; width: 44px; height: 44px; margin-top: -22px; border-radius: 50%; border: 1px solid var(--line-2); background: var(--bg-2); color: var(--ink); box-shadow: var(--shadow); cursor: pointer; display: grid; place-items: center; transition: opacity .2s; }
+    .up-nav svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+    .up-nav--prev { left: -10px; } .up-nav--next { right: -10px; }
+    .up-nav:disabled { opacity: 0; pointer-events: none; }
+    .up-nav:hover { border-color: var(--gold); color: var(--gold); }
+    .up-pager { margin-top: 10px; display: flex; justify-content: center; align-items: center; gap: 8px; font: 700 13px var(--f-en); color: var(--muted); }
+    .up-pager i { width: 7px; height: 7px; border-radius: 50%; background: var(--line-2); }
+    .up-pager i.on { background: var(--next); width: 18px; border-radius: 4px; }
+    .up-all { margin-top: 8px; width: 100%; padding: 9px; border-radius: 10px; border: 1px dashed var(--line-2); background: none; cursor: pointer; font-size: 13px; font-weight: 700; color: var(--next); }
+    .more--board { display: block; margin: 12px auto 0; }
+    .more--board[hidden] { display: none; }
+    .saved-note { font-size: 12px; color: var(--muted); }
+    .saved-note button { margin-left: 6px; }
+    .up-month { flex: 0 0 300px; min-width: 0; overflow: hidden; scroll-snap-align: center; background: var(--tile); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
     .up-month h3 { margin: 0 0 10px; font: 700 15px var(--f-en); color: var(--next); letter-spacing: .06em; display: flex; justify-content: space-between; }
     .up-month h3 small { color: var(--muted); font-weight: 500; }
-    .up-item { display: grid; grid-template-columns: 52px 1fr; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line-soft); text-decoration: none; color: inherit; }
+    .up-item { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 10px; padding: 8px 0; border-top: 1px solid var(--line-soft); text-decoration: none; color: inherit; }
     .up-item:first-of-type { border-top: 0; }
     .up-item:hover .up-t { text-decoration: underline; text-underline-offset: 3px; }
     .up-thumb { width: 52px; height: 52px; border-radius: 8px; object-fit: cover; background: var(--thumb); }
@@ -116,7 +132,20 @@
     .up-t { font-size: 13.5px; font-weight: 700; line-height: 1.35; margin: 2px 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .up-v { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .up-empty { color: var(--muted); font-size: 14px; padding: 12px 0; }
-    @media (max-width: 640px) { .up-month { flex-basis: 82vw; } }
+    @media (max-width: 720px) {
+      .up-month { flex-basis: calc(100% - 44px); }
+      .up-scroll { padding-inline: 22px; scroll-padding-inline: 22px; }
+      .up-nav { width: 40px; height: 40px; margin-top: -20px; } .up-nav--prev { left: -6px; } .up-nav--next { right: -6px; }
+      /* Departures board → vertical list, no sideways scrolling */
+      .board .board__scroll table { min-width: 0; }
+      .board .board__scroll thead { display: none; }
+      .board .board__scroll tr { display: grid; grid-template-columns: auto auto 1fr; grid-template-areas: "f d l" "t t t" "v v v"; align-items: center; gap: 4px 10px; padding: 12px 14px; border-bottom: 1px solid var(--line-soft); }
+      .board .board__scroll tr:last-child { border-bottom: 0; }
+      .board .board__scroll td { padding: 0; border: 0; white-space: normal; font-size: 14px; }
+      .board .board__scroll td.f { grid-area: f; } .board .board__scroll td.d { grid-area: d; font-size: 13px; } .board .board__scroll td.l { grid-area: l; justify-self: end; font-size: 13px; }
+      .board .board__scroll td.t { grid-area: t; font-size: 15px; font-weight: 700; line-height: 1.45; }
+      .board .board__scroll td.v { grid-area: v; font-size: 12.5px; color: var(--muted); font-family: var(--f-jp); }
+    }
     .sec-title { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
     .sec-title h2 { font: 700 13px var(--f-en); letter-spacing: .22em; color: var(--muted); }
     .sec-title h2 i { font-style: normal; color: var(--gold); margin-right: 8px; }
@@ -199,7 +228,8 @@
     .when { position: absolute; left: 12px; right: 12px; bottom: 10px; z-index: 1; font: 500 13px var(--f-en); color: #fff; display: flex; justify-content: space-between; gap: 8px; font-variant-numeric: tabular-nums; }
     .when .left { color: #f2d48a; white-space: nowrap; }
     .when .left--soon { color: #ff8080; } .when .left--next { color: #8fb2ff; }
-    .card__body { padding: 12px 2px 0; display: grid; gap: 4px; }
+    .card__body { padding: 12px 2px 0; display: grid; gap: 4px; min-width: 0; }
+    .card__body > * { min-width: 0; overflow-wrap: anywhere; }
     .meta { display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--muted); }
     .meta .type { color: var(--tc); font-weight: 700; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; flex: none; }
     .meta span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -321,11 +351,17 @@
         <tbody id="board"></tbody>
       </table>
     </div></div>
+    <button class="more more--board" id="board-more" type="button" hidden></button>
   </section>
 
   <section class="wrap upcoming" aria-labelledby="up-title" id="upcoming">
     <div class="sec-title"><h2 id="up-title"><i>●</i><span id="up-cat">公演</span>：これから始まる予定<small>COMING SOON</small></h2><span class="up-note" id="up-note"></span></div>
-    <div class="up-scroll" id="up"></div>
+    <div class="up-car">
+      <button class="up-nav up-nav--prev" id="up-prev" type="button" aria-label="前の月へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="up-scroll" id="up"></div>
+      <button class="up-nav up-nav--next" id="up-next" type="button" aria-label="次の月へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <div class="up-pager" id="up-pager" aria-live="polite"></div>
   </section>
 
   <div class="bar" id="bar">
@@ -448,8 +484,17 @@
     };
 
     /* State (genre can come from the link: #show / #walk / #home) */
+    /* Remember the reader's filters (area, status, sort, genre, and type/org within the genre) */
+    const PKEY = "nazo-prefs";
+    let saved = {}; try { saved = JSON.parse(localStorage.getItem(PKEY) || "{}") || {}; } catch (_) {}
     const fromHash = location.hash.slice(1);
-    const state = { cat: CATS[fromHash] ? fromHash : "show", status: "all", type: new Set(), area: new Set(), org: new Set(), q: "", sort: "ending" };
+    const startCat = CATS[fromHash] ? fromHash : (CATS[saved.cat] ? saved.cat : "show");
+    const state = { cat: startCat, status: ["all", "live", "soon", "next"].includes(saved.status) ? saved.status : "all",
+      type: new Set(saved.cat === startCat ? saved.type || [] : []), area: new Set(saved.area || []),
+      org: new Set(saved.cat === startCat ? saved.org || [] : []), q: "", sort: ["ending", "starting", "title"].includes(saved.sort) ? saved.sort : "ending" };
+    let boardAll = false;
+    const savePrefs = () => { try { localStorage.setItem(PKEY, JSON.stringify({ cat: state.cat, status: state.status, sort: state.sort, area: [...state.area], type: [...state.type], org: [...state.org] })); } catch (_) {} };
+    if (location.hash.slice(1) !== state.cat) { try { history.replaceState(null, "", "#" + state.cat); } catch (_) {} }
     const inCat = () => all.filter((e) => e.cat === state.cat);
 
     /* Genre switches: big tabs in the hero + compact tabs in the sticky bar */
@@ -468,7 +513,7 @@
     });
 
     function setCat(k, fromHero) {
-      state.cat = k; state.type.clear(); state.area.clear(); state.org.clear();
+      state.cat = k; state.type.clear(); state.org.clear(); boardAll = false;
       try { history.replaceState(null, "", "#" + k); } catch (_) {}
       buildChips(); render();
       if (!fromHero) { const top = $("main-top").getBoundingClientRect().top + scrollY - 70; if (scrollY > top) scrollTo({ top }); }
@@ -486,14 +531,19 @@
       const board = $("board"); board.replaceChildren();
       const rows = list.filter((e) => e.status === "soon" || (e.status === "next" && diff(e.s) <= 14))
         .sort((a, b) => (a.status === "next" ? a.s : a.en) - (b.status === "next" ? b.s : b.en));
-      if (!rows.length) { const tr = el("tr"); const td = el("td", null, "この2週間で終了・開始する公演はありません"); td.colSpan = 5; tr.append(td); board.append(tr); }
-      rows.forEach((e) => {
+      const BOARD_N = matchMedia("(max-width: 720px)").matches ? 5 : 10;
+      const bm = $("board-more");
+      if (!rows.length) { const tr = el("tr"); const td = el("td", "t", "この2週間で終了・開始する公演はありません"); td.colSpan = 5; tr.append(td); board.append(tr); }
+      bm.hidden = rows.length <= BOARD_N || boardAll;
+      bm.textContent = `もっと見る（残り ${rows.length - BOARD_N}件）`;
+      bm.onclick = () => { boardAll = true; renderTop(); };
+      (boardAll ? rows : rows.slice(0, BOARD_N)).forEach((e) => {
         const nx = e.status === "next";
         const tr = el("tr");
-        const f = el("td"); f.append(el("span", `flag ${nx ? "flag--start" : "flag--end"}`, nx ? "開始" : "終了"));
+        const f = el("td", "f"); f.append(el("span", `flag ${nx ? "flag--start" : "flag--end"}`, nx ? "開始" : "終了"));
         const t = el("td", "t"); const a = el("a", null, e.title);
         if (safe(e.url)) { a.href = e.url; a.target = "_blank"; a.rel = "noopener noreferrer"; } t.append(a);
-        tr.append(f, el("td", null, fmt(nx ? e.s : e.en)), t, (() => { const td = el("td"); td.append(el("span", "bpref", prefText(e)), e.venue.split(" / ")[0]); return td; })(), el("td", `left ${nx ? "left--start" : "left--end"}`, left(e)));
+        tr.append(f, el("td", "d", fmt(nx ? e.s : e.en)), t, (() => { const td = el("td", "v"); td.append(el("span", "bpref", prefText(e)), e.venue.split(" / ")[0]); return td; })(), el("td", `l left ${nx ? "left--start" : "left--end"}`, left(e)));
         board.append(tr);
       });
       renderUpcoming(list);
@@ -513,22 +563,46 @@
       $("up-cat").textContent = CATS[state.cat].label;
       const box = $("up"); box.replaceChildren();
       const ups = list.filter((e) => e.status === "next").sort((a, b) => a.s - b.s);
-      $("up-note").textContent = ups.length ? `発表済みの ${ups.length}件（横にスクロール）` : "";
-      if (!ups.length) { box.append(el("p", "up-empty", "いま発表されている開始予定はありません。")); return; }
+      $("up-note").textContent = ups.length ? `発表済みの ${ups.length}件` : "";
+      const pager = $("up-pager"); pager.replaceChildren();
+      if (!ups.length) { box.append(el("p", "up-empty", "いま発表されている開始予定はありません。")); $("up-prev").disabled = $("up-next").disabled = true; return; }
       const months = new Map();
       ups.forEach((e) => { const k = `${e.s.getFullYear()}-${e.s.getMonth()}`; if (!months.has(k)) months.set(k, []); months.get(k).push(e); });
       months.forEach((items) => {
         const d0 = items[0].s, col = el("div", "up-month");
         const h = el("h3", null, `${d0.getFullYear()}.${String(d0.getMonth() + 1).padStart(2, "0")}`); h.append(el("small", null, `${items.length}件`)); col.append(h);
-        items.forEach((e) => {
-          const a = el("a", "up-item"); if (safe(e.url)) { a.href = e.url; a.target = "_blank"; a.rel = "noopener noreferrer"; }
+        const UP_N = 6;
+        items.forEach((e, i) => {
+          const a = el("a", "up-item"); if (i >= UP_N) a.hidden = true; if (safe(e.url)) { a.href = e.url; a.target = "_blank"; a.rel = "noopener noreferrer"; }
           if (safe(e.image)) { const im = el("img", "up-thumb"); im.src = e.image; im.alt = ""; im.loading = "lazy"; im.referrerPolicy = "no-referrer"; im.onerror = () => im.replaceWith(el("span", "up-thumb")); a.append(im); } else a.append(el("span", "up-thumb"));
           const b = el("div"); b.append(el("div", "up-d", `${e.s.getMonth() + 1}/${e.s.getDate()}〜 · ${left(e)}`), el("div", "up-t", e.title), el("div", "up-v", `${prefText(e)}｜${e.org}｜${e.venue.split(" / ")[0]}`));
           a.append(b); col.append(a);
         });
+        if (items.length > UP_N) {
+          const all = el("button", "up-all", `この月をすべて見る（+${items.length - UP_N}件）`); all.type = "button";
+          all.onclick = () => { col.querySelectorAll(".up-item[hidden]").forEach((x) => (x.hidden = false)); all.remove(); };
+          col.append(all);
+        }
         box.append(col);
       });
+      box.scrollLeft = 0; syncUp();
     }
+    /* Arrow buttons bring the previous/next month to the center */
+    const upBox = $("up");
+    const upIndex = () => { const cols = [...upBox.children]; const mid = upBox.scrollLeft + upBox.clientWidth / 2; let best = 0, bd = Infinity; cols.forEach((c, i) => { const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = i; } }); return best; };
+    const upGo = (d) => { const cols = [...upBox.querySelectorAll(".up-month")]; if (!cols.length) return; const t = cols[Math.max(0, Math.min(cols.length - 1, upIndex() + d))]; upBox.scrollTo({ left: t.offsetLeft - (upBox.clientWidth - t.offsetWidth) / 2, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); };
+    function syncUp() {
+      const cols = [...upBox.querySelectorAll(".up-month")], pager = $("up-pager");
+      const fits = upBox.scrollWidth <= upBox.clientWidth + 4;
+      const i = upIndex();
+      $("up-prev").disabled = fits || upBox.scrollLeft < 8;
+      $("up-next").disabled = fits || upBox.scrollLeft + upBox.clientWidth >= upBox.scrollWidth - 8;
+      pager.replaceChildren();
+      if (cols.length > 1 && !fits) { cols.forEach((_, k) => pager.append(el("i", k === i ? "on" : null))); pager.append(el("span", null, `${i + 1} / ${cols.length}`)); }
+    }
+    $("up-prev").onclick = () => upGo(-1); $("up-next").onclick = () => upGo(1);
+    let upT; upBox.addEventListener("scroll", () => { clearTimeout(upT); upT = setTimeout(syncUp, 80); }, { passive: true });
+    addEventListener("resize", () => syncUp());
 
     /* Filter chips (rebuilt per genre so only relevant choices appear) */
     const TC = { "公演": "--t-show", "ルーム": "--t-room", "周遊": "--t-walk", "大型": "--t-big", "オンライン": "--t-online", "持ち帰り": "--t-kit" };
@@ -633,7 +707,7 @@
       const list = inCat().filter((e) =>
         (state.status === "all" || e.status === state.status || (state.status === "live" && e.status === "soon")) &&
         (!state.type.size || state.type.has(e.type)) &&
-        (!state.area.size || e.area.some((a) => state.area.has(a))) &&
+        (!state.area.size || e.area.some((a) => state.area.has(a) || a === "オンライン")) &&
         (!state.org.size || state.org.has(e.org)) &&
         (!state.q || [e.title, e.venue, e.org, e.collab || "", e.note || ""].join(" ").toLowerCase().includes(state.q))
       ).sort(sorters[state.sort]);
@@ -647,7 +721,12 @@
         p.append(el("span", null, "×")); p.onclick = () => { off(); syncChips(); render(); }; result.append(p);
       };
       if (state.status !== "all") addPill(STATUS[state.status], () => (state.status = "all"));
-      ["type", "area", "org"].forEach((g) => state[g].forEach((v) => addPill(v, () => state[g].delete(v))));
+      const covered = new Set();
+      Object.keys(REGIONS).forEach((r) => { const ps = REGIONS[r].filter((p) => state.area.has(p)); if (ps.length >= 2 && REGIONS[r].every((p) => state.area.has(p) || !all.some((e) => e.area.includes(p)))) { ps.forEach((p) => covered.add(p)); addPill(r, () => ps.forEach((p) => state.area.delete(p))); } });
+      state.area.forEach((v) => { if (!covered.has(v)) addPill(v, () => state.area.delete(v)); });
+      ["type", "org"].forEach((g) => state[g].forEach((v) => addPill(v, () => state[g].delete(v))));
+      savePrefs();
+      if (active) { const sn = el("span", "saved-note", "この条件は次回も保持されます"); result.append(sn); }
 
       grid.replaceChildren();
       if (!list.length) {
@@ -695,6 +774,7 @@
         grid.append(m);
       }
     }
+    $("sort").value = state.sort;
     buildChips();
     render();
   })();
