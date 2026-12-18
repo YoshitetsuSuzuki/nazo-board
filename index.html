@@ -227,6 +227,77 @@
     .fav-alert::before { content: "♥"; color: var(--fav); font-size: 16px; }
     .fav-alert span { margin-left: auto; color: var(--fav); white-space: nowrap; }
     .legend[hidden] { display: none; }
+    /* Quick "when" filter */
+    .quick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 4px 0 14px; }
+    .quick[hidden] { display: none; }
+    .quick__label { font-size: 12px; font-weight: 700; color: var(--muted); margin-right: 2px; }
+    .qchip { height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--bg-2); color: var(--ink); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .qchip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .qchip small { font-weight: 500; opacity: .7; margin-left: 4px; }
+    .qchip--new[aria-pressed="false"] { border-color: var(--new); color: var(--new); }
+    .qchip--new[aria-pressed="true"] { background: var(--new); border-color: var(--new); color: #fff; }
+    .quick__note { flex-basis: 100%; font-size: 11.5px; color: var(--faint); }
+    :root { --new: #2fbf71; --went: #ff7a3d; } html[data-theme="light"] { --new: #148a4c; --went: #d9531e; }
+    .newtag { display: inline-block; padding: 0 6px; border-radius: 4px; background: var(--new); color: #fff; font: 800 10.5px/1.7 var(--f-en); letter-spacing: .06em; flex: none; }
+    /* "行った" stamp on the poster */
+    .went-stamp { position: absolute; right: 10px; bottom: 54px; z-index: 2; transform: rotate(-12deg); padding: 4px 10px; border: 3px solid var(--went); border-radius: 8px; color: var(--went); background: rgba(10,10,12,.72); font-weight: 900; font-size: 14px; line-height: 1.15; text-align: center; letter-spacing: .04em; box-shadow: 0 2px 10px rgba(0,0,0,.35); }
+    .went-stamp small { display: block; font: 700 10px/1.2 var(--f-en); letter-spacing: 0; }
+    /* Card menu button */
+    .more-btn { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--bg-2); color: var(--ink); cursor: pointer; flex: none; font-size: 18px; line-height: 1; font-weight: 900; letter-spacing: -1px; }
+    .more-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .card__acts { display: flex; gap: 6px; flex: none; }
+    /* Bottom sheet */
+    .sheet { position: fixed; inset: 0; z-index: 90; display: grid; align-items: end; justify-items: center; }
+    .sheet[hidden] { display: none; }
+    .sheet__bg { position: absolute; inset: 0; background: rgba(0,0,0,.55); }
+    .sheet__box { position: relative; width: min(560px, 100%); max-height: 88vh; overflow: auto; background: var(--card); color: var(--ink); border: 1px solid var(--line-2); border-radius: 20px 20px 0 0; padding: 22px 20px calc(22px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 -10px 40px rgba(0,0,0,.4); animation: sheetUp .22s ease-out; }
+    @media (min-width: 721px) { .sheet { align-items: center; } .sheet__box { border-radius: 20px; } }
+    @keyframes sheetUp { from { transform: translateY(30px); opacity: 0; } to { transform: none; opacity: 1; } }
+    .sheet__x { position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--bg-2); color: var(--ink); font-size: 20px; cursor: pointer; }
+    .sheet h3 { font-size: 17px; line-height: 1.45; padding-right: 40px; }
+    .sheet .sub { margin-top: 4px; font-size: 12.5px; color: var(--muted); }
+    .sheet__sec { margin-top: 18px; }
+    .sheet__sec > b { display: block; font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+    .acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .act { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 8px 12px; border-radius: 12px; border: 1px solid var(--line-2); background: var(--bg-2); color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; text-decoration: none; cursor: pointer; text-align: center; }
+    .act:hover { border-color: var(--gold); }
+    .act--wide { grid-column: 1 / -1; }
+    .act--went { background: var(--went); border-color: var(--went); color: #fff; }
+    .act--went.on { background: none; color: var(--went); }
+    .act--fav.on { background: var(--fav); border-color: var(--fav); color: #fff; }
+    .act--primary { background: var(--gold); border-color: var(--gold); color: #fff; }
+    .act[disabled] { opacity: .45; cursor: default; }
+    .sheet img.preview { display: block; width: 100%; max-width: 360px; margin: 14px auto 0; border-radius: 12px; border: 1px solid var(--line); }
+    .sheet .hint { margin-top: 8px; font-size: 11.5px; color: var(--faint); line-height: 1.6; }
+    .sheet input[type=date] { height: 40px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--line-2); background: var(--bg-2); color: var(--ink); font: inherit; }
+    /* My list (気になる / 行った記録) */
+    .mytabs { grid-column: 1 / -1; display: flex; gap: 6px; }
+    .mytabs button { height: 38px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--bg-2); color: var(--ink); font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+    .mytabs button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .stampbook { grid-column: 1 / -1; display: grid; gap: 16px; }
+    .sb-hero { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .sb-num { padding: 14px 12px; border-radius: 14px; background: var(--bg-2); border: 1px solid var(--line); }
+    .sb-num b { display: block; font: 800 30px/1.1 var(--f-en); color: var(--went); }
+    .sb-num span { font-size: 12px; color: var(--muted); }
+    .sb-rank { padding: 16px; border-radius: 14px; border: 2px dashed var(--went); }
+    .sb-rank b { font-size: 18px; } .sb-rank p { margin-top: 4px; font-size: 13px; color: var(--muted); }
+    .sb-meter { margin-top: 10px; height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; } .sb-meter i { display: block; height: 100%; background: var(--went); border-radius: 99px; }
+    .sb-box { padding: 14px 16px; border-radius: 14px; background: var(--bg-2); border: 1px solid var(--line); }
+    .sb-box h4 { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+    .sb-bar { display: grid; grid-template-columns: minmax(0, 9em) 1fr 2.4em; align-items: center; gap: 8px; font-size: 13px; margin: 5px 0; }
+    .sb-bar span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .sb-bar i { display: block; height: 8px; border-radius: 99px; background: var(--went); min-width: 4px; }
+    .sb-bar em { font-style: normal; text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+    .sb-badges { display: flex; flex-wrap: wrap; gap: 8px; }
+    .sb-badge { padding: 6px 10px; border-radius: 10px; border: 1px solid var(--line-2); font-size: 12px; font-weight: 700; color: var(--faint); }
+    .sb-badge.on { border-color: var(--went); color: var(--went); background: color-mix(in srgb, var(--went) 12%, transparent); }
+    .rec { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 13.5px; }
+    .rec a { color: var(--ink); font-weight: 700; text-decoration: none; } .rec a:hover { color: var(--gold); }
+    .rec small { display: block; color: var(--muted); font-size: 11.5px; }
+    .rec input[type=date] { height: 32px; padding: 0 6px; border-radius: 8px; border: 1px solid var(--line-2); background: var(--bg); color: var(--ink); font: inherit; font-size: 12px; }
+    .rec button { height: 30px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--line-2); background: none; color: var(--muted); font: inherit; font-size: 12px; cursor: pointer; }
+    .sb-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12px; color: var(--muted); }
+    .sb-tools button, .sb-tools label { height: 34px; display: inline-flex; align-items: center; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--bg-2); color: var(--ink); font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; }
     .fav-head { grid-column: 1 / -1; color: var(--muted); font-size: 13px; }
     .fav-empty { grid-column: 1 / -1; padding: 40px 20px; border: 1px dashed var(--line-2); border-radius: 14px; text-align: center; color: var(--muted); line-height: 2; }
     .fav-empty b { color: var(--ink); }
@@ -382,6 +453,11 @@
       .search input:focus { padding-right: 12px; }
       .btn-filter { padding: 0 11px; }
       .fav .t { display: none; }
+      .go .long { display: none; }
+      .more-btn { width: 34px; height: 34px; }
+      .card__acts { gap: 5px; }
+      .sb-num b { font-size: 24px; }
+      .acts { grid-template-columns: 1fr; }
       .fav { width: 34px; height: 34px; padding: 0; justify-content: center; }
       .go { white-space: nowrap; font-size: 12px; }
       .btn-filter { padding: 0 12px; }
@@ -398,6 +474,13 @@
   </style>
 </head>
 <body>
+  <div class="sheet" id="sheet" hidden>
+    <div class="sheet__bg" data-close></div>
+    <div class="sheet__box" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+      <button class="sheet__x" type="button" data-close aria-label="閉じる">×</button>
+      <div id="sheet-body"></div>
+    </div>
+  </div>
   <header class="hero">
     <div class="hero__posters" id="posters" aria-hidden="true"></div>
     <div class="wrap hero__inner">
@@ -461,8 +544,8 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
         <span class="lbl">絞り込み</span><span class="badge" id="badge" hidden>0</span>
       </button>
-      <button class="btn-fav" id="btn-fav" type="button" aria-pressed="false" aria-label="気になるに保存した公演を見る">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4.5 6.9 4.5c2 0 3.6 1.1 5.1 3 1.5-1.9 3.1-3 5.1-3 3.3 0 5.5 3.1 4.2 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg><span class="lbl">気になる</span><span class="badge" id="fav-n" hidden>0</span>
+      <button class="btn-fav" id="btn-fav" type="button" aria-pressed="false" aria-label="マイリスト（気になる・行った記録）を見る">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4.5 6.9 4.5c2 0 3.6 1.1 5.1 3 1.5-1.9 3.1-3 5.1-3 3.3 0 5.5 3.1 4.2 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg><span class="lbl">マイリスト</span><span class="badge" id="fav-n" hidden>0</span>
       </button>
       <label class="sr" for="sort">並び順</label>
       <select class="sort" id="sort">
@@ -490,6 +573,7 @@
   <main class="wrap">
     <div class="cat-head" id="main-top"><h2 id="cat-title"></h2><p id="cat-desc"></p></div>
     <div class="legend" id="legend" aria-label="形式の色"></div>
+    <div class="quick" id="quick" role="group" aria-label="いつ遊ぶ"></div>
     <div class="result" id="result" aria-live="polite"></div>
     <div class="grid" id="grid"></div>
   </main>
@@ -614,6 +698,8 @@
       if (state.status !== "all") u.set("status", state.status);
       if (state.org.size) u.set("org", [...state.org].join(","));
       if (state.student) u.set("student", "1");
+      if (state.when) u.set("when", state.when);
+      if (state.newOnly) u.set("new", "1");
       if (state.q) u.set("q", $("q").value.trim());
       const qs = u.toString();
       try { history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + "#" + state.cat); } catch (_) {}
@@ -625,18 +711,39 @@
     const startCat = CATS[fromHash] ? fromHash : (CATS[saved.cat] ? saved.cat : "show");
     const state = { cat: startCat, status: ["all", "live", "soon", "next"].includes(saved.status) ? saved.status : "all",
       type: new Set(saved.cat === startCat ? saved.type || [] : []), area: new Set(saved.area || []),
-      org: new Set(saved.cat === startCat ? saved.org || [] : []), student: !!saved.student, q: "", sort: ["ending", "starting", "title"].includes(saved.sort) ? saved.sort : "ending" };
+      org: new Set(saved.cat === startCat ? saved.org || [] : []), student: !!saved.student, when: "", newOnly: false, q: "", sort: ["ending", "starting", "title"].includes(saved.sort) ? saved.sort : "ending" };
     let boardAll = false;
     /* A shared link shows exactly its own conditions, not the visitor's saved ones */
     if (["area", "status", "student", "org", "q"].some((k) => params.has(k))) { state.status = "all"; state.student = false; state.area.clear(); state.type.clear(); state.org.clear(); }
     if (params.has("area")) { state.area = new Set(params.get("area").split(",").flatMap((a) => (REGIONS[a] ? REGIONS[a] : [a.replace(/(都|府|県)$/, "")]))); }
     if (["live", "soon", "next"].includes(params.get("status"))) state.status = params.get("status");
     if (params.get("student") === "1") state.student = true;
+    if (["today", "weekend"].includes(params.get("when"))) state.when = params.get("when");
+    if (params.get("new") === "1") state.newOnly = true;
     if (params.has("org")) state.org = new Set(params.get("org").split(","));
     if (params.has("q")) { $("q").value = params.get("q"); state.q = norm(params.get("q")); }
     const savePrefs = () => { try { localStorage.setItem(PKEY, JSON.stringify({ cat: state.cat, status: state.status, sort: state.sort, area: [...state.area], type: [...state.type], org: [...state.org], student: state.student })); } catch (_) {} };
 
     const inCat = () => all.filter((e) => e.cat === state.cat);
+
+    /* Quick filter: playable today / this weekend */
+    const atDay = (e, d) => (!e.s || e.s <= d) && (!e.en || e.en >= d);
+    const weekendDays = (() => { const w = today.getDay(); if (w === 6) return [today, new Date(today.getTime() + DAY)]; if (w === 0) return [today]; const sat = new Date(today.getTime() + (6 - w) * DAY); return [sat, new Date(sat.getTime() + DAY)]; })();
+    const playable = (e, when) => when === "today" ? atDay(e, today) : when === "weekend" ? weekendDays.some((d) => atDay(e, d)) : true;
+
+    /* NEW: added in the last 7 days (data field "added"), or new since this browser's last visit */
+    const UPD = window.NAZO_UPDATED || "";
+    const SKEY = "nazo-seen";
+    const kOf = (e) => `${e.title}|${e.org}`;
+    let newKeys = new Set();
+    try {
+      const sv = JSON.parse(localStorage.getItem(SKEY) || "{}") || {};
+      const now = all.map(kOf);
+      if (!sv.upd) localStorage.setItem(SKEY, JSON.stringify({ upd: UPD, keys: now, fresh: [] }));
+      else if (sv.upd !== UPD) { const old = new Set(sv.keys || []); newKeys = new Set(now.filter((k) => !old.has(k))); localStorage.setItem(SKEY, JSON.stringify({ upd: UPD, keys: now, fresh: [...newKeys] })); }
+      else { const nowSet = new Set(now); newKeys = new Set((sv.fresh || []).filter((k) => nowSet.has(k))); }
+    } catch (_) {}
+    const isNew = (e) => newKeys.has(kOf(e)) || (!!e.added && (() => { const a = parse(e.added); return a && diff(a) >= -7; })());
 
     /* "気になる": one-tap saved list, kept only in this browser */
     const FKEY = "nazo-favs";
@@ -645,11 +752,23 @@
     const saveFavs = () => { try { localStorage.setItem(FKEY, JSON.stringify([...favs])); } catch (_) {} };
     { const live = new Set(all.map(keyOf)); const before = favs.size; favs = new Set([...favs].filter((k) => live.has(k))); if (favs.size !== before) saveFavs(); }
     const isFav = (e) => favs.has(keyOf(e));
-    let favView = false;
+    let favView = false, myTab = "fav";
+    const WKEY = "nazo-went";
+    let went = {}; try { went = JSON.parse(localStorage.getItem(WKEY) || "{}") || {}; } catch (_) {}
+    const saveWent = () => { try { localStorage.setItem(WKEY, JSON.stringify(went)); } catch (_) {} };
+    const isWent = (e) => Object.prototype.hasOwnProperty.call(went, keyOf(e));
+    const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    function markWent(e, on, date) {
+      const k = keyOf(e);
+      if (on) went[k] = { d: date || ymd(today), t: e.title, o: e.org, ty: e.type, c: e.cat, a: e.area || [], u: e.url || "" };
+      else delete went[k];
+      saveWent();
+    }
     const favList = () => all.filter(isFav).sort((a, b) => (a.en || 9e15) - (b.en || 9e15));
     function syncFavUI() {
       const n = favs.size;
       $("fav-n").hidden = !n; $("fav-n").textContent = n;
+      $("btn-fav").querySelector(".lbl").textContent = "マイリスト";
       $("btn-fav").setAttribute("aria-pressed", String(favView));
       const fl = favList();
       const soon = fl.filter((e) => e.status === "soon");
@@ -865,7 +984,7 @@
     const setPanel = (open) => { panel.hidden = !open; btn.setAttribute("aria-expanded", String(open)); };
     btn.onclick = () => setPanel(panel.hidden);
     $("apply").onclick = () => { setPanel(false); const top = $("main-top").getBoundingClientRect().top + scrollY - 70; if (scrollY > top) scrollTo({ top }); };
-    $("reset").onclick = () => { state.status = "all"; state.student = false; ["type", "area", "org"].forEach((g) => state[g].clear()); syncChips(); render(); };
+    $("reset").onclick = () => { state.status = "all"; state.student = false; state.when = ""; state.newOnly = false; ["type", "area", "org"].forEach((g) => state[g].clear()); syncChips(); render(); };
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") setPanel(false); });
     document.addEventListener("click", (e) => { if (!panel.hidden && !$("bar").contains(e.target)) setPanel(false); });
     $("q").addEventListener("input", (e) => { favView = false; state.q = norm(e.target.value); syncURL(); render(); });
@@ -898,9 +1017,12 @@
         (!state.area.size || e.area.some((a) => state.area.has(a) || a === "オンライン")) &&
         (!state.org.size || state.org.has(e.org)) &&
         (!state.student || isStu(e)) &&
+        (!state.when || playable(e, state.when)) &&
+        (!state.newOnly || isNew(e)) &&
         (!state.q || matchQ(e))
       ).sort(sorters[state.sort]);
 
+      renderQuick();
       const active = state.type.size + state.area.size + state.org.size + (state.status !== "all" ? 1 : 0) + (state.student ? 1 : 0);
       badge.hidden = !active; badge.textContent = active;
 
@@ -947,18 +1069,87 @@
         grid.append(m);
       }
     }
+    function renderQuick() {
+      const q = $("quick"); q.hidden = false; q.replaceChildren(el("span", "quick__label", "いつ遊ぶ？"));
+      const base = inCat();
+      const mk = (label, n, on, fn, cls) => { const b = el("button", `qchip${cls ? " " + cls : ""}`, label); b.type = "button"; if (n != null) b.append(el("small", null, String(n))); b.setAttribute("aria-pressed", String(on)); b.onclick = fn; q.append(b); };
+      mk("すべて", null, !state.when, () => { state.when = ""; render(); });
+      mk("今日", base.filter((e) => playable(e, "today")).length, state.when === "today", () => { state.when = state.when === "today" ? "" : "today"; render(); });
+      const wl = weekendDays.length === 2 ? `今週末（${fmt(weekendDays[0]).split(" ")[0]}・${fmt(weekendDays[1]).split(" ")[0]}）` : "今週末（今日）";
+      mk(wl, base.filter((e) => playable(e, "weekend")).length, state.when === "weekend", () => { state.when = state.when === "weekend" ? "" : "weekend"; render(); });
+      const nn = base.filter(isNew).length;
+      if (nn || state.newOnly) mk("NEW 新着", nn, state.newOnly, () => { state.newOnly = !state.newOnly; render(); }, "qchip--new");
+      if (state.when) q.append(el("span", "quick__note", "開催期間に含まれる公演です。休館日・予約の空きは公式ページでご確認ください。"));
+    }
     function renderFavs() {
-      const list = favList();
-      $("cat-title").textContent = "♥ 気になる"; $("cat-desc").textContent = "保存した公演を、ジャンルをまたいでまとめて表示しています。"; $("legend").hidden = true;
-      result.replaceChildren(el("b", null, String(list.length)), " 件 / 気になる（すべてのジャンル）");
+      $("quick").hidden = true;
+      $("cat-title").textContent = "♥ マイリスト"; $("legend").hidden = true;
+      $("cat-desc").textContent = "気になる公演と、行った公演の記録。保存はこの端末のブラウザの中だけに残ります。";
+      const fl = favList(), wn = Object.keys(went).length;
+      result.replaceChildren();
       const back = el("button", "pill", "一覧に戻る"); back.type = "button"; back.append(el("span", null, "×")); back.onclick = () => openFavs(false); result.append(back);
       grid.replaceChildren();
-      if (!list.length) {
-        const b = el("div", "fav-empty"); b.append(el("b", null, "まだ保存した公演はありません。"), el("br"), "公演カードの「♡ 気になる」を押すと、ここにまとめて保存されます。", el("br"), "終了や開始が近づくと、ページ上部でお知らせします。");
+      const tabs = el("div", "mytabs");
+      [["fav", `♥ 気になる ${fl.length}`], ["went", `✓ 行った記録 ${wn}`]].forEach(([k, l]) => { const b = el("button", null, l); b.type = "button"; b.setAttribute("aria-pressed", String(myTab === k)); b.onclick = () => { myTab = k; render(true); }; tabs.append(b); });
+      grid.append(tabs);
+      if (myTab === "went") return renderStampbook();
+      if (!fl.length) {
+        const b = el("div", "fav-empty"); b.append(el("b", null, "まだ保存した公演はありません。"), el("br"), "公演カードの ♡ を押すと、ここにまとめて保存されます。", el("br"), "終了や開始が近づくと、ページ上部でお知らせします。");
         grid.append(b); return;
       }
-      grid.append(el("p", "fav-head", "終了が近い順。終了した公演は自動で外れます。保存はこの端末のブラウザの中だけに残ります。"));
-      list.forEach((e) => grid.append(cardFor(e)));
+      grid.append(el("p", "fav-head", "終了が近い順。終了した公演は自動で外れます。"));
+      fl.forEach((e) => grid.append(cardFor(e)));
+    }
+    const RANKS = [[1, "はじめの一歩"], [5, "謎解きビギナー"], [10, "謎解き常連"], [20, "ナゾトキスト"], [30, "熟練の解き手"], [50, "謎解きマスター"], [100, "伝説の解き手"]];
+    function renderStampbook() {
+      const recs = Object.entries(went).map(([k, r]) => ({ k, ...r })).sort((a, b) => (a.d < b.d ? 1 : -1));
+      const sb = el("div", "stampbook");
+      if (!recs.length) {
+        const b = el("div", "fav-empty"); b.append(el("b", null, "行った記録はまだありません。"), el("br"), "公演カードの「⋯」から「行った！」を押すと、ここに記録されます。", el("br"), "公演が終わったあとも記録は残り、参加数や称号が貯まっていきます。");
+        sb.append(b); sb.append(toolsRow()); grid.append(sb); return;
+      }
+      const y = String(today.getFullYear());
+      const thisYear = recs.filter((r) => (r.d || "").startsWith(y)).length;
+      const orgs = {}; recs.forEach((r) => (orgs[r.o] = (orgs[r.o] || 0) + 1));
+      const hero = el("div", "sb-hero");
+      [[recs.length, "通算の参加"], [thisYear, `${y}年の参加`], [Object.keys(orgs).length, "遊んだ団体"]].forEach(([n, l]) => { const d = el("div", "sb-num"); d.append(el("b", null, String(n)), el("span", null, l)); hero.append(d); });
+      sb.append(hero);
+      const cur = [...RANKS].reverse().find(([n]) => recs.length >= n), nxt = RANKS.find(([n]) => recs.length < n);
+      const rk = el("div", "sb-rank"); rk.append(el("b", null, `称号：${cur ? cur[1] : "—"}`));
+      if (nxt) { rk.append(el("p", null, `あと${nxt[0] - recs.length}公演で「${nxt[1]}」`)); const m = el("div", "sb-meter"); const i = el("i"); const lo = cur ? cur[0] : 0; i.style.width = `${Math.round(((recs.length - lo) / (nxt[0] - lo)) * 100)}%`; m.append(i); rk.append(m); }
+      else rk.append(el("p", null, "最高の称号に到達しました。"));
+      sb.append(rk);
+      const bd = el("div", "sb-box"); bd.append(el("h4", null, "称号スタンプ"));
+      const bw = el("div", "sb-badges"); RANKS.forEach(([n, l]) => { const x = el("span", `sb-badge${recs.length >= n ? " on" : ""}`, `${n}公演 ${l}`); bw.append(x); }); bd.append(bw); sb.append(bd);
+      const gb = el("div", "sb-box"); gb.append(el("h4", null, "ジャンル別"));
+      const gc = {}; recs.forEach((r) => { const g = CATS[r.c] ? CATS[r.c].label : "公演"; gc[g] = (gc[g] || 0) + 1; });
+      const gmax = Math.max(...Object.values(gc));
+      Object.entries(gc).sort((a, b) => b[1] - a[1]).forEach(([g, n]) => { const r = el("div", "sb-bar"); const i = el("i"); i.style.width = `${(n / gmax) * 100}%`; const w = el("span"); w.append(i); r.append(el("span", null, g), w, el("em", null, String(n))); gb.append(r); });
+      sb.append(gb);
+      const ob = el("div", "sb-box"); ob.append(el("h4", null, "よく遊んだ団体"));
+      const omax = Math.max(...Object.values(orgs));
+      Object.entries(orgs).sort((a, b) => b[1] - a[1]).slice(0, 8).forEach(([o, n]) => { const r = el("div", "sb-bar"); const i = el("i"); i.style.width = `${(n / omax) * 100}%`; const w = el("span"); w.append(i); r.append(el("span", null, o), w, el("em", null, String(n))); ob.append(r); });
+      sb.append(ob);
+      const lb = el("div", "sb-box"); lb.append(el("h4", null, "参加した公演（新しい順）"));
+      recs.forEach((r) => {
+        const row = el("div", "rec");
+        const di = el("input"); di.type = "date"; di.value = r.d || ""; di.setAttribute("aria-label", `${r.t}に行った日`);
+        di.onchange = () => { if (went[r.k]) { went[r.k].d = di.value; saveWent(); render(true); } };
+        const tt = el("div"); const a = el(safe(r.u) ? "a" : "span", null, r.t); if (safe(r.u)) { a.href = r.u; a.target = "_blank"; a.rel = "noopener noreferrer"; } tt.append(a, el("small", null, `${r.o}・${r.ty || ""}`));
+        const rm = el("button", null, "外す"); rm.type = "button"; rm.onclick = () => { if (confirm(`「${r.t}」を行った記録から外しますか？`)) { delete went[r.k]; saveWent(); render(true); } };
+        row.append(di, tt, rm); lb.append(row);
+      });
+      sb.append(lb, toolsRow());
+      grid.append(sb);
+    }
+    function toolsRow() {
+      const t = el("div", "sb-tools");
+      const ex = el("button", null, "記録を書き出す（バックアップ）"); ex.type = "button";
+      ex.onclick = () => { const blob = new Blob([JSON.stringify({ app: "NAZO BOARD", v: 1, favs: [...favs], went }, null, 1)], { type: "application/json" }); const a = el("a"); a.href = URL.createObjectURL(blob); a.download = `nazo-board-記録-${ymd(today)}.json`; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); };
+      const im = el("label", null, "書き出したファイルを読み込む"); const fi = el("input"); fi.type = "file"; fi.accept = "application/json,.json"; fi.hidden = true; im.append(fi);
+      fi.onchange = async () => { try { const d = JSON.parse(await fi.files[0].text()); if (d.went && typeof d.went === "object") Object.assign(went, d.went); if (Array.isArray(d.favs)) d.favs.forEach((k) => typeof k === "string" && favs.add(k)); saveWent(); saveFavs(); toast("記録を読み込みました"); render(true); } catch (_) { toast("読み込めませんでした"); } };
+      t.append(ex, im, el("span", null, "機種変更の前に書き出しておくと、新しい端末で読み込めます。"));
+      return t;
     }
     function cardFor(e) {
         const c = el("a", "card"); c.dataset.type = e.type;
@@ -977,20 +1168,147 @@
         const lt = left(e); if (lt) w.append(el("span", `left${e.status === "soon" ? " left--soon" : e.status === "next" ? " left--next" : ""}`, lt));
         po.append(w);
         const body = el("div", "card__body");
-        const meta = el("div", "meta"); meta.append(el("span", "type", e.type), el("span", null, e.org));
+        const meta = el("div", "meta"); if (isNew(e)) meta.append(el("span", "newtag", "NEW")); meta.append(el("span", "type", e.type), el("span", null, e.org));
+        if (isWent(e)) { const st = el("span", "went-stamp", "行った！"); st.append(el("small", null, (went[keyOf(e)].d || "").replace(/-/g, "."))); po.append(st); }
         body.append(meta, el("h3", null, e.title));
         if (isStu(e)) { const b = el("p", "stu-line"); b.append(el("span", "stu", `学生団体・${STUDENT[e.org]}`)); meta.after(b); }
         if (e.collab) body.append(el("p", "collab", `× ${e.collab}`));
         const v = el("p", "venue"); v.innerHTML = pin; v.append(el("span", null, e.venue)); body.append(v);
         const foot = el("div", "card__foot");
-        if (safe(e.url)) { foot.append(el("span", "go", "公式ページ ↗")); c.setAttribute("aria-label", `${e.title}（${e.org}の公式ページを新しいタブで開く）`); }
+        if (safe(e.url)) { const g = el("span", "go", "公式"); g.append(el("span", "long", "ページ"), " ↗"); foot.append(g); c.setAttribute("aria-label", `${e.title}（${e.org}の公式ページを新しいタブで開く）`); }
         const fb = el("button", "fav"); fb.type = "button"; fb.innerHTML = HEART;
         fb.append(el("span", "t", isFav(e) ? "保存済み" : "気になる")); fb.setAttribute("aria-pressed", String(isFav(e))); fb.setAttribute("aria-label", `${e.title}を気になるに保存`);
         fb.onclick = (ev) => { ev.preventDefault(); ev.stopPropagation(); toggleFav(e, fb); };
-        foot.append(fb); body.append(foot);
+        const mb = el("button", "more-btn", "⋯"); mb.type = "button"; mb.setAttribute("aria-label", `${e.title}のメニュー（行った・カレンダー・シェア）`);
+        mb.onclick = (ev) => { ev.preventDefault(); ev.stopPropagation(); openSheet(e); };
+        const acts = el("div", "card__acts"); acts.append(mb, fb); foot.append(acts); body.append(foot);
         c.append(po, body);
         return c;
     }
+    /* Per-event menu (bottom sheet) */
+    const sheet = $("sheet"), sbody = $("sheet-body");
+    let lastFocus = null;
+    function closeSheet() { sheet.hidden = true; document.body.style.overflow = ""; if (lastFocus) lastFocus.focus(); }
+    sheet.addEventListener("click", (ev) => { if (ev.target.closest("[data-close]")) closeSheet(); });
+    document.addEventListener("keydown", (ev) => { if (ev.key === "Escape" && !sheet.hidden) closeSheet(); });
+    const ymdc = (d) => ymd(d).replace(/-/g, "");
+    function calInfo(e) {
+      if (e.status === "next" && e.s) return { d: e.s, label: "開始日", title: `【開始】${e.title}` };
+      if (e.en) return { d: e.en, label: "最終日", title: `【最終日】${e.title}` };
+      return null;
+    }
+    function icsFor(e, ci) {
+      const esc = (t) => String(t).replace(/\\/g, "\\\\").replace(/[,;]/g, (m) => "\\" + m).replace(/\n/g, "\\n");
+      const d2 = new Date(ci.d.getTime() + DAY);
+      return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//NAZO BOARD//JA", "CALSCALE:GREGORIAN", "BEGIN:VEVENT",
+        `UID:${ymdc(ci.d)}-${Math.random().toString(36).slice(2)}@nazo-board`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z")}`,
+        `DTSTART;VALUE=DATE:${ymdc(ci.d)}`, `DTEND;VALUE=DATE:${ymdc(d2)}`, `SUMMARY:${esc(ci.title)}`, `LOCATION:${esc(e.venue || "")}`,
+        `DESCRIPTION:${esc(`${e.org}\n${period(e)}\n公式：${e.url || ""}\n（NAZO BOARD より）`)}`,
+        "BEGIN:VALARM", "TRIGGER:-P1D", "ACTION:DISPLAY", `DESCRIPTION:${esc(ci.title)}`, "END:VALARM",
+        "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+    }
+    function gcalUrl(e, ci) {
+      const d2 = new Date(ci.d.getTime() + DAY);
+      const u = new URL("https://calendar.google.com/calendar/render");
+      u.searchParams.set("action", "TEMPLATE"); u.searchParams.set("text", ci.title); u.searchParams.set("dates", `${ymdc(ci.d)}/${ymdc(d2)}`);
+      u.searchParams.set("details", `${e.org}\n${period(e)}\n公式：${e.url || ""}`); u.searchParams.set("location", e.venue || "");
+      return u.toString();
+    }
+    const siteUrl = "https://yoshitetsusuzuki.github.io/nazo-board/";
+    function openSheet(e) {
+      lastFocus = document.activeElement;
+      sbody.replaceChildren();
+      const h = el("h3", null, e.title); h.id = "sheet-title";
+      sbody.append(h, el("p", "sub", `${e.org}｜${period(e)}｜${prefText(e)}`));
+      // 行った・気になる
+      const s1 = el("div", "sheet__sec"); s1.append(el("b", null, "記録"));
+      const a1 = el("div", "acts");
+      const wb = el("button", `act act--went${isWent(e) ? " on" : ""}`, isWent(e) ? "✓ 行った（記録済み）" : "行った！と記録する"); wb.type = "button";
+      const wd = el("input"); wd.type = "date"; wd.value = isWent(e) ? went[keyOf(e)].d : ymd(today); wd.max = ymd(today); wd.setAttribute("aria-label", "行った日");
+      wb.onclick = () => { const on = !isWent(e); markWent(e, on, wd.value || ymd(today)); toast(on ? "行った記録に追加しました" : "行った記録から外しました"); render(true); openSheet(e); };
+      wd.onchange = () => { if (isWent(e)) { markWent(e, true, wd.value); render(true); } };
+      const fv = el("button", `act act--fav${isFav(e) ? " on" : ""}`, isFav(e) ? "♥ 気になる（保存済み）" : "♡ 気になるに保存"); fv.type = "button";
+      fv.onclick = () => { toggleFav(e); render(true); openSheet(e); };
+      a1.append(wb, fv); s1.append(a1);
+      const dl = el("p", "hint"); dl.append("行った日："); dl.append(wd); s1.append(dl);
+      sbody.append(s1);
+      // カレンダー
+      const ci = calInfo(e);
+      const s2 = el("div", "sheet__sec"); s2.append(el("b", null, ci ? `カレンダーに追加（${ci.label} ${fmt(ci.d)}・前日に通知）` : "カレンダーに追加"));
+      const a2 = el("div", "acts");
+      const ib = el("button", "act", "iPhone・Mac のカレンダー"); ib.type = "button";
+      const gb = el("a", "act", "Google カレンダー");
+      if (ci) {
+        ib.onclick = () => { const blob = new Blob([icsFor(e, ci)], { type: "text/calendar;charset=utf-8" }); const a = el("a"); a.href = URL.createObjectURL(blob); a.download = `${e.title.slice(0, 30)}.ics`; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 3000); };
+        gb.href = gcalUrl(e, ci); gb.target = "_blank"; gb.rel = "noopener noreferrer";
+      } else { ib.disabled = true; gb.removeAttribute("href"); gb.setAttribute("aria-disabled", "true"); gb.style.opacity = ".45"; }
+      a2.append(ib, gb); s2.append(a2);
+      if (!ci) s2.append(el("p", "hint", "終了日が決まっていない公演のため、カレンダーには追加できません。"));
+      sbody.append(s2);
+      // シェア
+      const s3 = el("div", "sheet__sec"); s3.append(el("b", null, "友達に送る"));
+      const a3 = el("div", "acts");
+      const im = el("button", "act act--primary act--wide", "「一緒に行かない？」画像を作る"); im.type = "button";
+      im.onclick = () => makeInvite(e, s3);
+      const lk = el("button", "act", "リンクを送る"); lk.type = "button";
+      lk.onclick = async () => { const text = `「${e.title}」一緒に行かない？\n${period(e)}／${e.venue}`; const url = e.url || siteUrl; try { if (navigator.share) { await navigator.share({ title: e.title, text, url }); return; } } catch (_) { return; } try { await navigator.clipboard.writeText(`${text}\n${url}`); toast("リンクをコピーしました"); } catch (_) { prompt("コピーしてください", `${text}\n${url}`); } };
+      const op = el("a", "act", "公式ページを開く ↗"); if (safe(e.url)) { op.href = e.url; op.target = "_blank"; op.rel = "noopener noreferrer"; }
+      a3.append(im, lk, op); s3.append(a3);
+      sbody.append(s3);
+      sheet.hidden = false; document.body.style.overflow = "hidden";
+      sheet.querySelector(".sheet__x").focus();
+    }
+    /* Invitation image (drawn on a canvas; no external images, so it can always be saved) */
+    function wrapLines(ctx, text, maxW, maxLines) {
+      const out = []; let line = "";
+      for (const ch of text) { if (ctx.measureText(line + ch).width > maxW && line) { out.push(line); line = ch; if (out.length === maxLines) break; } else line += ch; }
+      if (out.length < maxLines && line) out.push(line);
+      if (out.length === maxLines && out.join("").length < text.length) out[maxLines - 1] = out[maxLines - 1].slice(0, -1) + "…";
+      return out;
+    }
+    function makeInvite(e, sec) {
+      const W = 1080, H = 1350, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+      const x = cv.getContext("2d");
+      const F = '"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif';
+      const tc = { "公演": "#ff6b9d", "ルーム": "#6cc6ff", "大型": "#ffb547", "周遊": "#8ce07a", "オンライン": "#b69cff", "持ち帰り": "#b69cff" }[e.type] || "#e9c46a";
+      x.fillStyle = "#0a0a0c"; x.fillRect(0, 0, W, H);
+      const g = x.createRadialGradient(W * .85, 0, 40, W * .85, 0, 900); g.addColorStop(0, "rgba(233,196,106,.28)"); g.addColorStop(1, "rgba(233,196,106,0)"); x.fillStyle = g; x.fillRect(0, 0, W, H);
+      // split-flap header
+      x.font = `900 40px ${F}`; x.fillStyle = "#e9c46a"; x.fillText("NAZO BOARD", 90, 130);
+      x.fillStyle = "#f2efe8"; x.font = `900 96px ${F}`; x.fillText("一緒に", 90, 300); x.fillStyle = "#e9c46a"; x.fillText("行かない？", 90, 410);
+      // card (measure first, then draw so the box fits the text)
+      x.font = `900 66px ${F}`; const lines = wrapLines(x, e.title, W - 240, 4);
+      x.font = `500 34px ${F}`; const vl = wrapLines(x, `${prefText(e)}｜${e.venue}`, W - 240, 2);
+      const lt = left(e);
+      const cy = 470, ch = 130 + lines.length * 86 + 40 + 64 + vl.length * 48 + (lt ? 70 : 10) + 30;
+      x.fillStyle = "#16161b"; x.strokeStyle = "rgba(255,255,255,.14)"; x.lineWidth = 3;
+      x.beginPath(); x.roundRect(70, cy, W - 140, ch, 36); x.fill(); x.stroke();
+      x.font = `800 34px ${F}`; x.fillStyle = tc; const tl = `● ${e.type}`; x.fillText(tl, 120, cy + 80);
+      const ox = 120 + x.measureText(tl).width + 28;
+      x.fillStyle = "#a3a1aa"; x.font = `500 32px ${F}`; x.fillText(wrapLines(x, e.org, W - 120 - ox, 1)[0] || "", ox, cy + 80);
+      x.fillStyle = "#f2efe8"; x.font = `900 66px ${F}`; lines.forEach((l, k) => x.fillText(l, 120, cy + 180 + k * 86));
+      let yy = cy + 180 + lines.length * 86 + 40;
+      x.fillStyle = "#e9c46a"; x.font = `800 40px ${F}`; x.fillText(period(e), 120, yy); yy += 64;
+      x.fillStyle = "#cfcdd6"; x.font = `500 34px ${F}`; vl.forEach((l) => { x.fillText(l, 120, yy); yy += 48; });
+      if (lt) { x.fillStyle = e.status === "soon" ? "#ff7a7a" : e.status === "next" ? "#8fb3ff" : "#7be3a0"; x.font = `800 36px ${F}`; x.fillText(lt, 120, yy + 22); }
+      x.fillStyle = "#8a8893"; x.font = `500 30px ${F}`; x.fillText("詳細・予約は各公式ページへ", 90, H - 110);
+      x.fillStyle = "#e9c46a"; x.font = `700 30px ${F}`; x.fillText("NAZO BOARD｜yoshitetsusuzuki.github.io/nazo-board", 90, H - 62);
+      cv.toBlob((blob) => {
+        if (!blob) { toast("画像を作れませんでした"); return; }
+        const file = new File([blob], "nazo-board-invite.png", { type: "image/png" });
+        const url = URL.createObjectURL(blob);
+        sec.querySelectorAll(".preview, .inv-acts, .hint.inv").forEach((n) => n.remove());
+        const pv = el("img", "preview"); pv.src = url; pv.alt = `${e.title} の招待画像`;
+        const ac = el("div", "acts inv-acts"); ac.style.marginTop = "10px";
+        const sh = el("button", "act act--primary", "この画像を送る"); sh.type = "button";
+        sh.onclick = async () => { const text = `「${e.title}」一緒に行かない？ ${e.url || ""}`; try { if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text }); return; } } catch (_) { return; } const a = el("a"); a.href = url; a.download = file.name; document.body.append(a); a.click(); a.remove(); toast("画像を保存しました"); };
+        const sv = el("a", "act", "画像を保存"); sv.href = url; sv.download = file.name;
+        ac.append(sh, sv);
+        sec.append(pv, ac, el("p", "hint inv", "スマホでは「この画像を送る」から LINE などに直接送れます。"));
+        pv.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      }, "image/png");
+    }
+
     $("sort").value = state.sort;
     $("btn-fav").onclick = () => openFavs(!favView);
     $("fav-alert").onclick = () => openFavs(true);
