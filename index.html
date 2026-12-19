@@ -213,6 +213,11 @@
     .btn-fav[aria-pressed="true"] { border-color: var(--fav); background: var(--fav); color: #fff; }
     .btn-fav[aria-pressed="true"] svg { fill: currentColor; }
     .btn-fav .badge { background: var(--fav); }
+    .btn-rec:hover { border-color: var(--went); color: var(--went); }
+    .btn-rec[aria-pressed="true"] { border-color: var(--went); background: var(--went); color: var(--on-accent); }
+    .btn-rec[aria-pressed="true"] svg { fill: none; }
+    .btn-rec .badge { background: var(--went); color: var(--on-accent); }
+    .btn-rec[aria-pressed="true"] .badge { background: var(--on-accent); color: var(--went); }
     .btn-fav[aria-pressed="true"] .badge { background: #fff; color: var(--fav); }
     /* One-tap save on each card */
     .card__foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 4px; }
@@ -246,15 +251,18 @@
     /* Card menu button */
     .more-btn { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--bg-2); color: var(--ink); cursor: pointer; flex: none; font-size: 18px; line-height: 1; font-weight: 900; letter-spacing: -1px; }
     .more-btn:hover { border-color: var(--gold); color: var(--gold); }
-    .menu-btn { display: flex; align-items: center; justify-content: center; gap: 2px; width: 100%; margin-top: 10px; height: 36px; border-radius: 10px; border: 1px dashed color-mix(in srgb, var(--went) 70%, transparent); background: color-mix(in srgb, var(--went) 9%, transparent); color: var(--ink); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; }
-    .menu-btn:hover { border-style: solid; border-color: var(--went); }
-    .menu-btn .mi, .row-menu .mi { color: var(--went); font-weight: 900; margin-right: 4px; }
-    .menu-btn .sm { display: none; }
+    .card__btns { display: flex; align-items: center; gap: 6px; flex: none; }
+    .rec-btn { display: inline-grid; place-items: center; width: 32px; height: 32px; padding: 0; border-radius: 999px; border: 1px solid var(--line-2); background: var(--bg-2); color: var(--went); cursor: pointer; flex: none; position: relative; transition: transform .12s; }
+    .rec-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .rec-btn:hover { border-color: var(--went); }
+    .rec-btn:active { transform: scale(.92); }
+    .rec-btn.is-went { background: var(--went); border-color: var(--went); color: var(--on-accent); }
+    .rec-btn.is-plan { border: 2px solid var(--gold); color: var(--gold); }
+    .rec-btn--sm { width: 30px; height: 30px; } .rec-btn--sm svg { width: 15px; height: 15px; }
+    .row-menu .mi { color: var(--went); font-weight: 900; margin-right: 4px; }
     .row-menu { display: inline-flex; align-items: center; height: 30px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--bg-2); color: var(--ink); font: 700 12px/1 var(--f-jp); cursor: pointer; white-space: nowrap; }
     .row-menu:hover { border-color: var(--went); }
     .up-item { grid-template-columns: 52px minmax(0, 1fr) auto; align-items: center; }
-    .row-menu--up { padding: 0 9px; }
-    .row-menu--up .ml { display: none; } .row-menu--up .mi { margin: 0; font-size: 14px; }
     .board td.m { width: 1%; padding-left: 0; }
     .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
     /* Bottom sheet */
@@ -559,12 +567,12 @@
       .go .long { display: none; }
       .pref { max-width: 45% !important; } .plan-chip { bottom: 88px; }
       .rec { grid-template-columns: auto 1fr auto; } .rec > div { grid-column: 1 / -1; order: 3; } .rec > button { grid-column: 3; }
-      .menu-btn { font-size: 12px; height: 34px; } .menu-btn .lg { display: none; } .menu-btn .sm { display: inline; }
       .more-btn { width: 34px; height: 34px; }
       .card__acts { gap: 5px; }
       .sb-num b { font-size: 24px; }
       .acts { grid-template-columns: 1fr; }
       .fav { width: 34px; height: 34px; padding: 0; justify-content: center; }
+      .rec-btn:not(.rec-btn--sm) { width: 34px; height: 34px; }
       .go { white-space: nowrap; font-size: 12px; }
       .btn-filter { padding: 0 12px; }
       .group { grid-template-columns: 1fr; gap: 8px; }
@@ -574,6 +582,15 @@
       .when { font-size: 11.5px; flex-direction: column; gap: 0; }
     }
     @media (max-width: 420px) { .seg button { padding: 6px 10px; font-size: 12px; } }
+    @media (max-width: 720px) {
+      .btn-fav, .btn-filter { position: relative; width: 38px; padding: 0 !important; justify-content: center; }
+      .btn-fav .badge, .btn-filter .badge { position: absolute; top: -5px; right: -5px; min-width: 17px; height: 17px; padding: 0 4px; font-size: 10px; line-height: 17px; border: 2px solid var(--bg); box-sizing: content-box; }
+    }
+    @media (max-width: 400px) {
+      .bar__inner { gap: 5px; }
+      .seg button { padding: 6px 8px; font-size: 11.5px; }
+      .btn-fav, .btn-filter { width: 36px; height: 36px; }
+    }
     .sort-m { display: none; }
     @media (max-width: 720px) { .sort-m { display: block; } }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
@@ -625,7 +642,7 @@
     <div class="sec-title"><h2 id="board-title"><i>●</i><span id="board-cat">公演</span>：2週間以内に終了・開始<small>DEPARTURES</small></h2></div>
     <div class="board__panel"><div class="board__scroll">
       <table>
-        <thead><tr><th>状態</th><th>日付</th><th>タイトル</th><th>会場</th><th>あと</th><th><span class="sr">記録・共有</span></th></tr></thead>
+        <thead><tr><th>状態</th><th>日付</th><th>タイトル</th><th>会場</th><th>あと</th><th><span class="sr">予定・記録</span></th></tr></thead>
         <tbody id="board"></tbody>
       </table>
     </div></div>
@@ -654,8 +671,11 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
         <span class="lbl">絞り込み</span><span class="badge" id="badge" hidden>0</span>
       </button>
-      <button class="btn-fav" id="btn-fav" type="button" aria-pressed="false" aria-label="マイページ（予定・気になる・行った記録）を見る">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4.5 6.9 4.5c2 0 3.6 1.1 5.1 3 1.5-1.9 3.1-3 5.1-3 3.3 0 5.5 3.1 4.2 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg><span class="lbl">マイページ</span><span class="badge" id="fav-n" hidden>0</span>
+      <button class="btn-fav" id="btn-fav" type="button" aria-pressed="false" aria-label="気になる公演を見る">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4.5 6.9 4.5c2 0 3.6 1.1 5.1 3 1.5-1.9 3.1-3 5.1-3 3.3 0 5.5 3.1 4.2 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg><span class="lbl">気になる</span><span class="badge" id="fav-n" hidden>0</span>
+      </button>
+      <button class="btn-fav btn-rec" id="btn-rec" type="button" aria-pressed="false" aria-label="行く予定・行った記録を見る">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M8.8 15.2l2.3 2.3 4.3-4.6"/></svg><span class="lbl">予定・記録</span><span class="badge" id="rec-n" hidden>0</span>
       </button>
       <label class="sr" for="sort">並び順</label>
       <select class="sort" id="sort">
@@ -848,9 +868,7 @@
         tx.append(t, el("div", "past__o", `${x.org}・${x.type}`));
         const rr = el("div", "past__runs"); x.runs.slice(0, 3).forEach((r) => rr.append(el("span", null, runText(r)))); if (x.runs.length > 3) rr.append(el("span", null, `ほか${x.runs.length - 3}回`)); tx.append(rr);
         const done = Object.prototype.hasOwnProperty.call(went, `${x.title}|${x.org}`);
-        const b = el("button", `row-menu${done ? " is-went" : ""}`); b.type = "button"; b.append(el("span", "mi", "✓"), el("span", "ml", done ? "行った" : "記録"));
-        b.setAttribute("aria-label", `${x.title}：行った記録・共有`);
-        b.onclick = () => openSheet(x);
+        const b = menuBtn(x, "rec-btn--sm");
         row.append(tx, b); box.append(row);
       });
       if (hits.length > pastShown) { const m = el("button", "more", `もっと見る（残り ${hits.length - pastShown}件）`); m.type = "button"; m.onclick = () => { pastShown += 30; render(true); }; box.append(m); }
@@ -969,10 +987,11 @@
     function syncFavUI() {
       const n = favs.size;
 
-      $("btn-fav").querySelector(".lbl").textContent = "マイページ";
       const upPlans = Object.values(plans).filter((p) => p.d >= ymd(today));
-      const mn = n + upPlans.length; $("my-top-n").hidden = !mn; $("my-top-n").textContent = mn; $("fav-n").hidden = !mn; $("fav-n").textContent = mn;
-      $("btn-fav").setAttribute("aria-pressed", String(favView));
+      const mn = n + upPlans.length; $("my-top-n").hidden = !mn; $("my-top-n").textContent = mn; $("fav-n").hidden = !n; $("fav-n").textContent = n;
+      $("rec-n").hidden = !upPlans.length; $("rec-n").textContent = upPlans.length;
+      $("btn-fav").setAttribute("aria-pressed", String(favView && myTab === "fav"));
+      $("btn-rec").setAttribute("aria-pressed", String(favView && myTab !== "fav"));
       const fl = favList();
       const soon = fl.filter((e) => e.status === "soon");
       const nx = fl.filter((e) => e.status === "next" && e.s && diff(e.s) <= 7);
@@ -1044,7 +1063,7 @@
         const f = el("td", "f"); f.append(el("span", `flag ${nx ? "flag--start" : "flag--end"}`, nx ? "開始" : "終了"));
         const t = el("td", "t"); const a = el("a", null, e.title);
         if (safe(e.url)) { a.href = e.url; a.target = "_blank"; a.rel = "noopener noreferrer"; } t.append(a);
-        tr.append(f, el("td", "d", fmt(nx ? e.s : e.en)), t, (() => { const td = el("td", "v"); td.append(tagRegion(el("span", "bpref", prefText(e)), e), (e.venue || "").split(" / ")[0]); return td; })(), el("td", `l left ${nx ? "left--start" : "left--end"}`, left(e)), (() => { const td = el("td", "m"); td.append(menuBtn(e, "row-menu")); return td; })());
+        tr.append(f, el("td", "d", fmt(nx ? e.s : e.en)), t, (() => { const td = el("td", "v"); td.append(tagRegion(el("span", "bpref", prefText(e)), e), (e.venue || "").split(" / ")[0]); return td; })(), el("td", `l left ${nx ? "left--start" : "left--end"}`, left(e)), (() => { const td = el("td", "m"); td.append(menuBtn(e, "rec-btn--sm")); return td; })());
         board.append(tr);
       });
       renderUpcoming(list);
@@ -1077,7 +1096,7 @@
           const a = el("a", "up-item"); if (i >= UP_N) a.hidden = true; if (safe(e.url)) { a.href = e.url; a.target = "_blank"; a.rel = "noopener noreferrer"; }
           if (safe(e.image)) { const im = el("img", "up-thumb"); im.src = e.image; im.alt = ""; im.loading = "lazy"; im.referrerPolicy = "no-referrer"; im.onerror = () => im.replaceWith(el("span", "up-thumb")); a.append(im); } else a.append(el("span", "up-thumb"));
           const b = el("div"); b.append(el("div", "up-d", `${e.s.getMonth() + 1}/${e.s.getDate()}〜 · ${left(e)}`), el("div", "up-t", e.title), (() => { const v = el("div", "up-v"); v.append(tagRegion(el("span", "up-pref", prefText(e)), e), `${e.org}｜${(e.venue || "").split(" / ")[0]}`); return v; })());
-          a.append(b, menuBtn(e, "row-menu row-menu--up")); col.append(a);
+          a.append(b, menuBtn(e, "rec-btn--sm")); col.append(a);
         });
         if (items.length > UP_N) {
           const all = el("button", "up-all", `この月をすべて見る（+${items.length - UP_N}件）`); all.type = "button";
@@ -1316,7 +1335,7 @@
         const b = el("button", null, `${l} ${n}`); b.type = "button"; b.setAttribute("aria-pressed", String(favCat === k)); b.onclick = () => { favCat = k; render(true); }; gc.append(b);
       });
       grid.append(gc);
-      grid.append(el("p", "fav-head", "終了が近い順。終了した公演は自動で外れます。「記録・共有」から行く日を決めると予定に入ります。"));
+      grid.append(el("p", "fav-head", "終了が近い順。終了した公演は自動で外れます。♡の隣のカレンダーマークから行く日を決めると予定に入ります。"));
       fl.filter((e) => !favCat || e.cat === favCat).forEach((e) => grid.append(cardFor(e)));
       const sw = el("div", "stampbook"); sw.append(safeBox()); grid.append(sw);
     }
@@ -1414,7 +1433,7 @@
       wrap.append(cal);
       // upcoming list
       const ub = el("div", "sb-box"); ub.append(el("h4", null, "これからの予定"));
-      if (!upc.length) ub.append(el("p", "plan-empty", "まだ予定はありません。公演の「記録・共有」から「行く日」を選ぶと、こことカレンダーに入ります。"));
+      if (!upc.length) ub.append(el("p", "plan-empty", "まだ予定はありません。公演の♡の隣にあるカレンダーマークから「行く日」を選ぶと、こことカレンダーに入ります。"));
       upc.forEach((p) => ub.append(planRow(p)));
       wrap.append(ub);
       // favourites ending soon
@@ -1588,16 +1607,17 @@
         const fb = el("button", "fav"); fb.type = "button"; fb.innerHTML = HEART;
         fb.append(el("span", "t", isFav(e) ? "保存済み" : "気になる")); fb.setAttribute("aria-pressed", String(isFav(e))); fb.setAttribute("aria-label", `${e.title}を気になるに保存`);
         fb.onclick = (ev) => { ev.preventDefault(); ev.stopPropagation(); toggleFav(e, fb); };
-        foot.append(fb); body.append(foot);
-        body.append(menuBtn(e, "menu-btn"));
+        const bt = el("div", "card__btns"); bt.append(menuBtn(e), fb); foot.append(bt); body.append(foot);
         c.append(po, body);
         return c;
     }
     /* "行った・カレンダー・共有" button, shared by cards, the board and coming soon */
+    const REC = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M8.8 15.2l2.3 2.3 4.3-4.6"/></svg>';
     function menuBtn(e, cls) {
-      const b = el("button", cls); b.type = "button";
-      b.setAttribute("aria-label", `${e.title}：行った記録・カレンダー追加・友達に送る`);
-      b.append(el("span", "mi", "✓"), el("span", "ml", "記録・共有"));
+      const went_ = e.past ? Object.prototype.hasOwnProperty.call(went, `${e.title}|${e.org}`) : isWent(e), plan_ = !e.past && planOf(e);
+      const b = el("button", `rec-btn${cls ? " " + cls : ""}${went_ ? " is-went" : plan_ ? " is-plan" : ""}`); b.type = "button"; b.innerHTML = REC;
+      const st = went_ ? "（行った記録あり）" : plan_ ? `（${jd(plan_.d)} に行く予定）` : "";
+      b.setAttribute("aria-label", `${e.title}：行った記録・行く予定・カレンダー・友達に送る${st}`); b.title = "行った記録・行く予定・カレンダー・共有";
       b.onclick = (ev) => { ev.preventDefault(); ev.stopPropagation(); openSheet(e); };
       return b;
     }
@@ -1816,7 +1836,7 @@
       const go = el("a", "act act--primary act--wide", "公式ページで詳しく見る・予約する ↗"); if (safe(e.url)) { go.href = e.url; go.target = "_blank"; go.rel = "noopener noreferrer"; }
       const fv = el("button", `act act--fav${isFav(e) ? " on" : ""}`, isFav(e) ? "♥ 保存済み" : "♡ 気になるに保存"); fv.type = "button";
       fv.onclick = () => { toggleFav(e); fv.classList.toggle("on", isFav(e)); fv.textContent = isFav(e) ? "♥ 保存済み" : "♡ 気になるに保存"; };
-      const mn = el("button", "act", "✓ 記録・カレンダー"); mn.type = "button"; mn.onclick = () => openSheet(e);
+      const mn = el("button", "act", "予定・記録・カレンダー"); mn.type = "button"; mn.onclick = () => openSheet(e);
       acts.append(go, fv, mn); box.append(acts);
       const ab = el("div", "inv__about");
       ab.append(el("b", null, "NAZO BOARD とは"), el("span", null, `全国の謎解き公演・リアル脱出ゲーム・周遊謎を約${Math.round(all.length / 100) * 100}件まとめた開催情報サイトです。`));
@@ -1836,7 +1856,8 @@
     matchMedia("(max-width: 720px)").addEventListener("change", () => { if (favView && myTab === "plan") render(true); });
     document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && ymd(new Date()) !== ymd(today) && sheet.hidden) location.reload(); });
     $("sort").value = state.sort;
-    $("btn-fav").onclick = () => openFavs(!favView);
+    $("btn-fav").onclick = () => { if (favView && myTab === "fav") return openFavs(false); myTab = "fav"; openFavs(true); };
+    $("btn-rec").onclick = () => { if (favView && myTab !== "fav") return openFavs(false); myTab = Object.values(plans).some((p) => p.d >= ymd(today)) || !Object.keys(went).length ? "plan" : "went"; openFavs(true); };
     $("my-top").onclick = () => { myTab = Object.values(plans).some((p) => p.d >= ymd(today)) ? "plan" : favs.size ? "fav" : Object.keys(went).length ? "went" : "plan"; openFavs(true); };
     buildChips();
     render();
