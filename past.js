@@ -1,5 +1,5 @@
 // NAZO BOARD 終了した公演のアーカイブ（検索して「行った」の記録に使う）。各公式サイト・escape.id 等で確認できた範囲。
-// 調査日: 2026-12-19 / 件数: 3563
+// 調査日: 2026-12-24 / 件数: 3580
 window.NAZO_PAST = [
   { title: "パブロフとシュレディンガー in 福岡", org: "CrossXOne", venue: "チサンマンション第一博多709号室", area: ["福岡"], type: "ルーム", start: "2026-12-13", end: "2026-12-13", year: 2026, url: "https://escape.id/crossxone-org/e-inuneko/" },
   { title: "抜け穴ひそむ ミラクルスタジアム", org: "アットビ", venue: "ふれあい会議室 名古屋 No.143", area: ["愛知"], type: "大型", start: "2026-12-13", end: "2026-12-13", year: 2026, url: "https://x.com/atobi_PR" },
@@ -3579,4 +3579,6 @@ window.NAZO_PAST = [
   { title: "ファンタスティック☆タッグ クリスマススペシャル", org: "ナゾトキアドベンチャー", venue: "六本木 SCHOOL LIVE & BAR TOKYO", area: ["東京"], type: "公演", start: "2026-12-18", end: "2026-12-20", year: 2026, url: "https://escape.id/nazoad-org/e-fantag_christmas/" },
   { title: "なぞとき横丁【3団体合同「新作はしご」公演】", org: "pintoLab", venue: "江南市地域交流センター", area: ["愛知"], type: "公演", start: "2026-12-19", end: "2026-12-19", year: 2026, url: "https://escape.id/pintolab-org/e-nazo_yoko/" },
   { title: "人類置換プログラム", org: "Primalade / プライマレード", venue: "名古屋：ふれあい貸し会議室 栄No142", area: ["愛知"], type: "ルーム", start: "2026-12-18", end: "2026-12-20", year: 2026, url: "https://escape.id/primalade-org/e-hiramatu-replace-nagoya/" },
+  { title: "名古屋店ふゆまつり2026", org: "SCRAP", venue: "リアル脱出ゲーム名古屋店", area: ["愛知"], type: "公演", start: "2026-12-21", end: "2026-12-21", year: 2026, url: "https://realdgame.jp/shop/nagoya/events/winterfes2026/" },
+  { title: "黒井家告別写真展", org: "クインズワルツ", venue: "クインズワルツ大塚店", area: ["東京"], type: "公演", start: "2026-12-10", end: "2026-12-23", year: 2026, url: "https://escape.id/queens-waltz-org/e-kuroike/" },
 ];
