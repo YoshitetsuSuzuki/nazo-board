@@ -1,5 +1,5 @@
 // NAZO BOARD 終了した公演のアーカイブ（検索して「行った」の記録に使う）。各公式サイト・escape.id 等で確認できた範囲。
-// 調査日: 2026-12-24 / 件数: 3580
+// 調査日: 2026-12-28 / 件数: 3607
 window.NAZO_PAST = [
   { title: "パブロフとシュレディンガー in 福岡", org: "CrossXOne", venue: "チサンマンション第一博多709号室", area: ["福岡"], type: "ルーム", start: "2026-12-13", end: "2026-12-13", year: 2026, url: "https://escape.id/crossxone-org/e-inuneko/" },
   { title: "抜け穴ひそむ ミラクルスタジアム", org: "アットビ", venue: "ふれあい会議室 名古屋 No.143", area: ["愛知"], type: "大型", start: "2026-12-13", end: "2026-12-13", year: 2026, url: "https://x.com/atobi_PR" },
@@ -3581,4 +3581,31 @@ window.NAZO_PAST = [
   { title: "人類置換プログラム", org: "Primalade / プライマレード", venue: "名古屋：ふれあい貸し会議室 栄No142", area: ["愛知"], type: "ルーム", start: "2026-12-18", end: "2026-12-20", year: 2026, url: "https://escape.id/primalade-org/e-hiramatu-replace-nagoya/" },
   { title: "名古屋店ふゆまつり2026", org: "SCRAP", venue: "リアル脱出ゲーム名古屋店", area: ["愛知"], type: "公演", start: "2026-12-21", end: "2026-12-21", year: 2026, url: "https://realdgame.jp/shop/nagoya/events/winterfes2026/" },
   { title: "黒井家告別写真展", org: "クインズワルツ", venue: "クインズワルツ大塚店", area: ["東京"], type: "公演", start: "2026-12-10", end: "2026-12-23", year: 2026, url: "https://escape.id/queens-waltz-org/e-kuroike/" },
+  { title: "メガマウっさんと謎解き大冒険", org: "タカラッシュ", venue: "東京臨海副都心（台場・青海・有明）", area: ["東京"], type: "周遊", start: "2026-10-10", end: "2026-12-27", year: 2026, url: "https://huntersvillage.jp/quest/tokyorinkai2026" },
+  { title: "謎解きで巡る SAGAのもうひとつの思い出", org: "NAZO×NAZO劇団", venue: "佐賀市内", area: ["佐賀"], type: "周遊", start: "2026-11-27", end: "2026-12-27", year: 2026, url: "https://nazoxnazo.com/event/sagamemory/" },
+  { title: "聖夜のピラミッドと忘れられた約束", org: "東京クリスマスマーケット", venue: "東京クリスマスマーケット（新豊洲 / 芝公園）", area: ["東京"], type: "周遊", start: "2026-11-20", end: "2026-12-25", year: 2026, url: "https://tokyochristmas.net/mystery/" },
+  { title: "【蔵前・浅草橋】橋蔵なぞときラリー『下町道中膝栗毛2～人形オトワの感情大迷走〜』", org: "KAGENAZO", venue: "蔵前・浅草橋エリア", area: ["東京"], type: "周遊", start: "2026-10-27", end: "2026-12-26", year: 2026, url: "https://kagenazo.com/1988/" },
+  { title: "松阪謎解き宝探し 松阪グルメ探偵団 〜伝説のごちそうを完成させろ！〜", org: "松阪市", venue: "松阪市内", area: ["三重"], type: "周遊", start: "2026-10-01", end: "2026-12-27", year: 2026, url: "https://sengokutakara.com/matsusaka/" },
+  { title: "【佐賀】謎解きで巡る SAGAのもうひとつの思い出", org: "NAZO×NAZO劇団", venue: "佐賀市内", area: ["佐賀"], type: "周遊", start: "2026-11-27", end: "2026-12-27", year: 2026, url: "https://nazoxnazo.com/event/sagamemory/" },
+  { title: "終わらないクリスマスからの脱出", org: "SCRAP", venue: "パシフィコ横浜 展示ホールA〜D", area: ["神奈川"], type: "大型", start: "2026-12-26", end: "2026-12-27", year: 2026, url: "https://realdgame.jp/s/christmas2026/" },
+  { title: "役立たずのいる無人島からの脱出", org: "Far&Near（ファーニャー）", venue: "ファーニャー南新宿店（代々木）", area: ["東京"], type: "公演", start: "2026-10-09", end: "2026-12-27", year: 2026, url: "https://farnear.jp/event/2610_YakutatazuMuzintou/" },
+  { title: "TABOO 7", org: "XEOXY（ゼオクシー）", venue: "XEOXY 3F（西新宿）", area: ["東京"], type: "公演", start: "2026-12-25", end: "2026-12-27", year: 2026, url: "https://escape.id/xeoxy-org/e-taboo7_1/" },
+  { title: "ラスフェルの塔【なぞときものがたり＃19】", org: "空空-karakara-", venue: "新中野劇場ビット / マルコノスタルジ(Marco Nostalgy)", area: ["東京", "大阪"], type: "公演", start: "2026-05-20", end: "2026-12-27", year: 2026, url: "https://escape.id/karakara-org/e-las/" },
+  { title: "Q.とある男女は謎解き公演に参加した。なぜか？", org: "テクニコテクニカ", venue: "ナゾニカ中野坂上", area: ["東京"], type: "公演", start: "2026-12-26", end: "2026-12-26", year: 2026, url: "https://escape.id/technico-technica-org/e-lateral-thinking/" },
+  { title: "フシギな森の抜けない剣", org: "テクニコテクニカ", venue: "ナゾニカ中野坂上", area: ["東京"], type: "公演", start: "2026-12-27", end: "2026-12-27", year: 2026, url: "https://escape.id/technico-technica-org/e-questbox-sword/" },
+  { title: "滝壺に眠る宝箱", org: "テクニコテクニカ", venue: "ナゾニカ中野坂上", area: ["東京"], type: "公演", start: "2026-12-27", end: "2026-12-27", year: 2026, url: "https://escape.id/technico-technica-org/e-questbox-treasure/" },
+  { title: "ホラーイマーシブシアター「零物語」", org: "零物語", venue: "Layover", area: ["東京"], type: "公演", start: "2026-12-27", end: "2026-12-27", year: 2026, url: "https://escape.id/zeromonogatari-org/e-1/" },
+  { title: "クリスマス謎解きミッション", org: "SCRAP", venue: "パシフィコ横浜 展示ホール（SCRAP Christmas Market内）", area: ["神奈川"], type: "周遊", start: "2026-12-26", end: "2026-12-27", year: 2026, url: "https://www.scrapmagazine.com/news/christmas2026-1202/" },
+  { title: "ナゾものレール〜願いが叶う 空中列車〜", org: "フラップゼロアルファ", venue: "大阪モノレール沿線", area: ["大阪"], type: "周遊", start: "2026-04-15", end: "2026-12-25", year: 2026, url: "https://nazotoki-zepets.com/event/osaka-monorail-nazo2026/" },
+  { title: "周遊型イマーシブサスペンス『約束の星を探して』", org: "ウズプロダクション × PARCO GAMES", venue: "HAERA（名古屋・栄）", area: ["愛知"], type: "周遊", start: "2026-11-28", end: "2026-12-25", year: 2026, url: "https://escape.id/uzupro-parcogames-org/e-for_promisestar/" },
+  { title: "サンタの挑戦状 伏見大手筋商店街", org: "伏見大手筋商店街", venue: "伏見大手筋商店街（京都市伏見区）", area: ["京都"], type: "周遊", start: "2026-12-04", end: "2026-12-25", year: 2026, url: "https://kyoto.mypl.net/event/00000481997/" },
+  { title: "周防灘に潜む謎を追え！", org: "中津市", venue: "周防灘沿岸（中津市ほか）", area: ["大分", "福岡"], type: "周遊", start: "2026-07-18", end: "2026-12-25", year: 2026, url: "https://cms.city-nakatsu.jp/doc/2024050100020/" },
+  { title: "キラリ町と不思議なつぼみ", org: "TokiToki escapecafe", venue: "ドーンセンター（大阪府立男女共同参画・青少年センター）", area: ["大阪"], type: "周遊", start: "2026-09-18", end: "2026-12-27", year: 2026, url: "https://www.tokitokievent.com/dawn2026" },
+  { title: "アリオ八尾×リアル謎解きゲーム　アリとリオの20周年お祝い大作戦", org: "アリオ八尾", venue: "アリオ八尾 館内", area: ["大阪"], type: "周遊", start: "2026-11-13", end: "2026-12-27", year: 2026, url: "https://yao.ario.jp/event/2600014496/" },
+  { title: "WINTER MYSTERY ～ダムパークいばきた 冬の謎解き～", org: "TOBIRA", venue: "ダムパークいばきた（パークセンター発）", area: ["大阪"], type: "周遊", start: "2026-12-01", end: "2026-12-25", year: 2026, url: "https://dampark-ibakita.com/xo_event/__trashed-4" },
+  { title: "冬休みわくわく謎解きラリー", org: "イオンモール鶴見緑地", venue: "イオンモール鶴見緑地 1F グリーンコート", area: ["大阪"], type: "周遊", start: "2026-12-26", end: "2026-12-27", year: 2026, url: "https://tsurumiryokuchi.aeonmall.jp/event/648ad672-b410-4377-91e9-6a29778f73e3" },
+  { title: "ブルブル探偵の事件簿 vol.3 ～色をなくした本の国～", org: "WAKASA & CO.", venue: "鶴舞中央図書館・千種図書館ほか（名古屋市）", area: ["愛知"], type: "周遊", start: "2026-10-15", end: "2026-12-27", year: 2026, url: "https://www.library.city.nagoya.jp/oshirase/topics_event/entries/20261001_02.html" },
+  { title: "ハッピー・ホリデー・ハント2026", org: "レゴランド・ジャパン", venue: "レゴランド・ジャパン（名古屋市）", area: ["愛知"], type: "周遊", start: "2026-11-20", end: "2026-12-25", year: 2026, url: "https://www.legoland.jp/operation/seasonal-events/christmas/2026/" },
+  { title: "TOKYOウォーク2026-2027 謎解きアプリウォーク", org: "TOKYOウォーク", venue: "多摩川沿いコース・王子エリアコース", area: ["東京"], type: "周遊", start: "2026-10-16", end: "2026-12-27", year: 2026, url: "https://www.tokyo-walk.jp/app_walk.html#walk02" },
+  { title: "高森町・南小国町 周遊イベント「謎解きスタンプラリー」", org: "高森町・南小国町", venue: "阿蘇郡高森町・南小国町", area: ["熊本"], type: "周遊", start: "2026-09-12", end: "2026-12-27", year: 2026, url: "https://www.town.kumamoto-takamori.lg.jp/page/11098.html" },
 ];
