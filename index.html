@@ -118,24 +118,36 @@
     .kpi--live span { color: var(--live); } .kpi--soon span { color: var(--soon); } .kpi--next span { color: var(--next); }
 
     /* ---------- Board ---------- */
-    .board { padding-block: 40px 8px; }
-    .upcoming { padding-block: 28px 8px; }
+    .board { padding-block: 28px 4px; }
+    .upcoming { padding-block: 20px 4px; }
     .upcoming .sec-title { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
     .up-note { color: var(--muted); font-size: 12px; }
     .up-car { position: relative; }
-    .up-item[hidden] { display: none; }
-    .up-scroll { position: relative; display: flex; gap: 16px; overflow-x: auto; padding: 2px 2px 6px; scroll-snap-type: x mandatory; scrollbar-width: none; }
+    .up-scroll { position: relative; display: flex; gap: 10px; overflow-x: auto; padding: 2px 2px 6px; scroll-snap-type: x mandatory; scrollbar-width: none; }
     .up-scroll::-webkit-scrollbar { display: none; }
     .up-nav { position: absolute; top: 50%; z-index: 2; width: 44px; height: 44px; margin-top: -22px; border-radius: 50%; border: 1px solid var(--line-2); background: var(--bg-2); color: var(--ink); box-shadow: var(--shadow); cursor: pointer; display: grid; place-items: center; transition: opacity .2s; }
     .up-nav svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
     .up-nav--prev { left: -10px; } .up-nav--next { right: -10px; }
     .up-nav:disabled { opacity: 0; pointer-events: none; }
     .up-nav:hover { border-color: var(--gold); color: var(--gold); }
-    .up-pager { margin-top: 10px; display: flex; justify-content: center; align-items: center; gap: 8px; font: 700 13px var(--f-en); color: var(--muted); }
-    .up-pager i { width: 7px; height: 7px; border-radius: 50%; background: var(--line-2); }
-    .up-pager i.on { background: var(--next); width: 18px; border-radius: 4px; }
-    .up-all { margin-top: 8px; width: 100%; padding: 9px; border-radius: 10px; border: 1px dashed var(--line-2); background: none; cursor: pointer; font-size: 13px; font-weight: 700; color: var(--next); }
-    .more--board { display: block; margin: 12px auto 0; }
+    .more--board { display: block; margin: 10px auto 0; }
+    .up-months { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: -4px 0 10px; padding: 2px 0; }
+    .up-months::-webkit-scrollbar { display: none; }
+    .up-mc { flex: none; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--bg-2); color: var(--ink); font: 700 12px/1.2 var(--f-jp); cursor: pointer; white-space: nowrap; }
+    .up-mc b { color: var(--next); margin-left: 4px; font-family: var(--f-en); }
+    .up-mc[aria-current="true"] { border-color: var(--next); background: color-mix(in srgb, var(--next) 16%, var(--bg-2)); }
+    .up-card { flex: 0 0 158px; position: relative; scroll-snap-align: start; background: var(--tile); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+    .up-card a { display: block; text-decoration: none; color: inherit; }
+    .up-card a:hover .up-t { text-decoration: underline; text-underline-offset: 3px; }
+    .up-img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: var(--thumb); }
+    .up-b { padding: 7px 9px 9px; }
+    .up-t { font-size: 13px; font-weight: 700; line-height: 1.35; margin: 3px 0 2px; min-height: 2.7em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .up-card .rec-btn { position: absolute; top: 6px; right: 6px; box-shadow: 0 1px 4px rgba(0,0,0,.35); }
+    .up-mk { flex: 0 0 44px; scroll-snap-align: start; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-left: 2px solid var(--next); color: var(--next); font: 700 11px/1.2 var(--f-en); }
+    .up-mk b { font: 800 20px/1 var(--f-en); } .up-mk small { color: var(--muted); font-weight: 500; }
+    .up-more { flex: 0 0 132px; scroll-snap-align: start; border-radius: 12px; border: 1px dashed var(--line-2); background: none; color: var(--next); font: 700 13px/1.5 var(--f-jp); cursor: pointer; padding: 10px; }
+    .up-more:hover { border-color: var(--next); }
+    .sec-note { color: var(--muted); font-size: 12px; font-weight: 400; letter-spacing: 0; margin-left: 8px; }
     .more--board[hidden] { display: none; }
     .saved-note { font-size: 12px; color: var(--muted); }
     .share { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--bg-2); cursor: pointer; font-size: 12.5px; font-weight: 700; color: var(--ink); }
@@ -145,30 +157,21 @@
     .toast { white-space: normal; width: max-content; max-width: calc(100vw - 32px); text-align: center; line-height: 1.5; }
     .toast.on { opacity: 1; transform: translate(-50%, 0); }
     .saved-note button { margin-left: 6px; }
-    .up-month { flex: 0 0 300px; min-width: 0; overflow: hidden; scroll-snap-align: center; background: var(--tile); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
-    .up-month h3 { margin: 0 0 10px; font: 700 15px var(--f-en); color: var(--next); letter-spacing: .06em; display: flex; justify-content: space-between; }
-    .up-month h3 small { color: var(--muted); font-weight: 500; }
-    .up-item { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 10px; padding: 8px 0; border-top: 1px solid var(--line-soft); text-decoration: none; color: inherit; }
-    .up-item:first-of-type { border-top: 0; }
-    .up-item:hover .up-t { text-decoration: underline; text-underline-offset: 3px; }
-    .up-thumb { width: 52px; height: 52px; border-radius: 8px; object-fit: cover; background: var(--thumb); }
     .up-d { font: 700 12px var(--f-en); color: var(--next); }
-    .up-t { font-size: 13.5px; font-weight: 700; line-height: 1.35; margin: 2px 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .up-v { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .up-empty { color: var(--muted); font-size: 14px; padding: 12px 0; }
     @media (max-width: 720px) {
-      .up-month { flex-basis: calc(100% - 44px); }
-      .up-scroll { padding-inline: 22px; scroll-padding-inline: 22px; }
+      .up-scroll { padding-inline: 0; } .up-card { flex-basis: 146px; }
       .up-nav { width: 40px; height: 40px; margin-top: -20px; } .up-nav--prev { left: -6px; } .up-nav--next { right: -6px; }
       /* Departures board → vertical list, no sideways scrolling */
       .board .board__scroll table { min-width: 0; }
       .board .board__scroll thead { display: none; }
-      .board .board__scroll tr { display: grid; grid-template-columns: auto auto 1fr auto; grid-template-areas: "f d l m" "t t t t" "v v v v"; align-items: center; gap: 4px 10px; padding: 12px 14px; border-bottom: 1px solid var(--line-soft); }
+      .board .board__scroll tr { display: grid; grid-template-columns: 62px minmax(0, 1fr) auto; grid-template-areas: "d t m" "l v m"; align-items: center; gap: 2px 10px; padding: 9px 12px; border-bottom: 1px solid var(--line-soft); }
       .board .board__scroll tr:last-child { border-bottom: 0; }
       .board .board__scroll td { padding: 0; border: 0; white-space: normal; font-size: 14px; }
-      .board .board__scroll td.f { grid-area: f; } .board .board__scroll td.d { grid-area: d; font-size: 13px; } .board .board__scroll td.l { grid-area: l; justify-self: end; font-size: 13px; } .board .board__scroll td.m { grid-area: m; width: auto; }
-      .board .board__scroll td.t { grid-area: t; font-size: 15px; font-weight: 700; line-height: 1.45; }
-      .board .board__scroll td.v { grid-area: v; font-size: 12.5px; color: var(--muted); font-family: var(--f-jp); }
+      .board .board__scroll td.d { grid-area: d; font-size: 13px; } .board .board__scroll td.l { grid-area: l; font-size: 12px; } .board .board__scroll td.m { grid-area: m; width: auto; }
+      .board .board__scroll td.t { grid-area: t; font-size: 14px; font-weight: 700; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      .board .board__scroll td.v { grid-area: v; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--muted); font-family: var(--f-jp); }
     }
     .sec-title { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
     .sec-title h2 { font: 700 13px var(--f-en); letter-spacing: .22em; color: var(--muted); }
@@ -182,9 +185,6 @@
     .board td.t { white-space: normal; }
     .board td a { text-decoration: none; }
     .board td a:hover { text-decoration: underline; text-underline-offset: 3px; }
-    .flag { display: inline-block; padding: 1px 8px; border-radius: 3px; font-size: 12px; }
-    .flag--end { background: rgba(255,107,107,.14); color: var(--soon); }
-    .flag--start { background: rgba(122,162,255,.14); color: var(--next); }
     .board .left { font-variant-numeric: tabular-nums; }
     .board .left--end { color: var(--soon); } .board .left--start { color: var(--next); }
 
@@ -262,7 +262,6 @@
     .row-menu .mi { color: var(--went); font-weight: 900; margin-right: 4px; }
     .row-menu { display: inline-flex; align-items: center; height: 30px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--bg-2); color: var(--ink); font: 700 12px/1 var(--f-jp); cursor: pointer; white-space: nowrap; }
     .row-menu:hover { border-color: var(--went); }
-    .up-item { grid-template-columns: 52px minmax(0, 1fr) auto; align-items: center; }
     .board td.m { width: 1%; padding-left: 0; }
     .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
     /* Bottom sheet */
@@ -639,10 +638,10 @@
   </header>
 
   <section class="wrap board" aria-labelledby="board-title">
-    <div class="sec-title"><h2 id="board-title"><i>●</i><span id="board-cat">公演</span>：2週間以内に終了・開始<small>DEPARTURES</small></h2></div>
+    <div class="sec-title"><h2 id="board-title"><i>●</i><span id="board-cat">公演</span>：まもなく終了<small>DEPARTURES</small><span class="sec-note" id="board-note"></span></h2></div>
     <div class="board__panel"><div class="board__scroll">
       <table>
-        <thead><tr><th>状態</th><th>日付</th><th>タイトル</th><th>会場</th><th>あと</th><th><span class="sr">予定・記録</span></th></tr></thead>
+        <thead><tr><th>終了日</th><th>タイトル</th><th>会場</th><th>あと</th><th><span class="sr">予定・記録</span></th></tr></thead>
         <tbody id="board"></tbody>
       </table>
     </div></div>
@@ -650,13 +649,13 @@
   </section>
 
   <section class="wrap upcoming" aria-labelledby="up-title" id="upcoming">
-    <div class="sec-title"><h2 id="up-title"><i>●</i><span id="up-cat">公演</span>：これから始まる予定<small>COMING SOON</small></h2><span class="up-note" id="up-note"></span></div>
+    <div class="sec-title"><h2 id="up-title"><i>●</i><span id="up-cat">公演</span>：これから開始<small>COMING SOON</small></h2><span class="up-note" id="up-note"></span></div>
+    <div class="up-months" id="up-months" role="group" aria-label="開始月へ移動"></div>
     <div class="up-car">
-      <button class="up-nav up-nav--prev" id="up-prev" type="button" aria-label="前の月へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="up-nav up-nav--prev" id="up-prev" type="button" aria-label="前へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
       <div class="up-scroll" id="up"></div>
-      <button class="up-nav up-nav--next" id="up-next" type="button" aria-label="次の月へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button class="up-nav up-nav--next" id="up-next" type="button" aria-label="次へ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
-    <div class="up-pager" id="up-pager" aria-live="polite"></div>
   </section>
 
   <div class="bar" id="bar">
@@ -1049,21 +1048,21 @@
       if ($("hero-n")) $("hero-n").textContent = all.length.toLocaleString("ja-JP");
       $("board-cat").textContent = CATS[state.cat].label;
       const board = $("board"); board.replaceChildren();
-      const rows = list.filter((e) => e.status === "soon" || (e.status === "next" && diff(e.s) <= 14))
-        .sort((a, b) => (a.status === "next" ? a.s : a.en) - (b.status === "next" ? b.s : b.en));
-      const BOARD_N = matchMedia("(max-width: 720px)").matches ? 5 : 10;
+      // Only what ends within 2 weeks — upcoming starts have their own strip right below
+      const rows = list.filter((e) => e.status !== "next" && e.en && diff(e.en) >= 0 && diff(e.en) <= 14).sort((a, b) => a.en - b.en);
+      const BOARD_N = matchMedia("(max-width: 720px)").matches ? 3 : 5;
+      $("board-note").textContent = rows.length ? `2週間以内に ${rows.length}件` : "";
       const bm = $("board-more");
-      if (!rows.length) { const tr = el("tr"); const td = el("td", "t", "この2週間で終了・開始する公演はありません"); td.colSpan = 6; tr.append(td); board.append(tr); }
-      bm.hidden = rows.length <= BOARD_N || boardAll;
-      bm.textContent = `もっと見る（残り ${rows.length - BOARD_N}件）`;
-      bm.onclick = () => { boardAll = true; renderTop(); };
+      if (!rows.length) { const tr = el("tr"); const td = el("td", "t", "この2週間で終了する公演はありません"); td.colSpan = 5; tr.append(td); board.append(tr); }
+      bm.hidden = rows.length <= BOARD_N;
+      bm.textContent = boardAll ? "閉じる" : `すべて見る（あと${rows.length - BOARD_N}件）`;
+      bm.setAttribute("aria-expanded", String(boardAll));
+      bm.onclick = () => { boardAll = !boardAll; renderTop(); if (!boardAll) $("board-title").scrollIntoView({ block: "nearest" }); };
       (boardAll ? rows : rows.slice(0, BOARD_N)).forEach((e) => {
-        const nx = e.status === "next";
         const tr = el("tr");
-        const f = el("td", "f"); f.append(el("span", `flag ${nx ? "flag--start" : "flag--end"}`, nx ? "開始" : "終了"));
         const t = el("td", "t"); const a = el("a", null, e.title);
         if (safe(e.url)) { a.href = e.url; a.target = "_blank"; a.rel = "noopener noreferrer"; } t.append(a);
-        tr.append(f, el("td", "d", fmt(nx ? e.s : e.en)), t, (() => { const td = el("td", "v"); td.append(tagRegion(el("span", "bpref", prefText(e)), e), (e.venue || "").split(" / ")[0]); return td; })(), el("td", `l left ${nx ? "left--start" : "left--end"}`, left(e)), (() => { const td = el("td", "m"); td.append(menuBtn(e, "rec-btn--sm")); return td; })());
+        tr.append(el("td", "d", fmt(e.en)), t, (() => { const td = el("td", "v"); td.append(tagRegion(el("span", "bpref", prefText(e)), e), (e.venue || "").split(" / ")[0]); return td; })(), el("td", "l left left--end", left(e)), (() => { const td = el("td", "m"); td.append(menuBtn(e, "rec-btn--sm")); return td; })());
         board.append(tr);
       });
       renderUpcoming(list);
@@ -1078,47 +1077,49 @@
       });
     }
 
-    /* Coming soon: every announced future start in this genre, grouped by month */
+    /* Coming soon: one swipeable strip of small poster cards, with month chips to jump */
     function renderUpcoming(list) {
       $("up-cat").textContent = CATS[state.cat].label;
-      const box = $("up"); box.replaceChildren();
+      const box = $("up"), mc = $("up-months"); box.replaceChildren(); mc.replaceChildren();
       const ups = list.filter((e) => e.status === "next").sort((a, b) => a.s - b.s);
       $("up-note").textContent = ups.length ? `発表済みの ${ups.length}件` : "";
-      const pager = $("up-pager"); pager.replaceChildren();
-      if (!ups.length) { box.append(el("p", "up-empty", "いま発表されている開始予定はありません。")); $("up-prev").disabled = $("up-next").disabled = true; return; }
-      const months = new Map();
-      ups.forEach((e) => { const k = `${e.s.getFullYear()}-${e.s.getMonth()}`; if (!months.has(k)) months.set(k, []); months.get(k).push(e); });
-      months.forEach((items) => {
-        const d0 = items[0].s, col = el("div", "up-month");
-        const h = el("h3", null, `${d0.getFullYear()}.${String(d0.getMonth() + 1).padStart(2, "0")}`); h.append(el("small", null, `${items.length}件`)); col.append(h);
-        const UP_N = 6;
-        items.forEach((e, i) => {
-          const a = el("a", "up-item"); if (i >= UP_N) a.hidden = true; if (safe(e.url)) { a.href = e.url; a.target = "_blank"; a.rel = "noopener noreferrer"; }
-          if (safe(e.image)) { const im = el("img", "up-thumb"); im.src = e.image; im.alt = ""; im.loading = "lazy"; im.referrerPolicy = "no-referrer"; im.onerror = () => im.replaceWith(el("span", "up-thumb")); a.append(im); } else a.append(el("span", "up-thumb"));
-          const b = el("div"); b.append(el("div", "up-d", `${e.s.getMonth() + 1}/${e.s.getDate()}〜 · ${left(e)}`), el("div", "up-t", e.title), (() => { const v = el("div", "up-v"); v.append(tagRegion(el("span", "up-pref", prefText(e)), e), `${e.org}｜${(e.venue || "").split(" / ")[0]}`); return v; })());
-          a.append(b, menuBtn(e, "rec-btn--sm")); col.append(a);
-        });
-        if (items.length > UP_N) {
-          const all = el("button", "up-all", `この月をすべて見る（+${items.length - UP_N}件）`); all.type = "button";
-          all.onclick = () => { col.querySelectorAll(".up-item[hidden]").forEach((x) => (x.hidden = false)); all.remove(); };
-          col.append(all);
+      if (!ups.length) { box.append(el("p", "up-empty", "いま発表されている開始予定はありません。")); mc.hidden = true; syncUp(); return; }
+      let mk = "";
+      ups.forEach((e) => {
+        const k = `${e.s.getFullYear()}-${e.s.getMonth()}`;
+        if (k !== mk) {
+          mk = k; const n = ups.filter((x) => `${x.s.getFullYear()}-${x.s.getMonth()}` === k).length;
+          const m = el("div", "up-mk"); m.dataset.m = k; m.append(el("span", null, String(e.s.getFullYear())), el("b", null, `${e.s.getMonth() + 1}月`), el("small", null, `${n}件`)); box.append(m);
+          const c = el("button", "up-mc", `${e.s.getMonth() + 1}月`); c.type = "button"; c.dataset.m = k; c.append(el("b", null, String(n)));
+          c.onclick = () => { box.scrollTo({ left: m.offsetLeft, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); };
+          mc.append(c);
         }
-        box.append(col);
+        const card = el("div", "up-card"), a = el("a");
+        if (safe(e.url)) { a.href = e.url; a.target = "_blank"; a.rel = "noopener noreferrer"; }
+        if (safe(e.image)) { const im = el("img", "up-img"); im.src = e.image; im.alt = ""; im.loading = "lazy"; im.referrerPolicy = "no-referrer"; im.onerror = () => im.replaceWith(el("span", "up-img")); a.append(im); } else a.append(el("span", "up-img"));
+        const b = el("div", "up-b");
+        b.append(el("div", "up-d", `${e.s.getMonth() + 1}/${e.s.getDate()}〜 · ${left(e)}`), el("div", "up-t", e.title), (() => { const v = el("div", "up-v"); v.append(tagRegion(el("span", "up-pref", prefText(e)), e), `${e.org}｜${(e.venue || "").split(" / ")[0]}`); return v; })());
+        a.append(b); card.append(a, menuBtn(e, "rec-btn--sm")); box.append(card);
       });
+      const more = el("button", "up-more", `開始予定を\n一覧で全部見る\n（${ups.length}件）`); more.type = "button"; more.style.whiteSpace = "pre-line";
+      more.onclick = () => {
+        state.status = "next"; state.sort = "starting"; $("sort").value = "starting"; favView = false;
+        syncChips(); render(); $("main-top").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      };
+      box.append(more);
+      mc.hidden = mc.children.length < 2;
       box.scrollLeft = 0; syncUp();
     }
-    /* Arrow buttons bring the previous/next month to the center */
+    /* Arrow buttons page the strip; month chips follow the scroll position */
     const upBox = $("up");
-    const upIndex = () => { const cols = [...upBox.children]; const mid = upBox.scrollLeft + upBox.clientWidth / 2; let best = 0, bd = Infinity; cols.forEach((c, i) => { const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = i; } }); return best; };
-    const upGo = (d) => { const cols = [...upBox.querySelectorAll(".up-month")]; if (!cols.length) return; const t = cols[Math.max(0, Math.min(cols.length - 1, upIndex() + d))]; upBox.scrollTo({ left: t.offsetLeft - (upBox.clientWidth - t.offsetWidth) / 2, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); };
+    const upGo = (d) => upBox.scrollBy({ left: d * upBox.clientWidth * 0.85, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     function syncUp() {
-      const cols = [...upBox.querySelectorAll(".up-month")], pager = $("up-pager");
       const fits = upBox.scrollWidth <= upBox.clientWidth + 4;
-      const i = upIndex();
       $("up-prev").disabled = fits || upBox.scrollLeft < 8;
       $("up-next").disabled = fits || upBox.scrollLeft + upBox.clientWidth >= upBox.scrollWidth - 8;
-      pager.replaceChildren();
-      if (cols.length > 1 && !fits) { cols.forEach((_, k) => pager.append(el("i", k === i ? "on" : null))); pager.append(el("span", null, `${i + 1} / ${cols.length}`)); }
+      let cur = "";
+      upBox.querySelectorAll(".up-mk").forEach((m) => { if (m.offsetLeft <= upBox.scrollLeft + 60) cur = m.dataset.m; });
+      $("up-months").querySelectorAll(".up-mc").forEach((c) => c.setAttribute("aria-current", String(c.dataset.m === cur)));
     }
     $("up-prev").onclick = () => upGo(-1); $("up-next").onclick = () => upGo(1);
     let upT; upBox.addEventListener("scroll", () => { clearTimeout(upT); upT = setTimeout(syncUp, 80); }, { passive: true });
